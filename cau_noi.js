@@ -61,13 +61,25 @@
     return 'Không nối được máy chủ qua mạng. Kiểm tra wifi hoặc 4G rồi thử lại.';
   }
 
+  // gương lớn được máy chủ nén gzip + base64, đánh dấu "gz:" (giảm 2–3 lần lưu lượng của laptop và điện thoại)
+  function giaiNen(s) {
+    if (typeof s !== 'string' || s.slice(0, 3) !== 'gz:') return Promise.resolve(s);
+    var bin = atob(s.slice(3)), b = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i);
+    return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  }
   var GUONG = {};   // khóa -> {ver, ma, kieu, than}
   function docGuong(duong) {
     var g = GUONG[duong];
     return rpc('cn_doc', {p_phong: phong, p_khoa: duong, p_ver: g ? g.ver : null}).then(function (d) {
       if (!d) return null;                       // chưa có gương: đi đường gửi
       if (d.song > 30) return {het: true};
-      if (d.than !== undefined) GUONG[duong] = g = {ver: d.ver, ma: d.ma, kieu: d.kieu, than: d.than};
+      if (d.than === undefined) return d;
+      if (/^gz:/.test(d.than) && !window.DecompressionStream) return null;   // trình duyệt quá cũ: đi đường gửi, máy chủ trả bản không nén
+      return giaiNen(d.than).then(function (t) { GUONG[duong] = {ver: d.ver, ma: d.ma, kieu: d.kieu, than: t}; return d; });
+    }).then(function (d) {
+      if (!d || d.het) return d;
+      g = GUONG[duong];
       if (!g) return null;
       // bản gương được chụp cách đây "tuoi" giây: đẩy giờ máy chủ (bay_gio) lên cho đúng, để đồng hồ các máy không lệch
       var tuoi = +d.tuoi || 0;

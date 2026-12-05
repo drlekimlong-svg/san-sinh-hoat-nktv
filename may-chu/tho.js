@@ -27,6 +27,13 @@ function bam(s) {   // dấu băm nhanh, đủ để biết nội dung đổi ha
   return (h >>> 0).toString(36) + ':' + s.length;
 }
 const boNhieu = s => s.replace(/"bay_gio":\s*-?[\d.]+/g, '');   // giờ máy chủ đổi mỗi lần hỏi: không tính là thay đổi
+// gzip + base64, đánh dấu "gz:"; cau_noi.js giải nén. Gương máy Ban cố vấn 60 KB còn khoảng 24 KB.
+async function nen(s) {
+  const b = new Uint8Array(await new Response(new Blob([s]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+  let bin = '';
+  for (let i = 0; i < b.length; i += 0x8000) bin += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000));
+  return 'gz:' + btoa(bin);
+}
 
 function goi(phuong, duong, than) {
   return JSON.parse(C.goi(APP.ten, phuong, duong, than || ''));
@@ -60,6 +67,7 @@ async function lamMoiGuong() {
   // gương trước, bản tin thay đổi sau cùng: máy nhà thấy tin mới thì gương đã mới
   ds.sort((a, b) => (a.tin ? 1 : 0) - (b.tin ? 1 : 0));
   for (const x of ds) {
+    if (!x.tin && x.than.length > 3000) x.than = await nen(x.than);
     if (x.tin && lo.length) await day();
     lo.push(x); co += x.than.length;
     if (co > 600000) await day();
@@ -94,7 +102,7 @@ async function ghiDuLieu(epBuoc) {
     if (epBuoc || TEP_DA_GHI.get(td) !== s) { TEP_DA_GHI.set(td, s); doi.push([td, s]); }   // Ghi ngay, Dừng: ghi lại cả khi lần trước ghi lỗi
   }
   for (const [td, s] of doi) bao('ghi_tep', {duong: td, noi_dung: s});
-  if (doi.length && (epBuoc || bayGio - lanSaoLuu > 15000)) {
+  if (doi.length && (epBuoc || bayGio - lanSaoLuu > 60000)) {   // sao lưu Supabase mỗi phút (tệp vẫn ghi về K: sau mỗi thay đổi): bớt lưu lượng tải lên
     lanSaoLuu = bayGio;
     for (const [td, day] of docDuLieu()) {
       if (td === 'cau_hinh.json' || td.includes('luu_tru/')) continue;
