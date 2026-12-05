@@ -124,7 +124,7 @@ $('#moChieu').onclick = () => {
 // tab màn chiếu sinh hoạt xin bản trình chiếu (có slide chốt, không để trên mạng)
 const kenh = new BroadcastChannel('cn_chieu');
 kenh.onmessage = e => {
-  if (!e.data || e.data.xin !== 'chieu' || !tho) return;
+  if (!e.data || e.data.xin !== 'chieu' || !tho || !Object.keys(CHIEU_HTML).length) return;   // tab Đấu trường không trả lời
   const html = CHIEU_HTML[`chieu_${comboDangChay}.html`] || CHIEU_HTML['chieu.html'];
   kenh.postMessage({html: html || null, loi: html ? null : `Thư mục web\\ không có chieu_${comboDangChay}.html`});
 };
