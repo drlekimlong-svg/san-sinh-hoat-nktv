@@ -31,12 +31,15 @@
   if (doi) history.replaceState(null, '', u.pathname + u.search + u.hash);
 
   function rpc(ten, than) {
+    // 4G chập chờn: một lời gọi treo quá 12 giây thì bỏ, để trang báo lỗi rồi thử lại thay vì đứng hình nhiều phút
+    var ctl = window.AbortController ? new AbortController() : null, hen = ctl ? setTimeout(function () { ctl.abort(); }, 12000) : 0;
     return fetch_goc(CH.url + '/rest/v1/rpc/' + ten, {
-      method: 'POST', cache: 'no-store',
+      method: 'POST', cache: 'no-store', signal: ctl ? ctl.signal : undefined,
       headers: {'Content-Type': 'application/json', apikey: CH.khoa},
       body: JSON.stringify(than)
     }).then(function (r) {
       return r.text().then(function (t) {
+        clearTimeout(hen);
         var d = null; try { d = t ? JSON.parse(t) : null; } catch (e) { d = t; }
         if (!r.ok) { var loi = new Error((d && d.message) || ('Lỗi ' + r.status)); loi.ma = r.status; throw loi; }
         return d;

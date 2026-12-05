@@ -23,4 +23,4 @@ tới laptop Ban cố vấn. Máy chủ Python chạy nguyên bản trong trình
 - Tạo phòng mới cần **mã máy chủ** (chỉ lưu băm trong `cau_noi.cai_dat`). Mỗi phòng có bí mật riêng của laptop chủ.
 - Ai có mã phòng thì gửi được yêu cầu như một máy trong wifi CLB trước đây; PIN và mã vào vẫn do app Python kiểm như cũ.
 
-Lược đồ: `supabase/0001_cau_noi.sql`.
+Lược đồ: `supabase/0001_cau_noi.sql`, sửa thêm `supabase/0002_sua_truoc_buoi_2.sql` (đã áp dụng 05/12/2026).

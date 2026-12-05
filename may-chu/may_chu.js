@@ -5,7 +5,8 @@ const $ = s => document.querySelector(s);
 const CFG = {url: 'https://znoyxldvlhxgllnpjgoy.supabase.co', khoa: 'sb_publishable_zW0AVYTI0p5MUeBY5kFZ7g_0NeoXDWf'};
 try { const thu = localStorage.getItem('cn_url_thu'); if (thu) CFG.url = thu; } catch (e) { /* bỏ qua */ }
 const Q = new URLSearchParams(location.search);
-const PYODIDE = Q.get('pyodide') || 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
+// ?pyodide= chỉ nhận bản cục bộ để chạy thử; không cho link lạ nạp script vào luồng đang giữ bí mật phòng và đáp án
+const PYODIDE = /^http:\/\/(localhost|127\.0\.0\.1)[:/]/.test(Q.get('pyodide') || '') ? Q.get('pyodide') : 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
 const GOC_TRANG = new URL('../', location.href).href;
 const APPS = {
   sh: {ten: 'sh', tep: 'may_chu.py', nhan: 'App sinh hoạt', thu_muc: 'sinh-hoat', chu_ky: 3000, nhip: 250},
@@ -77,8 +78,14 @@ function qr(el, url) {
   try { const q = qrcode(0, 'M'); q.addData(url); q.make(); el.innerHTML = q.createSvgTag({cellSize: 4, margin: 2, scalable: true}); } catch (e) { el.textContent = ''; }
 }
 
+// Mỗi app chỉ một máy chủ trong trình duyệt này: hai cửa sổ cùng chạy App sinh hoạt sẽ xử lý mỗi lệnh hai lần.
+const GIU = {};
+const giuKhoa = ten => GIU[ten] || !navigator.locks ? Promise.resolve(true) : new Promise(ok =>
+  navigator.locks.request('may_chu_nktv_' + ten, {ifAvailable: true}, l => { ok(!!l); if (l) { GIU[ten] = true; return new Promise(() => {}); } }));
+
 $('#batDau').onclick = async () => {
   const app = APPS[appChon];
+  if (!(await giuKhoa(app.ten))) return alert(`${app.nhan} đang chạy ở một cửa sổ khác của trình duyệt này. Cửa sổ này hãy chọn app còn lại.`);
   let maTao = localStorage.getItem('cn_ma_tao') || $('#maTao').value.trim();
   $('#batDau').disabled = true; $('#tt1').textContent = 'Đang đọc thư mục…';
   let tep;
@@ -119,7 +126,8 @@ $('#batDau').onclick = async () => {
 
 $('#moChieu').onclick = () => {
   const app = APPS[appChon];
-  window.open(`${GOC_TRANG}${app.thu_muc}/chieu.html?p=${localStorage.getItem('cn_phong_' + app.ten)}`, '_blank');
+  // cửa sổ riêng (không phải tab): tab Máy chủ vẫn là tab đang mở của cửa sổ mình, trình duyệt không cho ngủ
+  window.open(`${GOC_TRANG}${app.thu_muc}/chieu.html?p=${localStorage.getItem('cn_phong_' + app.ten)}`, 'chieu_' + app.ten, 'popup,width=1280,height=720');
 };
 // tab màn chiếu sinh hoạt xin bản trình chiếu (có slide chốt, không để trên mạng)
 const kenh = new BroadcastChannel('cn_chieu');

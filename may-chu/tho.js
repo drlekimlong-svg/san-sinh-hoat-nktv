@@ -31,7 +31,8 @@ const boNhieu = s => s.replace(/"bay_gio":\s*-?[\d.]+/g, '');   // giờ máy ch
 function goi(phuong, duong, than) {
   return JSON.parse(C.goi(APP.ten, phuong, duong, than || ''));
 }
-const laGuong = d => d.startsWith('/api/') && !d.startsWith('/api/xuat') && !d.startsWith('/api/su-kien');
+// chỉ làm gương cho đúng các đường trang thật hỏi: người ngoài có mã phòng không nhồi được khóa rác làm chậm vòng máy chủ
+const laGuong = d => /^\/api\/(thong-tin|(toi|trang-thai)\?token=[\w-]+|xem\?vai=(nha&nha=[\w-]+&may=[ABC]|(bcv|chieu)&pin=[^&]+))$/.test(d);
 
 async function lamMoiGuong() {
   const ds = [], bo = [];
@@ -171,7 +172,23 @@ if DIA_CHI_TRANG and hasattr(m, 'dia_chi'):
 _gh = getattr(m, 'CH', {}).get('gioi_han') if isinstance(getattr(m, 'CH', None), dict) else None
 if isinstance(_gh, dict) and _gh.get('tong', 0) < 60:
     _gh['tong'] = 60
+# Máy vào từ buổi trước (hơn 6 giờ) không còn token trên trang online nhưng vẫn chiếm chỗ (máy chiếu tối đa 1, Ban cố vấn 5): bỏ khi bật máy chủ.
+import time as _t
+_may = getattr(m, 'TT', {}).get('may') if isinstance(getattr(m, 'TT', None), dict) else None
+SO_MAY_CU = 0
+if isinstance(_may, dict):
+    _cu = [k for k, x in _may.items() if _t.time() - float(x.get('luc') or 0) > 6 * 3600]
+    for k in _cu:
+        _may.pop(k, None)
+    SO_MAY_CU = len(_cu)
+    _dk = m.TT.get('phien', {}).get('dk')
+    if _cu and _dk and _dk.get('mid') not in [x.get('mid') for x in _may.values()]:
+        m.TT['phien']['dk'] = None
+    if _cu:
+        m.luu()
 `);
+    const soCu = py.globals.get('SO_MAY_CU');
+    if (soCu) log(`Đã bỏ ${soCu} máy vào từ buổi trước (giữ chỗ cho máy mới).`);
     C = py.pyimport('cau_noi_py');
     await ghiDuLieu(true);   // cau_hinh.json mới tạo (PIN) được ghi về thư mục
     const pin = (() => { try { return JSON.parse(py.FS.readFile(goc + '/cau_hinh.json', {encoding: 'utf8'})).pin_bcv; } catch (x) { return ''; } })();

@@ -21,6 +21,7 @@ input[type=text],input[type=password]{font:inherit;padding:7px 10px;border:1px s
 .so{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.so div{background:#0F5F5C0d;border-radius:8px;padding:8px}
 .so b{display:block;font-size:20px}
 a{color:var(--teal)}
+#pin{filter:blur(10px);cursor:pointer;user-select:none}#pin:active{filter:none}
 </style></head>
 <body>
 <header><h1>Máy chủ sinh hoạt online · CLB Ngoại khoa Trưng Vương</h1>
@@ -41,7 +42,7 @@ a{color:var(--teal)}
 
 <section class="the an" id="b2">
   <h2>Đang chạy: <span id="tenApp"></span></h2>
-  <div class="hang"><span>Mã phòng</span><span class="lon" id="maPhong"></span><span>· PIN Ban cố vấn, màn chiếu</span><span class="lon" id="pin"></span></div>
+  <div class="hang"><span>Mã phòng</span><span class="lon" id="maPhong"></span><span>· PIN Ban cố vấn, màn chiếu (giữ chuột lên ô mờ để xem)</span><span class="lon" id="pin"></span></div>
   <div class="qr" style="margin-top:10px">
     <div><div id="qrNha"></div><b>Máy các nhà, Ban cố vấn</b><br><a id="linkNha" target="_blank"></a></div>
     <div id="khuChieu"><p><button class="chinh" id="moChieu">Mở màn chiếu (tab mới trên laptop này)</button></p>
