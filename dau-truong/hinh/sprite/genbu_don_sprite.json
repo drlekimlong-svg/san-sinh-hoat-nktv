@@ -1,0 +1,215 @@
+{
+ "frames": [
+  {
+   "filename": "genbu-don 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 40
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 40
+   },
+   "sourceSize": {
+    "w": 80,
+    "h": 40
+   },
+   "duration": 67
+  },
+  {
+   "filename": "genbu-don 1",
+   "frame": {
+    "x": 80,
+    "y": 0,
+    "w": 80,
+    "h": 40
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 40
+   },
+   "sourceSize": {
+    "w": 80,
+    "h": 40
+   },
+   "duration": 67
+  },
+  {
+   "filename": "genbu-don 2",
+   "frame": {
+    "x": 0,
+    "y": 40,
+    "w": 80,
+    "h": 40
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 40
+   },
+   "sourceSize": {
+    "w": 80,
+    "h": 40
+   },
+   "duration": 67
+  },
+  {
+   "filename": "genbu-don 3",
+   "frame": {
+    "x": 80,
+    "y": 40,
+    "w": 80,
+    "h": 40
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 40
+   },
+   "sourceSize": {
+    "w": 80,
+    "h": 40
+   },
+   "duration": 67
+  },
+  {
+   "filename": "genbu-don 4",
+   "frame": {
+    "x": 0,
+    "y": 80,
+    "w": 80,
+    "h": 40
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 40
+   },
+   "sourceSize": {
+    "w": 80,
+    "h": 40
+   },
+   "duration": 67
+  },
+  {
+   "filename": "genbu-don 5",
+   "frame": {
+    "x": 80,
+    "y": 80,
+    "w": 80,
+    "h": 40
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 40
+   },
+   "sourceSize": {
+    "w": 80,
+    "h": 40
+   },
+   "duration": 67
+  },
+  {
+   "filename": "genbu-don 6",
+   "frame": {
+    "x": 0,
+    "y": 120,
+    "w": 80,
+    "h": 40
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 40
+   },
+   "sourceSize": {
+    "w": 80,
+    "h": 40
+   },
+   "duration": 67
+  },
+  {
+   "filename": "genbu-don 7",
+   "frame": {
+    "x": 80,
+    "y": 120,
+    "w": 80,
+    "h": 40
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 40
+   },
+   "sourceSize": {
+    "w": 80,
+    "h": 40
+   },
+   "duration": 67
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "genbu-don.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 160,
+   "h": 160
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "genbu-don",
+    "from": 0,
+    "to": 7,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "mascots/genbu-don",
+   "name": "Genbu – đạn",
+   "fps": 15,
+   "loop": true,
+   "frames": 8,
+   "frameSize": [
+    80,
+    40
+   ],
+   "pivot": [
+    40,
+    20
+   ],
+   "columns": 2
+  }
+ }
+}

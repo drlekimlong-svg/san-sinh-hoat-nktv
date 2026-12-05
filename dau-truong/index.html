@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi"><head>
+<script src="../cau_noi.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đấu trường Ngoại khoa Trưng Vương</title><link rel="stylesheet" href="chung.css"></head>
+<body>
+<div class="top"><h1><img src="hinh/logo_clb.png" alt="" style="height:1.4em;vertical-align:middle;background:#F0EEE9;border-radius:50%;padding:3px"> Đấu trường Ngoại khoa Trưng Vương</h1></div>
+<div class="wrap">
+  <div class="panel">
+    <h2>Máy của nhà</h2>
+    <p class="muted">Máy A: người lên thi, đặt gần bục giảng. Máy B: nhóm trưởng. Máy C: cả nhà xem.</p>
+    <div class="row" id="nhaDs"></div>
+    <div class="row" style="margin-top:10px">
+      <button data-may="A">Máy A · người lên thi</button>
+      <button data-may="B">Máy B · nhóm trưởng</button>
+      <button data-may="C">Máy C · cả nhà xem</button>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>Ban cố vấn và màn chiếu</h2>
+    <div class="row"><input id="pin" placeholder="Mã PIN" inputmode="numeric" style="width:140px">
+      <button class="pri" id="bcv">Vào Ban cố vấn</button><button id="chieu">Mở màn chiếu</button></div>
+  </div>
+</div>
+<script src="chung.js"></script>
+<script>
+let chon = localStorage.getItem('dt_nha') || null;
+function ve() {
+  $('#nhaDs').innerHTML = Object.keys(TEN).map(id => `<button data-nha="${id}" style="border:3px solid ${chon === id ? MAU[id] : 'transparent'};${chon === id ? 'background:#2b3550' : ''}"><img src="hinh/${id}.png" style="width:44px;height:44px;vertical-align:middle;object-fit:contain"> ${TEN[id]}</button>`).join('');
+}
+ve();
+document.addEventListener('click', e => {
+  const n = e.target.closest('[data-nha]'); if (n) { chon = n.dataset.nha; localStorage.setItem('dt_nha', chon); ve(); }
+  const m = e.target.closest('[data-may]'); if (m) { if (!chon) return toast('Chọn nhà trước.'); location.href = `nha.html?nha=${chon}&may=${m.dataset.may}`; }
+});
+$('#pin').value = localStorage.getItem('dt_pin') || '';
+$('#bcv').onclick = () => { localStorage.setItem('dt_pin', $('#pin').value.trim()); location.href = 'bcv.html'; };
+$('#chieu').onclick = () => { localStorage.setItem('dt_pin', $('#pin').value.trim()); location.href = 'chieu.html'; };
+</script>
+</body></html>

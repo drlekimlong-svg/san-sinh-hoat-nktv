@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Máy chủ sinh hoạt online · NKTV</title>
+<style>
+:root{--teal:#0F5F5C;--nen:#F0EEE9;--chu:#16211F;--nhan:#E9A23B;--do:#BF402A}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,"Segoe UI",sans-serif;background:var(--nen);color:var(--chu)}
+header{background:var(--teal);color:#fff;padding:14px 20px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;opacity:.85}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;gap:14px}
+.the{background:#fff;border-radius:10px;padding:14px 16px;box-shadow:0 1px 3px #0002}
+.the h2{margin:0 0 8px;font-size:17px;color:var(--teal)}
+button{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #0003;background:#fff;cursor:pointer}
+button.chinh{background:var(--teal);color:#fff;border-color:var(--teal)}button:disabled{opacity:.5;cursor:default}
+label.chon{display:block;padding:8px 10px;border:2px solid #0001;border-radius:8px;margin:6px 0;cursor:pointer}
+label.chon:has(input:checked){border-color:var(--teal);background:#0F5F5C10}
+input[type=text],input[type=password]{font:inherit;padding:7px 10px;border:1px solid #0003;border-radius:8px;width:220px}
+.hang{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.lon{font-size:28px;font-weight:700;letter-spacing:2px;color:var(--teal)}
+#log{font:12px/1.4 ui-monospace,Consolas,monospace;background:#16211F;color:#cfe;padding:10px;border-radius:8px;height:180px;overflow:auto;white-space:pre-wrap}
+.qr{display:flex;gap:18px;flex-wrap:wrap}.qr div{text-align:center}.qr svg{width:190px;height:190px;background:#fff}
+.muted{color:#556}.canh{color:var(--do);font-weight:600}.an{display:none}
+.so{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.so div{background:#0F5F5C0d;border-radius:8px;padding:8px}
+.so b{display:block;font-size:20px}
+a{color:var(--teal)}
+</style></head>
+<body>
+<header><h1>Máy chủ sinh hoạt online · CLB Ngoại khoa Trưng Vương</h1>
+<p>Chạy trên laptop Ban cố vấn. Giữ tab này mở suốt buổi; các máy nhà nối qua Internet, không cần router.</p></header>
+<main>
+<section class="the" id="b1">
+  <h2>1. Chọn app</h2>
+  <label class="chon"><input type="radio" name="app" value="sh" checked> <b>App sinh hoạt</b> (buổi 1, 2, 3: hồ sơ, thẻ, hàng đợi câu hỏi, tình huống, phiếu một phút…). Thư mục <code>APP_SINH_HOAT</code></label>
+  <label class="chon"><input type="radio" name="app" value="dt"> <b>Đấu trường 6 nhà</b>. Thư mục <code>APP_DAU_TRUONG</code></label>
+  <h2 style="margin-top:14px">2. Chọn thư mục app trên máy này</h2>
+  <p class="muted">App đọc mã và nội dung (có đáp án) từ thư mục trên laptop, không đưa lên mạng. Dữ liệu buổi được ghi lại vào <code>du_lieu\</code> của chính thư mục đó, nên nếu mất Internet vẫn chạy tiếp được bằng <code>chay_may_chu.bat</code> như cũ.</p>
+  <div class="hang"><button id="chonTM">Chọn thư mục…</button><button id="tmCu" class="an">Dùng lại thư mục lần trước</button><span id="tmTen" class="muted"></span></div>
+  <div id="oMaTao" class="an" style="margin-top:12px"><h2>3. Mã máy chủ</h2>
+    <p class="muted">Chỉ hỏi lần đầu trên laptop này (anh Long giữ mã, xem tệp <code>MA_MAY_CHU_KHONG_CHIA_SE.txt</code>).</p>
+    <input type="password" id="maTao" placeholder="Mã máy chủ"></div>
+  <div class="hang" style="margin-top:14px"><button class="chinh" id="batDau" disabled>Bắt đầu</button><span id="tt1" class="muted"></span></div>
+</section>
+
+<section class="the an" id="b2">
+  <h2>Đang chạy: <span id="tenApp"></span></h2>
+  <div class="hang"><span>Mã phòng</span><span class="lon" id="maPhong"></span><span>· PIN Ban cố vấn, màn chiếu</span><span class="lon" id="pin"></span></div>
+  <div class="qr" style="margin-top:10px">
+    <div><div id="qrNha"></div><b>Máy các nhà, Ban cố vấn</b><br><a id="linkNha" target="_blank"></a></div>
+    <div id="khuChieu"><p><button class="chinh" id="moChieu">Mở màn chiếu (tab mới trên laptop này)</button></p>
+      <p class="muted" id="ghiChieu"></p></div>
+  </div>
+  <div class="so" style="margin-top:12px">
+    <div><b id="sYc">0</b>yêu cầu đã trả lời</div><div><b id="sPost">0</b>lệnh gửi lên</div><div><b id="sGuong">0</b>trang đang theo dõi</div>
+    <div><b id="sVong">–</b>ms mỗi vòng</div><div><b id="sLoi">0</b>lỗi</div><div><b id="sGhi">–</b>ghi về thư mục lần cuối</div>
+  </div>
+  <p id="canh" class="canh"></p>
+  <div class="hang"><button id="ghiNgay">Ghi dữ liệu về thư mục ngay</button><button id="dung">Dừng máy chủ</button></div>
+</section>
+
+<section class="the"><h2>Nhật ký</h2><div id="log"></div></section>
+</main>
+<script src="../sinh-hoat/qrcode.js"></script>
+<script src="may_chu.js"></script>
+</body></html>

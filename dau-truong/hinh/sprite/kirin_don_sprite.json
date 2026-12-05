@@ -1,0 +1,215 @@
+{
+ "frames": [
+  {
+   "filename": "kirin-don 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 36
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 36
+   },
+   "sourceSize": {
+    "w": 80,
+    "h": 36
+   },
+   "duration": 67
+  },
+  {
+   "filename": "kirin-don 1",
+   "frame": {
+    "x": 80,
+    "y": 0,
+    "w": 80,
+    "h": 36
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 36
+   },
+   "sourceSize": {
+    "w": 80,
+    "h": 36
+   },
+   "duration": 67
+  },
+  {
+   "filename": "kirin-don 2",
+   "frame": {
+    "x": 0,
+    "y": 36,
+    "w": 80,
+    "h": 36
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 36
+   },
+   "sourceSize": {
+    "w": 80,
+    "h": 36
+   },
+   "duration": 67
+  },
+  {
+   "filename": "kirin-don 3",
+   "frame": {
+    "x": 80,
+    "y": 36,
+    "w": 80,
+    "h": 36
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 36
+   },
+   "sourceSize": {
+    "w": 80,
+    "h": 36
+   },
+   "duration": 67
+  },
+  {
+   "filename": "kirin-don 4",
+   "frame": {
+    "x": 0,
+    "y": 72,
+    "w": 80,
+    "h": 36
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 36
+   },
+   "sourceSize": {
+    "w": 80,
+    "h": 36
+   },
+   "duration": 67
+  },
+  {
+   "filename": "kirin-don 5",
+   "frame": {
+    "x": 80,
+    "y": 72,
+    "w": 80,
+    "h": 36
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 36
+   },
+   "sourceSize": {
+    "w": 80,
+    "h": 36
+   },
+   "duration": 67
+  },
+  {
+   "filename": "kirin-don 6",
+   "frame": {
+    "x": 0,
+    "y": 108,
+    "w": 80,
+    "h": 36
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 36
+   },
+   "sourceSize": {
+    "w": 80,
+    "h": 36
+   },
+   "duration": 67
+  },
+  {
+   "filename": "kirin-don 7",
+   "frame": {
+    "x": 80,
+    "y": 108,
+    "w": 80,
+    "h": 36
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 36
+   },
+   "sourceSize": {
+    "w": 80,
+    "h": 36
+   },
+   "duration": 67
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "kirin-don.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 160,
+   "h": 144
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "kirin-don",
+    "from": 0,
+    "to": 7,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "mascots/kirin-don",
+   "name": "Kirin – đạn",
+   "fps": 15,
+   "loop": true,
+   "frames": 8,
+   "frameSize": [
+    80,
+    36
+   ],
+   "pivot": [
+    40,
+    18
+   ],
+   "columns": 2
+  }
+ }
+}

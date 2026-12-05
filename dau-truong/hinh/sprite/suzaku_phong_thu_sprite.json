@@ -1,0 +1,721 @@
+{
+ "frames": [
+  {
+   "filename": "suzaku-phong-thu 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-phong-thu 1",
+   "frame": {
+    "x": 240,
+    "y": 0,
+    "w": 240,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-phong-thu 2",
+   "frame": {
+    "x": 480,
+    "y": 0,
+    "w": 240,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-phong-thu 3",
+   "frame": {
+    "x": 720,
+    "y": 0,
+    "w": 240,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-phong-thu 4",
+   "frame": {
+    "x": 960,
+    "y": 0,
+    "w": 240,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-phong-thu 5",
+   "frame": {
+    "x": 0,
+    "y": 132,
+    "w": 240,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-phong-thu 6",
+   "frame": {
+    "x": 240,
+    "y": 132,
+    "w": 240,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-phong-thu 7",
+   "frame": {
+    "x": 480,
+    "y": 132,
+    "w": 240,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-phong-thu 8",
+   "frame": {
+    "x": 720,
+    "y": 132,
+    "w": 240,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-phong-thu 9",
+   "frame": {
+    "x": 960,
+    "y": 132,
+    "w": 240,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-phong-thu 10",
+   "frame": {
+    "x": 0,
+    "y": 264,
+    "w": 240,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-phong-thu 11",
+   "frame": {
+    "x": 240,
+    "y": 264,
+    "w": 240,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-phong-thu 12",
+   "frame": {
+    "x": 480,
+    "y": 264,
+    "w": 240,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-phong-thu 13",
+   "frame": {
+    "x": 720,
+    "y": 264,
+    "w": 240,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-phong-thu 14",
+   "frame": {
+    "x": 960,
+    "y": 264,
+    "w": 240,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-phong-thu 15",
+   "frame": {
+    "x": 0,
+    "y": 396,
+    "w": 240,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-phong-thu 16",
+   "frame": {
+    "x": 240,
+    "y": 396,
+    "w": 240,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-phong-thu 17",
+   "frame": {
+    "x": 480,
+    "y": 396,
+    "w": 240,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-phong-thu 18",
+   "frame": {
+    "x": 720,
+    "y": 396,
+    "w": 240,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-phong-thu 19",
+   "frame": {
+    "x": 960,
+    "y": 396,
+    "w": 240,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-phong-thu 20",
+   "frame": {
+    "x": 0,
+    "y": 528,
+    "w": 240,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-phong-thu 21",
+   "frame": {
+    "x": 240,
+    "y": 528,
+    "w": 240,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-phong-thu 22",
+   "frame": {
+    "x": 480,
+    "y": 528,
+    "w": 240,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-phong-thu 23",
+   "frame": {
+    "x": 720,
+    "y": 528,
+    "w": 240,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-phong-thu 24",
+   "frame": {
+    "x": 960,
+    "y": 528,
+    "w": 240,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-phong-thu 25",
+   "frame": {
+    "x": 0,
+    "y": 660,
+    "w": 240,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-phong-thu 26",
+   "frame": {
+    "x": 240,
+    "y": 660,
+    "w": 240,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-phong-thu 27",
+   "frame": {
+    "x": 480,
+    "y": 660,
+    "w": 240,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-phong-thu 28",
+   "frame": {
+    "x": 720,
+    "y": 660,
+    "w": 240,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-phong-thu 29",
+   "frame": {
+    "x": 960,
+    "y": 660,
+    "w": 240,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-phong-thu 30",
+   "frame": {
+    "x": 0,
+    "y": 792,
+    "w": 240,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 132
+   },
+   "duration": 67
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "suzaku-phong-thu.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1200,
+   "h": 924
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "suzaku-phong-thu",
+    "from": 0,
+    "to": 30,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "mascots/suzaku-phong-thu",
+   "name": "Suzaku – phòng thủ",
+   "fps": 15,
+   "loop": true,
+   "frames": 31,
+   "frameSize": [
+    240,
+    132
+   ],
+   "pivot": [
+    72,
+    118
+   ],
+   "columns": 5
+  }
+ }
+}

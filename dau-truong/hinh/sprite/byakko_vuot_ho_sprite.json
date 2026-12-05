@@ -1,0 +1,369 @@
+{
+ "frames": [
+  {
+   "filename": "byakko-vuot-ho 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 140
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 140
+   },
+   "sourceSize": {
+    "w": 140,
+    "h": 140
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-vuot-ho 1",
+   "frame": {
+    "x": 140,
+    "y": 0,
+    "w": 140,
+    "h": 140
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 140
+   },
+   "sourceSize": {
+    "w": 140,
+    "h": 140
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-vuot-ho 2",
+   "frame": {
+    "x": 280,
+    "y": 0,
+    "w": 140,
+    "h": 140
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 140
+   },
+   "sourceSize": {
+    "w": 140,
+    "h": 140
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-vuot-ho 3",
+   "frame": {
+    "x": 420,
+    "y": 0,
+    "w": 140,
+    "h": 140
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 140
+   },
+   "sourceSize": {
+    "w": 140,
+    "h": 140
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-vuot-ho 4",
+   "frame": {
+    "x": 0,
+    "y": 140,
+    "w": 140,
+    "h": 140
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 140
+   },
+   "sourceSize": {
+    "w": 140,
+    "h": 140
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-vuot-ho 5",
+   "frame": {
+    "x": 140,
+    "y": 140,
+    "w": 140,
+    "h": 140
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 140
+   },
+   "sourceSize": {
+    "w": 140,
+    "h": 140
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-vuot-ho 6",
+   "frame": {
+    "x": 280,
+    "y": 140,
+    "w": 140,
+    "h": 140
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 140
+   },
+   "sourceSize": {
+    "w": 140,
+    "h": 140
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-vuot-ho 7",
+   "frame": {
+    "x": 420,
+    "y": 140,
+    "w": 140,
+    "h": 140
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 140
+   },
+   "sourceSize": {
+    "w": 140,
+    "h": 140
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-vuot-ho 8",
+   "frame": {
+    "x": 0,
+    "y": 280,
+    "w": 140,
+    "h": 140
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 140
+   },
+   "sourceSize": {
+    "w": 140,
+    "h": 140
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-vuot-ho 9",
+   "frame": {
+    "x": 140,
+    "y": 280,
+    "w": 140,
+    "h": 140
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 140
+   },
+   "sourceSize": {
+    "w": 140,
+    "h": 140
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-vuot-ho 10",
+   "frame": {
+    "x": 280,
+    "y": 280,
+    "w": 140,
+    "h": 140
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 140
+   },
+   "sourceSize": {
+    "w": 140,
+    "h": 140
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-vuot-ho 11",
+   "frame": {
+    "x": 420,
+    "y": 280,
+    "w": 140,
+    "h": 140
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 140
+   },
+   "sourceSize": {
+    "w": 140,
+    "h": 140
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-vuot-ho 12",
+   "frame": {
+    "x": 0,
+    "y": 420,
+    "w": 140,
+    "h": 140
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 140
+   },
+   "sourceSize": {
+    "w": 140,
+    "h": 140
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-vuot-ho 13",
+   "frame": {
+    "x": 140,
+    "y": 420,
+    "w": 140,
+    "h": 140
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 140
+   },
+   "sourceSize": {
+    "w": 140,
+    "h": 140
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-vuot-ho 14",
+   "frame": {
+    "x": 280,
+    "y": 420,
+    "w": 140,
+    "h": 140
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 140
+   },
+   "sourceSize": {
+    "w": 140,
+    "h": 140
+   },
+   "duration": 67
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "byakko-vuot-ho.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 560,
+   "h": 560
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "byakko-vuot-ho",
+    "from": 0,
+    "to": 14,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "mascots/byakko-vuot-ho",
+   "name": "Byakko – Vuốt hổ",
+   "fps": 15,
+   "loop": false,
+   "frames": 15,
+   "frameSize": [
+    140,
+    140
+   ],
+   "pivot": [
+    70,
+    70
+   ],
+   "columns": 4
+  }
+ }
+}

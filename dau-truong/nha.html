@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="vi"><head>
+<script src="../cau_noi.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đấu trường · máy nhà</title><link rel="stylesheet" href="chung.css">
+<style>
+.hd{display:flex;gap:12px;align-items:center}
+.hd img{width:84px;height:72px;object-fit:contain;image-rendering:pixelated}
+.timer{font-size:34px;font-weight:900;margin-left:auto;font-variant-numeric:tabular-nums}
+.timer.low{color:#ff6b6b}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:8px}
+.names button{text-align:left}
+.names button.sel{background:var(--gold);color:#111;font-weight:800}
+.flipcard{font-size:30px;font-weight:900;padding:22px;border-radius:16px;text-align:center}
+.flipcard.S{background:linear-gradient(135deg,#6b3fd1,#2a1a66)}.flipcard.J{background:linear-gradient(135deg,#1f8a70,#0e3d33)}
+.res{display:flex;gap:10px;flex-wrap:wrap}.res div{background:var(--panel2);border-radius:10px;padding:8px 12px}
+.houses{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.houses .h{display:flex;gap:8px;align-items:center;background:var(--panel2);border-radius:10px;padding:6px 8px}
+.houses img{width:36px;height:36px;image-rendering:pixelated}
+.opt-t label{display:flex;gap:8px;align-items:center;background:var(--panel2);padding:8px 10px;border-radius:10px;margin:4px 0;cursor:pointer}
+.opt-t label.dis{opacity:.4}
+.kn{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.kn div{background:var(--panel2);border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.4;border-left:4px solid #44506e}
+.kn div.du{border-left-color:var(--mp)}.kn div.mo{border-left-color:#b48cff}.kn div b{font-size:15px}
+.kn .mpc{float:right;font-weight:800;color:var(--mp)}
+.ls{font-size:14px;line-height:1.5}.ls .lu{background:var(--panel2);border-radius:10px;padding:8px 10px;margin:6px 0}
+.ls .dn{display:inline-block;margin:2px 8px 2px 0}.ls .hpd{display:inline-block;margin:2px 6px 2px 0;padding:1px 7px;border-radius:999px;background:#0b0f18;font-size:13px}
+</style></head>
+<body>
+<div class="top"><h1 id="tieuDe">Đấu trường</h1><span class="r" id="pha"></span></div>
+<div class="wrap">
+  <div class="panel hd"><img id="avt"><div style="flex:1"><div style="font-size:22px;font-weight:800" id="tenNha"></div><div id="hpmp"></div></div><div class="timer" id="timer"></div></div>
+  <div class="panel" id="boBaiP" style="display:none"><h2>🃏 Bộ thẻ ma thuật</h2><div id="boBai"></div><p class="muted" id="boGoiY"></p></div>
+  <div id="noiDung"></div>
+  <div class="err" id="err"></div>
+</div>
+<script src="chung.js"></script><script src="bo_bai.js"></script>
+<script>
+const NHA = q.get('nha'), MAY = q.get('may');
+let D = null, ky = '', tam = {};
+const bo = MAY !== 'A' ? new BoBai($('#boBai'), vt => lenh({lenh: 'lat_the', vt})) : null;
+document.title = `${TEN[NHA]} · máy ${MAY}`;
+$('#tieuDe').textContent = `⚔️ ${TEN[NHA]} · Máy ${MAY} ${MAY === 'A' ? '(người lên thi)' : MAY === 'B' ? '(nhóm trưởng)' : '(cả nhà xem)'}`;
+$('#avt').src = `hinh/pixel/${NHA}.png`; $('#avt').onerror = () => $('#avt').src = `hinh/${NHA}.png`;
+$('#tenNha').textContent = TEN[NHA]; $('#tenNha').style.color = MAU[NHA];
+
+async function lenh(d) {
+  $('#err').textContent = '';
+  try { await gui('/api/nha', {nha: NHA, may: MAY, ...d}); await tai(true); }
+  catch (e) { $('#err').textContent = e.message; }
+}
+function ketQua(kq) {
+  if (!kq) return '';
+  return `<div class="res"><div>Cá nhân (máy A): <b>${kq.a ? '✅ đúng' : '❌ sai'}</b></div><div>Nhóm (máy B): <b>${kq.b ? '✅ đúng' : '❌ sai'}</b></div>
+    <div>⚔️ Tấn công <b>${kq.atk}</b></div><div>🛡 Phòng thủ <b>${kq.def}</b></div><div>🔷 MP <b>+${kq.mp}</b></div></div>`;
+}
+function veCau(c, tl, choSua) {
+  if (!c) return '';
+  let h = `<div class="muted">Câu ${esc(c.so)} · ${esc(c.van_de)}</div><div class="q">${esc(c.hoi)}</div>`;
+  if (c.loai === 'mcq') {
+    h += `<div class="opts">${c.chon.map((t, i) => { const L = 'ABCD'[i];
+      const cls = ['opt', tl === L ? 'sel' : '', c.goi_y === L ? 'gach' : '', c.dap === L ? 'right' : ''].join(' ');
+      return `<button class="${cls}" ${choSua && c.goi_y !== L ? `data-tl="${L}"` : 'disabled'}><b style="background:${MAU_CHON[i]}">${L}</b>${esc(t)}</button>`; }).join('')}</div>`;
+  } else if (choSua) {
+    h += `<div class="row" style="margin-top:10px"><input id="soTl" inputmode="decimal" placeholder="Nhập số, ví dụ 0,49" value="${esc(tam.so ?? tl ?? '')}" style="font-size:22px;width:220px"><button class="pri" id="guiSo">Gửi</button>${tl ? `<span class="muted">Đã gửi: <b>${esc(tl)}</b></span>` : ''}</div>`;
+  } else if (tl) h += `<p>Đã gửi: <b>${esc(tl)}</b></p>`;
+  if (c.dap) h += `<div class="ans"><b>Đáp án: ${esc(c.loai === 'mcq' ? c.dap + '. ' + c.chon['ABCD'.indexOf(c.dap)] : c.dap)}</b><br>${esc(c.giai)}<small>Nguồn: ${esc(c.nguon)}</small></div>`;
+  return h;
+}
+function veA(t) {
+  const p = D.pha; let h = '';
+  if (p === 'cho') return `<div class="panel">Chờ Ban cố vấn mở lượt.</div>`;
+  if (p === 'lat_the' || p === 'tra_loi') {
+    if (!t.the) return `<div class="panel">Chờ nhóm trưởng lật thẻ trên máy B.</div>`;
+    h += `<div class="panel"><div class="flipcard ${t.the}">Thẻ ${t.the === 'S' ? 'SENIOR' : 'JUNIOR'}</div><p>Một ${t.the === 'S' ? 'Senior' : 'Junior'} của nhà ngồi vào máy này. Câu hỏi hiện khi Ban cố vấn mở.</p></div>`;
+    if (p === 'tra_loi') h += `<div class="panel">${veCau(D.cau, t.tl, true)}<p class="muted">Chọn xong là đã gửi; còn giờ thì đổi được. Không bàn với nhóm.</p></div>`;
+    return h;
+  }
+  return `<div class="panel">${veCau(D.cau, t.tl, false)}${ketQua(t.kq)}</div>`;
+}
+function chienLuoc(t) {
+  const kq = t.kq || {}, cl = t.cl || {}, kn = D.kn_mascot, song = D.cac_nha.filter(x => x.id !== NHA && !x.ko);
+  const atk = kq.atk > 0 && !t.ko;
+  const sel = (k, v) => (tam[k] ?? cl[k] ?? '') === v ? 'checked' : '';
+  let h = `<div class="panel"><h2>Chiến lược (máy B chốt)</h2>`;
+  if (t.ko) h += `<p>Nhà đang bất tỉnh: không tấn công, không bị đánh. Có đáp án đúng ở lượt này thì hồi ${10} HP.</p>`;
+  h += `<div class="opt-t"><b>Tấn công nhà nào?</b> ${atk ? '' : '<span class="muted">(lượt này không có điểm tấn công)</span>'}
+    ${song.map(x => `<label class="${atk ? '' : 'dis'}"><input type="radio" name="muc_tieu" value="${x.id}" ${sel('muc_tieu', x.id)} ${atk ? '' : 'disabled'}><img src="hinh/pixel/${x.id}.png" style="width:28px;image-rendering:pixelated"> ${TEN[x.id]} · ${x.hp} HP</label>`).join('')}
+    <p class="muted">Không chọn thì app chọn ngẫu nhiên.</p></div>`;
+  const canAtk = kn.can === 'atk';
+  h += `<div class="opt-t"><b>Kỹ năng mascot</b>
+    <label class="${(canAtk && !atk) || NHA === 'kirin' ? 'dis' : ''}"><input type="checkbox" name="mascot" ${(tam.mascot ?? cl.mascot) ? 'checked' : ''} ${(canAtk && !atk) || NHA === 'kirin' ? 'disabled' : ''}> ✨ ${esc(kn.ten)} (${kn.mp} MP): ${esc(kn.mo_ta)}</label>`;
+  if (NHA === 'seiryu') h += `<div class="row">Hồi cho: <select name="muc_tieu_hoi">${D.cac_nha.map(x => `<option value="${x.id}" ${(tam.muc_tieu_hoi ?? cl.muc_tieu_hoi ?? 'seiryu') === x.id ? 'selected' : ''}>${TEN[x.id]} (${x.hp} HP)</option>`).join('')}</select></div>`;
+  h += `</div><div class="opt-t"><b>Kỹ năng chung</b>
+    <label><input type="radio" name="chung" value="" ${sel('chung', '')}> Không dùng</label>
+    ${Object.entries(D.kn_chung).map(([k, v]) => `<label><input type="radio" name="chung" value="${k}" ${sel('chung', k)}> ${esc(v.ten)} (${v.mp} MP): ${esc(v.mo_ta)}</label>`).join('')}</div>`;
+  if (t.kn_mo.length) h += `<div class="opt-t"><b>Kỹ năng ẩn đã mở (dùng một lần)</b>
+    <label><input type="radio" name="kn_mo" value="" ${sel('kn_mo', '')}> Chưa dùng</label>
+    ${t.kn_mo.map(k => `<label><input type="radio" name="kn_mo" value="${k.ma}" ${sel('kn_mo', k.ma)}> 🔓 ${esc(k.ten)}</label>`).join('')}
+    ${t.kn_mo.some(k => k.ma === 'lien_kich') ? `<div class="row">Liên kích đánh thêm: <select name="muc_tieu2"><option value="">ngẫu nhiên</option>${song.map(x => `<option value="${x.id}" ${(tam.muc_tieu2 ?? cl.muc_tieu2) === x.id ? 'selected' : ''}>${TEN[x.id]}</option>`).join('')}</select></div>` : ''}</div>`;
+  h += `<div class="row"><button class="pri" id="chot">Chốt chiến lược</button>${Object.keys(cl).length ? '<span class="tag">✔ đã chốt, còn giờ thì sửa được</span>' : ''}</div></div>`;
+  return h;
+}
+function veB(t) {
+  const p = D.pha; let h = '';
+  if (p === 'cho') return `<div class="panel">Chờ Ban cố vấn mở lượt.</div>`;
+  if (p === 'lat_the' || p === 'tra_loi') {
+    h += `<div class="panel">${t.the ? `<div class="flipcard ${t.the}">Thẻ ${t.the === 'S' ? 'SENIOR' : 'JUNIOR'}</div><p>Cử một ${t.the === 'S' ? 'Senior' : 'Junior'} lên máy A.</p>`
+      : `<div class="flipcard" style="background:#2a1d4d">👆 Chọn một thẻ úp ở bộ thẻ phía trên để lật</div>`}
+      <p class="muted">Bộ bài còn ${t.con_bo.S} Senior, ${t.con_bo.J} Junior.</p>
+      ${NHA === 'kirin' ? `<button id="kirin" ${D.cau && D.cau.goi_y ? 'disabled' : ''}>🍀 Điềm lành (2 MP): gạch một phương án sai, +15 khiên</button>` : ''}</div>`;
+    if (p === 'tra_loi') h += `<div class="panel"><h2>Đáp án của cả nhóm</h2>${veCau(D.cau, t.tl_b, true)}</div>`;
+    return h;
+  }
+  h += `<div class="panel">${veCau(D.cau, t.tl_b, false)}${ketQua(t.kq)}</div>`;
+  if (p === 'chien_luoc') h += chienLuoc(t);
+  else h += `<div class="panel">Nhìn lên màn chiếu.</div>`;
+  return h;
+}
+function veKyNang(t) {
+  const kn = D.kn_mascot, the = (cls, ten, mp, mo) => `<div class="${cls}">${mp != null ? `<span class="mpc">${mp} MP</span>` : ''}<b>${ten}</b><br>${mo}</div>`;
+  let h = `<div class="panel"><h2>✨ Kỹ năng · nhà đang có ${t.mp} MP</h2><div class="kn">`;
+  h += the(t.mp >= kn.mp ? 'du' : '', '🐉 ' + esc(kn.ten) + ' (mascot)', kn.mp, esc(kn.mo_ta));
+  for (const [k, v] of Object.entries(D.kn_chung)) h += the(t.mp >= v.mp ? 'du' : '', esc(v.ten), v.mp, esc(v.mo_ta) + (k === 'nhan_doi' && t.nhan_doi ? ' <b>(đã bật)</b>' : ''));
+  for (const k of t.kn_mo) h += the('mo', '🔓 ' + esc(k.ten) + ' · đang giữ', 0, esc(k.mo_ta) + '. Dùng một lần, chọn ở bước chiến lược.');
+  for (const a of t.an) h += the('mo', '🏅 ' + esc(a.ten), null, `Đã đạt: ${esc(a.dk)}.<br>Thưởng: ${esc(a.mo)}`);
+  h += `</div><p class="muted">Viền xanh là kỹ năng đủ MP để dùng. Còn ${D.so_an - t.an.length} kỹ năng ẩn chưa mở; điều kiện được giữ bí mật.</p></div>`;
+  return h;
+}
+function veLichSu() {
+  const ds = D.lich_su_tran || []; if (!ds.length) return '';
+  const ten = id => `<b style="color:${MAU[id]}">${TEN[id]}</b>`;
+  return `<div class="panel ls"><h2>📜 Diễn biến các trận đã qua</h2>${[...ds].reverse().map(l => {
+    const dong = l.ds.map(e => e.loai === 'don' ? `<span class="dn">${ten(e.tu)} ${e.nhan === 'doi' ? '↩' : '⚔'}${e.so} → ${ten(e.den)}${e.kn === 'lua' ? ' 🔥' : e.kn === 'hut' ? ' 🩸' : ''}</span>`
+      : e.loai === 'ky_nang' ? `<span class="dn">✨ ${ten(e.nha)}: ${esc(e.ten)}</span>`
+      : e.loai === 'hoi' ? `<span class="dn">💚 ${ten(e.nha)} +${e.so} (${esc(e.ten)})</span>`
+      : e.loai === 'chan' ? `<span class="dn">🛡 ${ten(e.nha)} chặn đòn</span>`
+      : e.loai === 'ko' ? `<span class="dn">💤 ${ten(e.nha)} bất tỉnh</span>` : '').join('');
+    const hp = Object.keys(l.hp).map(id => { const d = l.hp[id] - (l.hp_truoc || {})[id]; return `<span class="hpd" style="color:${MAU[id]}">${TEN[id]} ${l.hp[id]}${d ? ` (${d > 0 ? '+' : ''}${d})` : ''}</span>`; }).join('');
+    return `<div class="lu"><div class="muted">Lượt ${l.luot} · ${esc(l.van_de)}</div>${dong || '<span class="muted">Không ai ra đòn.</span>'}<div>${hp}</div></div>`; }).join('')}</div>`;
+}
+function veC(t) {
+  let h = '';
+  if (D.pha === 'lat_the' || D.pha === 'tra_loi') h += `<div class="panel">${theTag(t.the)} ${D.pha === 'tra_loi' ? `<span class="tag">Máy A ${t.da_gui_a ? '✔ đã trả lời' : '…'}</span><span class="tag">Máy B ${t.da_gui_b ? '✔ đã trả lời' : '…'}</span>` : ''}</div>`;
+  if (D.cau) h += `<div class="panel">${veCau(D.cau, t.tl_b, false)}${t.tl_a ? `<p>Máy A trả lời: <b>${esc(t.tl_a)}</b></p>` : ''}${ketQua(t.kq)}</div>`;
+  h += `<div class="panel"><h2>Các nhà</h2><div class="houses">${D.cac_nha.map(x => `<div class="h"><img src="hinh/pixel/${x.id}.png"><div style="flex:1"><b style="color:${MAU[x.id]}">${TEN[x.id]}</b> ${x.ko ? '💤' : ''}${x.lua ? '🔥' : ''}${hpBar(x.hp)}</div></div>`).join('')}</div></div>`;
+  h += `<div class="panel"><h2>Nhà mình</h2>
+    <p>Kỹ năng mascot: <b>${esc(D.kn_mascot.ten)}</b> (${D.kn_mascot.mp} MP): ${esc(D.kn_mascot.mo_ta)}</p>
+    <p>Thẻ đã lật: ${t.da_lat.map(theTag).join('') || '<span class="muted">chưa có</span>'} · Bộ bài còn ${t.con_bo.S} Senior, ${t.con_bo.J} Junior</p>
+    <p>Kỹ năng ẩn đã mở (${t.an.length}/${D.so_an}): ${t.an.map(a => `<span class="tag" title="${esc(a.dk)}">🔓 ${esc(a.ten)}: ${esc(a.mo)}</span>`).join('') || '<span class="muted">chưa có. Có những kỹ năng ẩn mở ra khi đạt điều kiện bí mật.</span>'}</p>
+    ${t.kn_mo.length ? `<p>Đang giữ: ${t.kn_mo.map(k => `<span class="tag">${esc(k.ten)}</span>`).join('')}</p>` : ''}
+    ${t.nhan_doi ? '<p>🌟 Đã bật Nhân đôi điểm tổng kết</p>' : ''}
+    ${Object.keys(t.cl).length ? `<p>Chiến lược lượt này: ${t.cl.muc_tieu ? 'đánh ' + TEN[t.cl.muc_tieu] : ''} ${t.cl.mascot ? '· ' + esc(D.kn_mascot.ten) : ''} ${t.cl.chung ? '· ' + esc(D.kn_chung[t.cl.chung].ten) : ''}</p>` : ''}</div>`;
+  return h;
+}
+function ve() {
+  const t = D.toi;
+  $('#pha').textContent = (D.luot ? `Lượt ${D.luot} · ` : '') + PHA[D.pha];
+  $('#hpmp').innerHTML = hpBar(t.hp) + (MAY !== 'A' ? `<div style="margin-top:6px">${mpDots(t.mp)}<span class="muted">${t.mp} MP ${t.ko ? '· 💤 bất tỉnh' : ''}</span></div>` : '');
+  const f = MAY === 'A' ? veA : MAY === 'B' ? veB : veC;
+  $('#noiDung').innerHTML = f(t) + (MAY === 'B' ? veKyNang(t) : '') + (MAY !== 'A' ? veLichSu() : '');
+}
+function kyHieu() { const t = D.toi; return JSON.stringify([D.pha, D.luot, t.the, t.tl, t.tl_b, t.tl_a, t.hp, t.mp, t.cl, t.kq, t.an.length, t.kn_mo.length, D.cau && D.cau.goi_y, D.cau && D.cau.dap, (D.lich_su_tran || []).length, t.kn_mo.length, MAY === 'C' || MAY === 'B' ? D.cac_nha.map(x => x.hp + '' + x.ko) : 0, t.da_gui_a, t.da_gui_b]); }
+async function tai(ep) {
+  D = await lay(`/api/xem?vai=nha&nha=${NHA}&may=${MAY}`);
+  const k = kyHieu();
+  if (k !== ky || ep) {
+    if (D.pha !== (JSON.parse(ky || '[]')[0])) tam = {};
+    const dangGo = document.activeElement && document.activeElement.id === 'soTl';
+    if (!dangGo || ep) { ky = k; ve(); }
+  }
+  if (MAY !== 'A') {
+    const t = D.toi; $('#boBaiP').style.display = '';
+    const choDuoc = MAY === 'B' && D.pha === 'lat_the' && !t.the;
+    $('#boGoiY').textContent = choDuoc ? 'Đến lượt nhà mình: chạm vào một thẻ úp để lật.' : MAY === 'B' ? '' : 'Nhóm trưởng chọn thẻ trên máy B.';
+    bo.capNhat({bo_so: t.bo_so, da_lat: t.da_lat, lat_id: t.lat_id, vt_lat: t.vt_lat, xao: t.xao, xao_vt: t.xao_vt}, choDuoc);
+  }
+  const tm = $('#timer');
+  tm.textContent = D.con != null && ['tra_loi', 'chien_luoc'].includes(D.pha) ? D.con + 's' : '';
+  tm.className = 'timer' + (D.con != null && D.con <= 5 ? ' low' : '');
+  if (MAY !== 'A') baoMoi(D.bao, b => MAY === 'C' ? true : b.nha === NHA);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.tl) lenh({lenh: 'tra_loi', tl: b.dataset.tl});
+  else if (b.id === 'kirin') lenh({lenh: 'kirin'});
+  else if (b.id === 'guiSo') { tam.so = $('#soTl').value; lenh({lenh: 'tra_loi', tl: $('#soTl').value}); }
+  else if (b.id === 'chot') {
+    const g = n => { const el = document.querySelector(`[name="${n}"]:checked`) || document.querySelector(`select[name="${n}"]`); return el ? (el.type === 'checkbox' ? el.checked : el.value) : null; };
+    const mascot = document.querySelector('[name="mascot"]');
+    lenh({lenh: 'chien_luoc', muc_tieu: g('muc_tieu') || null, mascot: mascot && mascot.checked, chung: g('chung') || null, kn_mo: g('kn_mo') || null, muc_tieu2: g('muc_tieu2') || null, muc_tieu_hoi: g('muc_tieu_hoi') || null});
+  }
+});
+document.addEventListener('change', e => { const el = e.target; if (!el.name) return; tam[el.name] = el.type === 'checkbox' ? el.checked : el.value; });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'soTl') $('#guiSo').click(); });
+vongLap(() => tai(false), 1000);
+</script>
+</body></html>

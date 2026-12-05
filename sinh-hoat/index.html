@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<script src="../cau_noi.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vào app sinh hoạt</title>
+<link rel="stylesheet" href="chung.css">
+<style>
+.vao{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+.vao h1{font-size:26px;margin-bottom:4px}
+.chon-vai{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.chon-vai button{border:2px solid var(--vien);background:#fff;border-radius:12px;padding:14px 10px;font-weight:700;font-size:17px;color:var(--navy);cursor:pointer}
+.chon-vai button.dang{border-color:var(--navy);background:var(--navy);color:#fff}
+.luoi-nha{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.luoi-nha button{border:2px solid var(--vien);background:#fff;border-radius:12px;padding:10px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:6px}
+.luoi-nha button.chon{border-color:var(--m);box-shadow:inset 0 0 0 2px var(--m)}
+.luoi-nha small{color:var(--mo)}
+.luoi-may{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.luoi-may button{border:2px solid var(--vien);background:#fff;border-radius:12px;padding:10px 8px;cursor:pointer;font-weight:700;color:var(--navy)}
+.luoi-may button small{display:block;font-weight:600;color:var(--mo);font-size:13px}
+.luoi-may button.chon{border-color:var(--xanh);background:#DDEBE3}
+.luoi-may button:disabled{opacity:.45;cursor:not-allowed}
+.tiep{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border:1.5px solid var(--vien);border-radius:12px;padding:10px 12px;margin:8px 0}
+.tiep .gian{flex:1}
+.loi{color:var(--do);font-weight:700}
+</style>
+</head>
+<body>
+<div class="dau-app"><b>CLB Ngoại khoa Trưng Vương</b><span class="gian"></span><span id="ten-combo" class="nho-sang"></span></div>
+<main class="vao">
+  <h1>Vào app sinh hoạt</h1>
+  <p class="goi-y" id="dem-may">Đang kết nối máy chủ…</p>
+  <div id="tiep-tuc"></div>
+  <div class="chon-vai">
+    <button data-vai="nha" class="dang">Máy của nhà</button>
+    <button data-vai="bcv">Ban cố vấn</button>
+    <button data-vai="chieu">Màn chiếu</button>
+  </div>
+
+  <section id="f-nha" class="khung">
+    <h2 style="margin-top:0">1. Chọn nhà</h2>
+    <div class="luoi-nha"></div>
+    <h2>2. Chọn máy</h2>
+    <p class="goi-y">Mỗi nhà tối đa 3 máy, mỗi máy một vai. Ô mờ là máy đã có người dùng.</p>
+    <div class="luoi-may"></div>
+    <div class="hang">
+      <label>Mã vào (xem trên màn chiếu)<input id="ma-vao" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+      <label>Tên người giữ máy (không bắt buộc)<input id="ten-nha" maxlength="40" autocomplete="off"></label>
+    </div>
+    <div class="chan-phieu"><span class="loi" id="loi-nha"></span><button class="nut chinh" id="vao-nha">Vào app</button></div>
+  </section>
+
+  <section id="f-bcv" class="khung" hidden>
+    <div class="hang">
+      <label>Mã PIN Ban cố vấn<input id="pin-bcv" inputmode="numeric" type="password" autocomplete="off"></label>
+      <label>Tên hiển thị (ví dụ: anh Long)<input id="ten-bcv" maxlength="40" autocomplete="off"></label>
+    </div>
+    <div class="chan-phieu"><span class="loi" id="loi-bcv"></span><button class="nut chinh" id="vao-bcv">Vào màn hình Ban cố vấn</button></div>
+  </section>
+
+  <section id="f-chieu" class="khung" hidden>
+    <p class="goi-y">Dùng cho máy nối máy chiếu. Nếu máy chiếu chính là máy chủ thì chỉ chiếm 1 chỗ của router.</p>
+    <label>Mã PIN<input id="pin-chieu" inputmode="numeric" type="password" autocomplete="off"></label>
+    <div class="chan-phieu"><span class="loi" id="loi-chieu"></span><button class="nut chinh" id="vao-chieu">Mở màn chiếu</button></div>
+  </section>
+</main>
+<script src="chung.js"></script>
+<script>
+const {$, $$, esc, chip, api} = APP;
+const TRANG = {nha: 'nha.html', bcv: 'bcv.html', chieu: 'chieu.html'};
+let TIN = null, nhaChon = null, soChon = null;
+const u = new URL(location.href);
+if (u.searchParams.get('ma')) $('#ma-vao').value = u.searchParams.get('ma');
+
+$$('.chon-vai button').forEach(b => b.addEventListener('click', () => {
+  $$('.chon-vai button').forEach(x => x.classList.toggle('dang', x === b));
+  ['nha', 'bcv', 'chieu'].forEach(v => $('#f-' + v).hidden = v !== b.dataset.vai);
+}));
+
+function ve() {
+  if (!TIN) return;
+  $('#ten-combo').textContent = TIN.combo;
+  const gh = TIN.gioi_han;
+  $('#dem-may').textContent = `Đang có ${TIN.tong}/${gh.tong} máy trong app · Ban cố vấn ${TIN.dem.bcv}/${gh.bcv} · màn chiếu ${TIN.dem.chieu}/${gh.chieu}`;
+  $('.luoi-nha').innerHTML = TIN.nha.map(n => {
+    const dung = (TIN.cho_da_dung[n.id] || []).length;
+    return `<button data-nha="${n.id}" class="${n.id === nhaChon ? 'chon' : ''}" style="--m:${n.mau}">${chip(n)}<small>${dung}/${gh.moi_nha} máy đã vào</small></button>`;
+  }).join('');
+  const daDung = nhaChon ? (TIN.cho_da_dung[nhaChon] || []) : [];
+  const vai = TIN.vai_may || {};
+  $('.luoi-may').innerHTML = Array.from({length: gh.moi_nha}, (_, k) => k + 1).map(s =>
+    `<button data-so="${s}" ${!nhaChon || daDung.includes(s) ? 'disabled' : ''} class="${s === soChon ? 'chon' : ''}">Máy ${s}<small>${esc(vai[s] || '')}</small></button>`).join('');
+}
+async function taiTin() {
+  try { TIN = await api('/api/thong-tin'); ve(); }
+  catch (e) { $('#dem-may').textContent = 'Chưa kết nối được máy chủ. Kiểm tra wifi của CLB.'; }
+}
+$('.luoi-nha').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; nhaChon = b.dataset.nha; soChon = null; ve(); });
+$('.luoi-may').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; soChon = +b.dataset.so; ve(); });
+
+async function vao(vai, than, loiEl) {
+  $(loiEl).textContent = '';
+  try {
+    const d = await api('/api/vao', {vai, ...than});
+    APP.datToken(vai, d.token);
+    location.href = TRANG[vai];
+  } catch (e) { $(loiEl).textContent = e.message; taiTin(); }
+}
+$('#vao-nha').addEventListener('click', () => {
+  if (!nhaChon || !soChon) { $('#loi-nha').textContent = 'Chọn nhà và số máy trước.'; return; }
+  vao('nha', {nha: nhaChon, so: soChon, ma_vao: $('#ma-vao').value.trim(), ten: $('#ten-nha').value.trim()}, '#loi-nha');
+});
+$('#vao-bcv').addEventListener('click', () => vao('bcv', {pin: $('#pin-bcv').value.trim(), ten: $('#ten-bcv').value.trim()}, '#loi-bcv'));
+$('#vao-chieu').addEventListener('click', () => vao('chieu', {pin: $('#pin-chieu').value.trim()}, '#loi-chieu'));
+
+/* máy đã vào trước đó: cho tiếp tục */
+async function tiepTuc() {
+  const ds = [];
+  for (const vai of ['nha', 'bcv', 'chieu']) {
+    const t = APP.layToken(vai);
+    if (!t) continue;
+    try {
+      const m = await api('/api/toi?token=' + encodeURIComponent(t));
+      const n = TIN && TIN.nha.find(x => x.id === m.nha);
+      const nhan = vai === 'nha' ? `${n ? chip(n) : ''} Máy ${m.so}${m.ten ? ' · ' + esc(m.ten) : ''}` : vai === 'bcv' ? `Ban cố vấn${m.ten ? ' · ' + esc(m.ten) : ''}` : 'Màn chiếu';
+      ds.push(`<div class="tiep"><span>Máy này đang vào app với vai: <b>${nhan}</b></span><span class="gian"></span><a class="nut chinh nho" href="${TRANG[vai]}">Tiếp tục</a><button class="nut nho" data-ra="${vai}">Thoát vai này</button></div>`);
+    } catch (e) { if (e.ma === 401) APP.boToken(vai); }
+  }
+  $('#tiep-tuc').innerHTML = ds.join('');
+}
+$('#tiep-tuc').addEventListener('click', async e => {
+  const b = e.target.closest('[data-ra]'); if (!b) return;
+  const vai = b.dataset.ra, t = APP.layToken(vai);
+  try { await api('/api/ra', {token: t}); } catch (er) { /* đã hết phiên */ }
+  APP.boToken(vai); await taiTin(); tiepTuc();
+});
+taiTin().then(tiepTuc);
+setInterval(taiTin, 5000);
+</script>
+</body>
+</html>

@@ -1,0 +1,303 @@
+{
+ "frames": [
+  {
+   "filename": "kois-hut 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 48
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 48
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 48
+   },
+   "duration": 67
+  },
+  {
+   "filename": "kois-hut 1",
+   "frame": {
+    "x": 104,
+    "y": 0,
+    "w": 104,
+    "h": 48
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 48
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 48
+   },
+   "duration": 67
+  },
+  {
+   "filename": "kois-hut 2",
+   "frame": {
+    "x": 208,
+    "y": 0,
+    "w": 104,
+    "h": 48
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 48
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 48
+   },
+   "duration": 67
+  },
+  {
+   "filename": "kois-hut 3",
+   "frame": {
+    "x": 0,
+    "y": 48,
+    "w": 104,
+    "h": 48
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 48
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 48
+   },
+   "duration": 67
+  },
+  {
+   "filename": "kois-hut 4",
+   "frame": {
+    "x": 104,
+    "y": 48,
+    "w": 104,
+    "h": 48
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 48
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 48
+   },
+   "duration": 67
+  },
+  {
+   "filename": "kois-hut 5",
+   "frame": {
+    "x": 208,
+    "y": 48,
+    "w": 104,
+    "h": 48
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 48
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 48
+   },
+   "duration": 67
+  },
+  {
+   "filename": "kois-hut 6",
+   "frame": {
+    "x": 0,
+    "y": 96,
+    "w": 104,
+    "h": 48
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 48
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 48
+   },
+   "duration": 67
+  },
+  {
+   "filename": "kois-hut 7",
+   "frame": {
+    "x": 104,
+    "y": 96,
+    "w": 104,
+    "h": 48
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 48
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 48
+   },
+   "duration": 67
+  },
+  {
+   "filename": "kois-hut 8",
+   "frame": {
+    "x": 208,
+    "y": 96,
+    "w": 104,
+    "h": 48
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 48
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 48
+   },
+   "duration": 67
+  },
+  {
+   "filename": "kois-hut 9",
+   "frame": {
+    "x": 0,
+    "y": 144,
+    "w": 104,
+    "h": 48
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 48
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 48
+   },
+   "duration": 67
+  },
+  {
+   "filename": "kois-hut 10",
+   "frame": {
+    "x": 104,
+    "y": 144,
+    "w": 104,
+    "h": 48
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 48
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 48
+   },
+   "duration": 67
+  },
+  {
+   "filename": "kois-hut 11",
+   "frame": {
+    "x": 208,
+    "y": 144,
+    "w": 104,
+    "h": 48
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 48
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 48
+   },
+   "duration": 67
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "kois-hut.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 312,
+   "h": 192
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "kois-hut",
+    "from": 0,
+    "to": 11,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "mascots/kois-hut",
+   "name": "Kois – Âm dương chuyển (hút)",
+   "fps": 15,
+   "loop": true,
+   "frames": 12,
+   "frameSize": [
+    104,
+    48
+   ],
+   "pivot": [
+    52,
+    24
+   ],
+   "columns": 3
+  }
+ }
+}

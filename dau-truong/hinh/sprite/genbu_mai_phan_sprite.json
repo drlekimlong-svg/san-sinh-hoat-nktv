@@ -1,0 +1,391 @@
+{
+ "frames": [
+  {
+   "filename": "genbu-mai-phan 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 67
+  },
+  {
+   "filename": "genbu-mai-phan 1",
+   "frame": {
+    "x": 180,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 67
+  },
+  {
+   "filename": "genbu-mai-phan 2",
+   "frame": {
+    "x": 360,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 67
+  },
+  {
+   "filename": "genbu-mai-phan 3",
+   "frame": {
+    "x": 540,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 67
+  },
+  {
+   "filename": "genbu-mai-phan 4",
+   "frame": {
+    "x": 0,
+    "y": 150,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 67
+  },
+  {
+   "filename": "genbu-mai-phan 5",
+   "frame": {
+    "x": 180,
+    "y": 150,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 67
+  },
+  {
+   "filename": "genbu-mai-phan 6",
+   "frame": {
+    "x": 360,
+    "y": 150,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 67
+  },
+  {
+   "filename": "genbu-mai-phan 7",
+   "frame": {
+    "x": 540,
+    "y": 150,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 67
+  },
+  {
+   "filename": "genbu-mai-phan 8",
+   "frame": {
+    "x": 0,
+    "y": 300,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 67
+  },
+  {
+   "filename": "genbu-mai-phan 9",
+   "frame": {
+    "x": 180,
+    "y": 300,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 67
+  },
+  {
+   "filename": "genbu-mai-phan 10",
+   "frame": {
+    "x": 360,
+    "y": 300,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 67
+  },
+  {
+   "filename": "genbu-mai-phan 11",
+   "frame": {
+    "x": 540,
+    "y": 300,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 67
+  },
+  {
+   "filename": "genbu-mai-phan 12",
+   "frame": {
+    "x": 0,
+    "y": 450,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 67
+  },
+  {
+   "filename": "genbu-mai-phan 13",
+   "frame": {
+    "x": 180,
+    "y": 450,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 67
+  },
+  {
+   "filename": "genbu-mai-phan 14",
+   "frame": {
+    "x": 360,
+    "y": 450,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 67
+  },
+  {
+   "filename": "genbu-mai-phan 15",
+   "frame": {
+    "x": 540,
+    "y": 450,
+    "w": 180,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 150
+   },
+   "duration": 67
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "genbu-mai-phan.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 720,
+   "h": 600
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "genbu-mai-phan",
+    "from": 0,
+    "to": 15,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "mascots/genbu-mai-phan",
+   "name": "Genbu – Mai phản",
+   "fps": 15,
+   "loop": false,
+   "frames": 16,
+   "frameSize": [
+    180,
+    150
+   ],
+   "pivot": [
+    90,
+    140
+   ],
+   "columns": 4
+  }
+ }
+}

@@ -1,0 +1,721 @@
+{
+ "frames": [
+  {
+   "filename": "byakko-phong-thu 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 128
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-phong-thu 1",
+   "frame": {
+    "x": 250,
+    "y": 0,
+    "w": 250,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 128
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-phong-thu 2",
+   "frame": {
+    "x": 500,
+    "y": 0,
+    "w": 250,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 128
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-phong-thu 3",
+   "frame": {
+    "x": 750,
+    "y": 0,
+    "w": 250,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 128
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-phong-thu 4",
+   "frame": {
+    "x": 0,
+    "y": 128,
+    "w": 250,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 128
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-phong-thu 5",
+   "frame": {
+    "x": 250,
+    "y": 128,
+    "w": 250,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 128
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-phong-thu 6",
+   "frame": {
+    "x": 500,
+    "y": 128,
+    "w": 250,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 128
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-phong-thu 7",
+   "frame": {
+    "x": 750,
+    "y": 128,
+    "w": 250,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 128
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-phong-thu 8",
+   "frame": {
+    "x": 0,
+    "y": 256,
+    "w": 250,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 128
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-phong-thu 9",
+   "frame": {
+    "x": 250,
+    "y": 256,
+    "w": 250,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 128
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-phong-thu 10",
+   "frame": {
+    "x": 500,
+    "y": 256,
+    "w": 250,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 128
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-phong-thu 11",
+   "frame": {
+    "x": 750,
+    "y": 256,
+    "w": 250,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 128
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-phong-thu 12",
+   "frame": {
+    "x": 0,
+    "y": 384,
+    "w": 250,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 128
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-phong-thu 13",
+   "frame": {
+    "x": 250,
+    "y": 384,
+    "w": 250,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 128
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-phong-thu 14",
+   "frame": {
+    "x": 500,
+    "y": 384,
+    "w": 250,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 128
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-phong-thu 15",
+   "frame": {
+    "x": 750,
+    "y": 384,
+    "w": 250,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 128
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-phong-thu 16",
+   "frame": {
+    "x": 0,
+    "y": 512,
+    "w": 250,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 128
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-phong-thu 17",
+   "frame": {
+    "x": 250,
+    "y": 512,
+    "w": 250,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 128
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-phong-thu 18",
+   "frame": {
+    "x": 500,
+    "y": 512,
+    "w": 250,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 128
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-phong-thu 19",
+   "frame": {
+    "x": 750,
+    "y": 512,
+    "w": 250,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 128
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-phong-thu 20",
+   "frame": {
+    "x": 0,
+    "y": 640,
+    "w": 250,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 128
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-phong-thu 21",
+   "frame": {
+    "x": 250,
+    "y": 640,
+    "w": 250,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 128
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-phong-thu 22",
+   "frame": {
+    "x": 500,
+    "y": 640,
+    "w": 250,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 128
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-phong-thu 23",
+   "frame": {
+    "x": 750,
+    "y": 640,
+    "w": 250,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 128
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-phong-thu 24",
+   "frame": {
+    "x": 0,
+    "y": 768,
+    "w": 250,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 128
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-phong-thu 25",
+   "frame": {
+    "x": 250,
+    "y": 768,
+    "w": 250,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 128
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-phong-thu 26",
+   "frame": {
+    "x": 500,
+    "y": 768,
+    "w": 250,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 128
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-phong-thu 27",
+   "frame": {
+    "x": 750,
+    "y": 768,
+    "w": 250,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 128
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-phong-thu 28",
+   "frame": {
+    "x": 0,
+    "y": 896,
+    "w": 250,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 128
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-phong-thu 29",
+   "frame": {
+    "x": 250,
+    "y": 896,
+    "w": 250,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 128
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-phong-thu 30",
+   "frame": {
+    "x": 500,
+    "y": 896,
+    "w": 250,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 128
+   },
+   "duration": 67
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "byakko-phong-thu.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1000,
+   "h": 1024
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "byakko-phong-thu",
+    "from": 0,
+    "to": 30,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "mascots/byakko-phong-thu",
+   "name": "Byakko – phòng thủ",
+   "fps": 15,
+   "loop": true,
+   "frames": 31,
+   "frameSize": [
+    250,
+    128
+   ],
+   "pivot": [
+    160,
+    114
+   ],
+   "columns": 4
+  }
+ }
+}

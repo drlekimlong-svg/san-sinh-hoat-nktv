@@ -1,0 +1,1359 @@
+{
+ "frames": [
+  {
+   "filename": "suzaku 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 1",
+   "frame": {
+    "x": 136,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 2",
+   "frame": {
+    "x": 272,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 3",
+   "frame": {
+    "x": 408,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 4",
+   "frame": {
+    "x": 544,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 5",
+   "frame": {
+    "x": 680,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 6",
+   "frame": {
+    "x": 816,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 7",
+   "frame": {
+    "x": 952,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 8",
+   "frame": {
+    "x": 0,
+    "y": 120,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 9",
+   "frame": {
+    "x": 136,
+    "y": 120,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 10",
+   "frame": {
+    "x": 272,
+    "y": 120,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 11",
+   "frame": {
+    "x": 408,
+    "y": 120,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 12",
+   "frame": {
+    "x": 544,
+    "y": 120,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 13",
+   "frame": {
+    "x": 680,
+    "y": 120,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 14",
+   "frame": {
+    "x": 816,
+    "y": 120,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 15",
+   "frame": {
+    "x": 952,
+    "y": 120,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 16",
+   "frame": {
+    "x": 0,
+    "y": 240,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 17",
+   "frame": {
+    "x": 136,
+    "y": 240,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 18",
+   "frame": {
+    "x": 272,
+    "y": 240,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 19",
+   "frame": {
+    "x": 408,
+    "y": 240,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 20",
+   "frame": {
+    "x": 544,
+    "y": 240,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 21",
+   "frame": {
+    "x": 680,
+    "y": 240,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 22",
+   "frame": {
+    "x": 816,
+    "y": 240,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 23",
+   "frame": {
+    "x": 952,
+    "y": 240,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 24",
+   "frame": {
+    "x": 0,
+    "y": 360,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 25",
+   "frame": {
+    "x": 136,
+    "y": 360,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 26",
+   "frame": {
+    "x": 272,
+    "y": 360,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 27",
+   "frame": {
+    "x": 408,
+    "y": 360,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 28",
+   "frame": {
+    "x": 544,
+    "y": 360,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 29",
+   "frame": {
+    "x": 680,
+    "y": 360,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 30",
+   "frame": {
+    "x": 816,
+    "y": 360,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 31",
+   "frame": {
+    "x": 952,
+    "y": 360,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 32",
+   "frame": {
+    "x": 0,
+    "y": 480,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 33",
+   "frame": {
+    "x": 136,
+    "y": 480,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 34",
+   "frame": {
+    "x": 272,
+    "y": 480,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 35",
+   "frame": {
+    "x": 408,
+    "y": 480,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 36",
+   "frame": {
+    "x": 544,
+    "y": 480,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 37",
+   "frame": {
+    "x": 680,
+    "y": 480,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 38",
+   "frame": {
+    "x": 816,
+    "y": 480,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 39",
+   "frame": {
+    "x": 952,
+    "y": 480,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 40",
+   "frame": {
+    "x": 0,
+    "y": 600,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 41",
+   "frame": {
+    "x": 136,
+    "y": 600,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 42",
+   "frame": {
+    "x": 272,
+    "y": 600,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 43",
+   "frame": {
+    "x": 408,
+    "y": 600,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 44",
+   "frame": {
+    "x": 544,
+    "y": 600,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 45",
+   "frame": {
+    "x": 680,
+    "y": 600,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 46",
+   "frame": {
+    "x": 816,
+    "y": 600,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 47",
+   "frame": {
+    "x": 952,
+    "y": 600,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 48",
+   "frame": {
+    "x": 0,
+    "y": 720,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 49",
+   "frame": {
+    "x": 136,
+    "y": 720,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 50",
+   "frame": {
+    "x": 272,
+    "y": 720,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 51",
+   "frame": {
+    "x": 408,
+    "y": 720,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 52",
+   "frame": {
+    "x": 544,
+    "y": 720,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 53",
+   "frame": {
+    "x": 680,
+    "y": 720,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 54",
+   "frame": {
+    "x": 816,
+    "y": 720,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 55",
+   "frame": {
+    "x": 952,
+    "y": 720,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 56",
+   "frame": {
+    "x": 0,
+    "y": 840,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 57",
+   "frame": {
+    "x": 136,
+    "y": 840,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 58",
+   "frame": {
+    "x": 272,
+    "y": 840,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku 59",
+   "frame": {
+    "x": 408,
+    "y": 840,
+    "w": 136,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 120
+   },
+   "duration": 67
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "suzaku.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1088,
+   "h": 960
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "suzaku",
+    "from": 0,
+    "to": 59,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "mascots/suzaku",
+   "name": "Suzaku",
+   "fps": 15,
+   "loop": true,
+   "frames": 60,
+   "frameSize": [
+    136,
+    120
+   ],
+   "pivot": [
+    64,
+    112
+   ],
+   "columns": 8
+  }
+ }
+}

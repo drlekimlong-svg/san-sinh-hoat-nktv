@@ -1,0 +1,259 @@
+{
+ "frames": [
+  {
+   "filename": "kois-trung-don 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  },
+  {
+   "filename": "kois-trung-don 1",
+   "frame": {
+    "x": 200,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  },
+  {
+   "filename": "kois-trung-don 2",
+   "frame": {
+    "x": 400,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  },
+  {
+   "filename": "kois-trung-don 3",
+   "frame": {
+    "x": 0,
+    "y": 160,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  },
+  {
+   "filename": "kois-trung-don 4",
+   "frame": {
+    "x": 200,
+    "y": 160,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  },
+  {
+   "filename": "kois-trung-don 5",
+   "frame": {
+    "x": 400,
+    "y": 160,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  },
+  {
+   "filename": "kois-trung-don 6",
+   "frame": {
+    "x": 0,
+    "y": 320,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  },
+  {
+   "filename": "kois-trung-don 7",
+   "frame": {
+    "x": 200,
+    "y": 320,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  },
+  {
+   "filename": "kois-trung-don 8",
+   "frame": {
+    "x": 400,
+    "y": 320,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  },
+  {
+   "filename": "kois-trung-don 9",
+   "frame": {
+    "x": 0,
+    "y": 480,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "kois-trung-don.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 600,
+   "h": 640
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "kois-trung-don",
+    "from": 0,
+    "to": 9,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "mascots/kois-trung-don",
+   "name": "Yin-Yang Kois – trúng đòn",
+   "fps": 15,
+   "loop": false,
+   "frames": 10,
+   "frameSize": [
+    200,
+    160
+   ],
+   "pivot": [
+    100,
+    150
+   ],
+   "columns": 3
+  }
+ }
+}

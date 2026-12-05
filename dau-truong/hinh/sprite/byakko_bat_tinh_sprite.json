@@ -1,0 +1,391 @@
+{
+ "frames": [
+  {
+   "filename": "byakko-bat-tinh 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-bat-tinh 1",
+   "frame": {
+    "x": 200,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-bat-tinh 2",
+   "frame": {
+    "x": 400,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-bat-tinh 3",
+   "frame": {
+    "x": 600,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-bat-tinh 4",
+   "frame": {
+    "x": 0,
+    "y": 160,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-bat-tinh 5",
+   "frame": {
+    "x": 200,
+    "y": 160,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-bat-tinh 6",
+   "frame": {
+    "x": 400,
+    "y": 160,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-bat-tinh 7",
+   "frame": {
+    "x": 600,
+    "y": 160,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-bat-tinh 8",
+   "frame": {
+    "x": 0,
+    "y": 320,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-bat-tinh 9",
+   "frame": {
+    "x": 200,
+    "y": 320,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-bat-tinh 10",
+   "frame": {
+    "x": 400,
+    "y": 320,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-bat-tinh 11",
+   "frame": {
+    "x": 600,
+    "y": 320,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-bat-tinh 12",
+   "frame": {
+    "x": 0,
+    "y": 480,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-bat-tinh 13",
+   "frame": {
+    "x": 200,
+    "y": 480,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-bat-tinh 14",
+   "frame": {
+    "x": 400,
+    "y": 480,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-bat-tinh 15",
+   "frame": {
+    "x": 600,
+    "y": 480,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "byakko-bat-tinh.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 800,
+   "h": 640
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "byakko-bat-tinh",
+    "from": 0,
+    "to": 15,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "mascots/byakko-bat-tinh",
+   "name": "Byakko – bất tỉnh",
+   "fps": 15,
+   "loop": false,
+   "frames": 16,
+   "frameSize": [
+    200,
+    160
+   ],
+   "pivot": [
+    100,
+    150
+   ],
+   "columns": 4
+  }
+ }
+}

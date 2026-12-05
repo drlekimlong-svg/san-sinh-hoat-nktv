@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Màn chiếu · Sinh hoạt CLB NKTV</title>
+<!-- Trang nạp màn chiếu: bản trình chiếu (có slide chốt, đáp án) KHÔNG nằm trên GitHub.
+     Trang này xin bản đó từ tab Máy chủ đang mở trên CHÍNH laptop này (đọc từ ổ K:), rồi hiển thị. -->
+</head>
+<body style="margin:0;background:#0E1822;color:#F0EEE9;font:18px/1.5 'Segoe UI',system-ui,sans-serif">
+<div id="cho" style="max-width:640px;margin:18vh auto;padding:0 24px">
+  <h2 style="margin:0 0 8px">Đang lấy màn chiếu…</h2>
+  <p>Màn chiếu chỉ mở được trên <b>chính laptop đang chạy trang Máy chủ</b> (cùng trình duyệt). Trang Máy chủ phải đang chạy.</p>
+  <p id="loi" style="color:#E9A23B"></p>
+</div>
+<script>
+(function () {
+  var xong = false, bc = new BroadcastChannel('cn_chieu');
+  bc.onmessage = function (e) {
+    if (xong || !e.data || !('html' in e.data)) return;
+    if (!e.data.html) { document.getElementById('loi').textContent = e.data.loi || 'Máy chủ không có bản màn chiếu.'; return; }
+    xong = true; bc.close();
+    var h = e.data.html.replace(/<head[^>]*>/i, function (m) { return m + '\n<script src="../cau_noi.js"><\/script>'; });
+    document.open(); document.write(h); document.close();
+  };
+  function hoi() { if (xong) return; bc.postMessage({xin: 'chieu'}); setTimeout(hoi, 1500); }
+  hoi();
+  setTimeout(function () {
+    if (!xong && !document.getElementById('loi').textContent)
+      document.getElementById('loi').textContent = 'Chưa thấy trang Máy chủ. Mở trang Máy chủ trong tab khác của trình duyệt này, bấm Bắt đầu, rồi tải lại trang này.';
+  }, 4000);
+})();
+</script>
+</body>
+</html>

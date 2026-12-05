@@ -1,0 +1,215 @@
+{
+ "frames": [
+  {
+   "filename": "byakko-don 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 64,
+    "h": 40
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 64,
+    "h": 40
+   },
+   "sourceSize": {
+    "w": 64,
+    "h": 40
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-don 1",
+   "frame": {
+    "x": 64,
+    "y": 0,
+    "w": 64,
+    "h": 40
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 64,
+    "h": 40
+   },
+   "sourceSize": {
+    "w": 64,
+    "h": 40
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-don 2",
+   "frame": {
+    "x": 128,
+    "y": 0,
+    "w": 64,
+    "h": 40
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 64,
+    "h": 40
+   },
+   "sourceSize": {
+    "w": 64,
+    "h": 40
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-don 3",
+   "frame": {
+    "x": 0,
+    "y": 40,
+    "w": 64,
+    "h": 40
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 64,
+    "h": 40
+   },
+   "sourceSize": {
+    "w": 64,
+    "h": 40
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-don 4",
+   "frame": {
+    "x": 64,
+    "y": 40,
+    "w": 64,
+    "h": 40
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 64,
+    "h": 40
+   },
+   "sourceSize": {
+    "w": 64,
+    "h": 40
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-don 5",
+   "frame": {
+    "x": 128,
+    "y": 40,
+    "w": 64,
+    "h": 40
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 64,
+    "h": 40
+   },
+   "sourceSize": {
+    "w": 64,
+    "h": 40
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-don 6",
+   "frame": {
+    "x": 0,
+    "y": 80,
+    "w": 64,
+    "h": 40
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 64,
+    "h": 40
+   },
+   "sourceSize": {
+    "w": 64,
+    "h": 40
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-don 7",
+   "frame": {
+    "x": 64,
+    "y": 80,
+    "w": 64,
+    "h": 40
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 64,
+    "h": 40
+   },
+   "sourceSize": {
+    "w": 64,
+    "h": 40
+   },
+   "duration": 67
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "byakko-don.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 192,
+   "h": 120
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "byakko-don",
+    "from": 0,
+    "to": 7,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "mascots/byakko-don",
+   "name": "Byakko – đạn",
+   "fps": 15,
+   "loop": true,
+   "frames": 8,
+   "frameSize": [
+    64,
+    40
+   ],
+   "pivot": [
+    32,
+    20
+   ],
+   "columns": 3
+  }
+ }
+}

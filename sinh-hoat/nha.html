@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<script src="../cau_noi.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App nhà · CLB NKTV</title>
+<link rel="stylesheet" href="chung.css">
+<style>
+.ho-so-bang tr{cursor:pointer}
+.ho-so-bang tr.danh td{background:#FBEFD2}
+.khoi-tc{background:#fff;border:1.5px solid var(--vien);border-radius:10px;padding:4px 12px 12px;margin:10px 0}
+.khoi-tc h3{margin-top:10px}
+.doi-ok{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:var(--xanh);background:#DDEBE3;border-radius:999px;padding:2px 10px}
+.part{background:#fff;border:1.5px solid var(--vien);border-radius:10px;padding:10px 14px;margin:8px 0}
+.part.cua-nha{border:2px solid var(--navy);box-shadow:inset 6px 0 0 var(--navy)}
+.part p{font-size:19px;line-height:1.55}
+.tu{display:inline-block;border:1.5px solid var(--vien);background:#E9EDF1;border-radius:999px;padding:4px 11px;margin:3px 4px 3px 0;font-size:14px;cursor:pointer}
+.tu span{display:none;color:var(--xanh);margin-left:6px}
+.tu.mo span{display:inline}
+.o-22{display:grid;grid-template-columns:110px 1fr 1fr;gap:6px;align-items:center;max-width:520px}
+.o-22 input{width:100%;padding:8px;border:1.5px solid var(--vien);border-radius:8px;text-align:right;font-weight:700}
+.o-22 b{font-size:14px;color:var(--navy)}
+.diem-bang td{text-align:right}
+.dong-chon{display:grid;grid-template-columns:minmax(140px,1fr) minmax(160px,1.1fr) 1.6fr;gap:6px 10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--vien)}
+.dong-chon b{font-size:15px;color:var(--navy)}
+.dong-chon select,.dong-chon input{width:100%;padding:8px;border:1.5px solid var(--vien);border-radius:8px;background:#fff;font-weight:600}
+@media (max-width:700px){.dong-chon{grid-template-columns:1fr}}
+.th-chu{font-size:17px;line-height:1.55;margin:6px 0 10px}
+.th-bang th{text-align:left;width:38%;background:#E9EDF1;font-weight:700}
+.th-cau{display:block;margin:14px 0 0;font-weight:700;color:var(--navy)}
+.th-cau textarea{font-weight:400;margin-top:4px}
+.th-tl{font-weight:400;color:var(--muc);background:#F4F6F8;border-radius:8px;padding:8px 10px;margin-top:4px;white-space:pre-wrap}
+.th-khoa{background:#FBEFD2;border:1.5px solid var(--vang);border-radius:8px;padding:8px 12px;font-weight:700;margin:10px 0 0}
+.th-pha.dang{border:2px solid var(--xanh)}
+details.th-cu>summary{cursor:pointer;font-weight:700;color:var(--navy);padding:4px 0}
+</style>
+</head>
+<body>
+<header class="dau-app">
+  <span id="chip-nha"></span><span id="vai-may" class="nho-sang"></span>
+  <span class="gian"></span>
+  <span id="buoc" class="buoc"></span><span id="dong-ho" class="dong-ho-chung"></span>
+  <span id="diem" class="diem-nha" title="Điểm của nhà"></span>
+  <span class="cham-ket-noi" title="Kết nối máy chủ"></span>
+</header>
+<div class="mat-ket-noi-bao">Mất kết nối máy chủ, đang thử lại. Nội dung đang gõ vẫn còn trên máy.</div>
+<div id="thong-bao" class="thong-bao" hidden></div>
+<nav id="tab" class="tab"></nav>
+<main id="noi-dung" class="noi-dung"></main>
+
+<script src="chung.js"></script>
+<script>
+const {$, $$, esc, chip, hhmm, fmt, api, bao} = APP;
+const token = APP.layToken('nha');
+if (!token) location.replace('./');
+
+const TAB = [['ho-so', 'Hồ sơ', '1'], ['van-de', 'Vấn đề', '1'], ['tra-cuu', 'Tra cứu', '1'], ['the', 'Thẻ dữ kiện', '1'],
+  ['nhan-dinh', 'Nhận định', '1'], ['tieng-anh', 'Tiếng Anh', '1'], ['bieu-quyet', 'Biểu quyết', '2'], ['hang-doi', 'Câu hỏi', '2'],
+  ['tinh-huong', 'Tình huống', '3'], ['thong-ke', 'Thống kê', '3'], ['mot-phut', 'Phiếu một phút', '2'], ['nhan-xet', 'Nhận xét', '0']];
+const MAC_DINH = {1: 'van-de', 2: 'tra-cuu', 3: 'nhan-dinh'};
+const TAB_PHAN = {'van-de': 'van_de', 'tra-cuu': 'tra_cuu', 'nhan-dinh': 'nhan_dinh', 'thong-ke': 'thong_ke', 'tinh-huong': 'tinh_huong'};
+const VAI = {1: 'Thư ký', 2: 'Người tra cứu', 3: 'Người trình bày'};
+let D = null, tab = location.hash.slice(1) || null, choVe = false, truoc = {the: null, thuong: null, nx: null};
+const nhap = {}, lanSua = {}, henLuu = {}, danhDau = new Set();
+
+/* ---------------- dữ liệu nháp của phiếu ---------------- */
+const gt = phan => nhap[phan] || D.du_lieu[phan];
+function thu(phan) {
+  const s = $(`section[data-phan="${phan}"]`);
+  if (!s) return gt(phan);
+  if (phan === 'van_de') {
+    const o = {dong: $$('.dong-vd', s).map(r => ({vd: $('[data-r=vd]', r).value, goi_y: $('[data-r=goi_y]', r).value, thieu: $('[data-r=thieu]', r).value}))};
+    $$('[data-k]', s).forEach(e => o[e.dataset.k] = e.value);
+    /* giữ cả giá trị của ô chỉ số đang ẩn (ô cần thẻ dữ kiện mà Ban cố vấn vừa thu lại) */
+    o.chi_so = {...(gt('van_de').chi_so || {})};
+    $$('[data-cs]', s).forEach(e => o.chi_so[e.dataset.cs] = e.value);
+    return o;
+  }
+  if (phan === 'tra_cuu') {
+    const muc = $$('.khoi-tc', s).map((b, k) => {
+      const o = {}; $$('[data-k]', b).forEach(e => o[e.dataset.k] = e.type === 'checkbox' ? e.checked : e.value);
+      if ((gt('tra_cuu').muc[k] || {}).doi_ok) o.doi_ok = true;
+      return o;
+    });
+    return {muc, khac_nhau: $('[data-k2=khac_nhau]', s).value};
+  }
+  const o = {}; $$('[data-k]', s).forEach(e => o[e.dataset.k] = e.value); return o;
+}
+function daSua(phan) {
+  nhap[phan] = {...gt(phan), ...thu(phan)};
+  lanSua[phan] = (lanSua[phan] || 0) + 1;
+  clearTimeout(henLuu[phan]);
+  henLuu[phan] = setTimeout(() => luu(phan, false), 1200);
+  const t = $(`[data-tt="${phan}"]`); if (t) t.textContent = 'Đang lưu…';
+}
+async function luu(phan, gui) {
+  clearTimeout(henLuu[phan]);
+  if ($(`section[data-phan="${phan}"]`)) nhap[phan] = {...gt(phan), ...thu(phan)};
+  const lan = lanSua[phan] || 0;
+  try {
+    const kq = await api('/api/nha', {token, lenh: 'luu', phan, du_lieu: gt(phan), gui});
+    if ((lanSua[phan] || 0) === lan) delete nhap[phan];
+    const t = $(`[data-tt="${phan}"]`);
+    if (t) t.textContent = ttPhieu({...D.du_lieu[phan], sua: kq.sua, may: D.toi.so, gui: gui ? kq.sua : D.du_lieu[phan].gui});
+    if (gui) bao(`Đã gửi Ban cố vấn. Máy chủ nhận lúc ${gioNhan()}.`, 'tot');
+  } catch (e) {
+    /* tự lưu lúc mất wifi: đã có dải báo mất kết nối ở đầu trang, không bật thêm báo mỗi lần gõ */
+    if (gui || e.ma !== 0) bao(e.message, 'loi');
+    const t = $(`[data-tt="${phan}"]`);
+    if (t) t.textContent = e.ma === 0 ? 'Chưa lưu lên máy chủ vì mất kết nối. Nội dung vẫn còn trên máy này; có wifi lại thì gõ tiếp để app tự lưu, hoặc bấm gửi lại.' :'Chưa lưu được: ' + e.message;
+  }
+}
+function ttPhieu(x) {
+  const a = [];
+  if (x.sua) a.push(`Đã lưu ${hhmm(x.sua)}${x.may ? ' từ máy ' + x.may : ''}`);
+  if (x.gui) a.push(`đã gửi Ban cố vấn ${hhmm(x.gui)}`);
+  return a.join(' · ') || 'Chưa lưu. Gõ tới đâu, app tự lưu tới đó.';
+}
+/* Nút gửi có báo (góp ý sau buổi chạy thử 22/11/2026): bấm là nút đổi thành “Đang gửi…” và hiện báo “chờ máy chủ nhận”;
+   máy chủ nhận xong thì báo giờ nhận. Nút được vẽ lại giữa chừng (máy vừa nhận cập nhật) vẫn giữ trạng thái đang gửi. */
+const dangGui = new Set();
+const nutGui = (khoaGui, lop, nhan, tat = false, them = '') => `<button class="nut chinh ${lop}" data-gui="${khoaGui}" data-chu="${esc(nhan)}"${tat ? ' data-tat="1"' : ''}${tat || dangGui.has(khoaGui) ? ' disabled' : ''} ${them}>${dangGui.has(khoaGui) ? 'Đang gửi…' : esc(nhan)}</button>`;
+const gioNhan = () => new Date(APP.bayGio() * 1000).toLocaleTimeString('vi-VN', {hour: '2-digit', minute: '2-digit', second: '2-digit'});
+async function guiCoBao(khoaGui, viec) {
+  if (dangGui.has(khoaGui)) throw Object.assign(new Error('Đang gửi, chờ máy chủ nhận. Không cần bấm lại.'), {cho: true});
+  dangGui.add(khoaGui);
+  const nut = () => $$(`[data-gui="${khoaGui}"]`);
+  nut().forEach(x => { x.disabled = true; x.textContent = 'Đang gửi…'; });
+  bao('Đang gửi, chờ máy chủ nhận…', 'cho', true);
+  try { return await viec(); }
+  finally { dangGui.delete(khoaGui); nut().forEach(x => { x.disabled = !!x.dataset.tat; x.textContent = x.dataset.chu; }); }
+}
+const chanPhieu = (phan, nhan) => `<div class="chan-phieu"><span class="tinh-trang" data-tt="${phan}">${ttPhieu(D.du_lieu[phan])}</span>${nutGui('phieu-' + phan, 'gui-phieu', nhan, false, `data-phan="${phan}"`)}</div>`;
+const o = (phan, k, nhan, v, kieu = 'input', them = '') => kieu === 'textarea'
+  ? `<label>${nhan}<textarea data-k="${k}" data-luu="${phan}.${k}" rows="2" ${them}>${esc(v)}</textarea></label>`
+  : `<label>${nhan}<input data-k="${k}" data-luu="${phan}.${k}" value="${esc(v)}" ${them}></label>`;
+const khoa = chu => `<div class="khoa-tab"><b>Phần này chưa mở</b>${chu}</div>`;
+/* dòng chữ khi phần chưa mở: lấy từ chu_khoa của tệp nội dung, không có thì dùng chữ mặc định (của Combo 01) */
+const chuKhoa = (id, macDinh) => esc((D.chu_khoa || {})[id] || macDinh);
+
+/* ---------------- từng phần ---------------- */
+const VE = {};
+VE['ho-so'] = () => {
+  const h = D.ho_so;
+  if (!h) return khoa(chuKhoa('ho-so', 'Hồ sơ mở ở Bước 1, lúc 15:10.'));
+  return `<div class="khung trang"><h2 style="margin-top:0">Hồ sơ đợt 1</h2><p style="font-size:17px">${esc(h.benh_su)}</p>
+    <div class="cuon-ngang"><table class="bang ho-so-bang"><tr>${(h.cot || ['Cận lâm sàng', 'Kết quả', 'Ghi chú trên phiếu']).map(c => `<th>${esc(c)}</th>`).join('')}</tr>
+    ${h.bang.map((r, k) => `<tr data-hang="${k}" class="${danhDau.has(k) ? 'danh' : ''}">${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>
+    <p class="goi-y">Chạm vào một dòng để đánh dấu dữ kiện bất thường (chỉ trên máy này).</p></div>`;
+};
+VE['van-de'] = () => {
+  const v = gt('van_de'); const dong = v.dong.length ? v.dong : [{}, {}, {}];
+  return `<section class="khung trang" data-phan="van_de"><h2 style="margin-top:0">Bảng vấn đề của nhà</h2>
+    <p class="goi-y">Lập danh sách của cả ca, không chỉ mảng của nhà mình. Mỗi dòng một vấn đề. Bảng của nhà sẽ hiện cạnh 5 nhà khác trên màn chiếu.</p>
+    ${dong.map((r, k) => `<div class="dong-vd"><span class="so">${k + 1}</span>
+      <label>Vấn đề<input data-r="vd" data-luu="vd.${k}.vd" value="${esc(r.vd)}"></label>
+      <label>Dữ kiện gợi ý (từ hồ sơ)<input data-r="goi_y" data-luu="vd.${k}.gy" value="${esc(r.goi_y)}"></label>
+      <label>Còn thiếu dữ kiện gì?<input data-r="thieu" data-luu="vd.${k}.th" value="${esc(r.thieu)}"></label>
+      <button class="xoa" data-xoa="${k}" title="Xóa dòng">×</button></div>`).join('')}
+    <button class="nut nho them-dong">+ Thêm vấn đề</button>
+    ${(D.chi_so || []).length ? `<h3>Chỉ số tự tính</h3>
+    <div class="hang" style="align-items:end">${D.chi_so.map(c => `<label>${esc(c.nhan)}${c.don_vi ? ` <span style="white-space:nowrap">(${esc(c.don_vi)})</span>` : ''}<input data-cs="${esc(c.ma)}" data-luu="van_de.cs.${esc(c.ma)}" value="${esc((v.chi_so || {})[c.ma])}" inputmode="decimal"></label>`).join('')}</div>` : ''}
+    ${o('van_de', 'khac', 'Chỉ số khác nhà thấy cần tính, và cần dữ kiện gì', v.khac)}
+    ${o('van_de', 'binh_thuong', 'Mục nào ghi “bình thường” mà nhà cần con số? Để quyết định điều gì?', v.binh_thuong, 'textarea')}
+    ${chanPhieu('van_de', 'Gửi Ban cố vấn')}</section>`;
+};
+const TC = [['tu_khoa', 'Từ khóa đã dùng'], ['ten', 'Tên hướng dẫn'], ['to_chuc', 'Tổ chức, năm'], ['cap_nhat', 'Đã có bản cập nhật chưa?'],
+  ['doi', 'DOI hoặc mã PubMed'], ['dan_so', 'Dân số có giống người bệnh không?'], ['khuyen_cao', 'Khuyến cáo áp dụng cho ca này']];
+VE['tra-cuu'] = () => {
+  const v = gt('tra_cuu'); const muc = [0, 1].map(k => v.muc[k] || {});
+  return `<section class="khung trang" data-phan="tra_cuu"><h2 style="margin-top:0">Phiếu tra cứu</h2>
+    <details><summary><b>Năm bước tra cứu</b></summary><ol>${(D.tra_cuu_buoc || []).map(x => `<li>${esc(x)}</li>`).join('')}</ol></details>
+    ${muc.map((m, k) => `<div class="khoi-tc"><h3>Hướng dẫn ${k + 1}</h3>
+      ${TC.map(([key, nhan]) => key === 'khuyen_cao' || key === 'dan_so'
+        ? `<label>${nhan}<textarea data-k="${key}" data-luu="tc.${k}.${key}" rows="2">${esc(m[key])}</textarea></label>`
+        : `<label>${nhan}<input data-k="${key}" data-luu="tc.${k}.${key}" value="${esc(m[key])}"></label>`).join('')}
+      <label class="chk"><input type="checkbox" data-k="mo_duoc" data-luu="tc.${k}.mo" ${m.mo_duoc ? 'checked' : ''}> Đã mở được DOI trên doi.org</label>
+      ${m.doi_ok ? '<span class="doi-ok">Ban cố vấn đã kiểm: DOI mở được</span>' : ''}</div>`).join('')}
+    <label>Hai hướng dẫn khác nhau ở điểm nào? Nhà chọn áp dụng bên nào cho ca này, vì sao?<textarea data-k2="khac_nhau" data-luu="tc.kn" rows="3">${esc(v.khac_nhau)}</textarea></label>
+    ${chanPhieu('tra_cuu', 'Gửi Ban cố vấn')}</section>`;
+};
+const TEN_TT = {cho: 'Chờ Ban cố vấn duyệt', dat: 'Đạt', chua: 'Chưa đạt', 'chua-co': 'Dữ kiện chưa có'};
+VE['the'] = () => {
+  const n = D.du_lieu, toiDa = D.cau_hoi_toi_da, daDung = n.cau_hoi.filter(c => c.tt !== 'chua').length, x = nhap.xin_the || {};
+  return `<div class="luat">Một câu hỏi <b>đạt</b> khi trả lời được hai ý: dữ kiện này làm thay đổi quyết định nào, và cách lấy dữ kiện đó tốt, ít tốn kém nhất là gì.</div>
+    <div class="khung trang"><h2 style="margin-top:0">Thẻ đã mở (${D.the.length})</h2>
+      <div class="luoi-the">${D.the.map(t => `<div class="the-dk"><b>${t.id}</b><span class="ten">${esc(t.ten)}</span><p>${esc(t.noi_dung)}</p></div>`).join('') || '<p class="goi-y">Chưa mở thẻ nào.</p>'}</div></div>
+    <div class="khung trang"><h2 style="margin-top:0">Xin thẻ mới</h2>
+      <label>Câu hỏi: nhà cần dữ kiện gì?<textarea data-nhap="xin_the" data-f="cau" data-luu="xt.cau" rows="2">${esc(x.cau)}</textarea></label>
+      <label>Dữ kiện này làm thay đổi quyết định nào?<textarea data-nhap="xin_the" data-f="quyet_dinh" data-luu="xt.qd" rows="2">${esc(x.quyet_dinh)}</textarea></label>
+      <label>Cách lấy dữ kiện đó tốt và ít tốn kém nhất<textarea data-nhap="xin_the" data-f="cach_lay" data-luu="xt.cl" rows="2">${esc(x.cach_lay)}</textarea></label>
+      <div class="chan-phieu"><span class="tinh-trang">${toiDa ? `Đã dùng ${daDung}/${toiDa} câu. Câu chưa đạt được viết lại.` : `Đã gửi ${daDung} câu. Hỏi tiếp được tới khi hết bước này; điểm nhà tính tối đa ${D.diem_cau_hoi_toi_da} câu đạt.`}</span>
+        ${nutGui('the', 'gui-the', 'Gửi xin thẻ', !!(toiDa && daDung >= toiDa))}</div></div>
+    <h2>Câu hỏi đã gửi</h2>
+    ${n.cau_hoi.slice().reverse().map(c => `<div class="cau-gui"><span class="tt ${c.tt}">${TEN_TT[c.tt] || c.tt}${c.tt === 'dat' && c.the.length ? ' · thẻ ' + c.the.join(', ') : ''}</span>
+      <div><b>${esc(c.cau)}</b></div><div class="phu">Quyết định: ${esc(c.quyet_dinh)} · Cách lấy: ${esc(c.cach_lay)} · ${hhmm(c.luc)}</div>
+      ${c.phan_hoi ? `<div class="phan-hoi">${esc(c.phan_hoi)}</div>` : ''}</div>`).join('') || '<p class="goi-y">Chưa gửi câu hỏi nào.</p>'}`;
+};
+const ND_O = [['nhan_dinh', 'Nhận định của nhà'], ['du_kien', 'Dữ kiện dẫn đến nhận định (kể cả chỉ số đã tính)'],
+  ['huong_dan', 'Hướng dẫn và khuyến cáo đã dùng (tổ chức, năm, DOI hoặc mã PubMed)'], ['xu_tri', 'Xử trí đề xuất'],
+  ['tu_van', 'Lời tư vấn cho người bệnh (1–2 câu, không thuật ngữ)'], ['moc', 'Mốc theo dõi'], ['chua_chac', 'Điều nhà chưa chắc, cần hỏi Ban cố vấn']];
+VE['nhan-dinh'] = () => {
+  const v = gt('nhan_dinh'), nha = D.nha_ds.find(x => x.id === D.toi.nha);
+  return `<section class="khung trang" data-phan="nhan_dinh"><h2 style="margin-top:0">Nhận định và xử trí · mảng: ${esc(nha.mang)}</h2>
+    <p class="goi-y">3 phút trình bày, 1,5 phút hỏi đáp. Phiếu này hiện lên màn chiếu khi nhà trình mảng.</p>
+    ${ND_O.map(([k, nhan]) => o('nhan_dinh', k, nhan, v[k], 'textarea')).join('')}
+    ${chanPhieu('nhan_dinh', 'Gửi Ban cố vấn')}</section>`;
+};
+VE['tieng-anh'] = () => {
+  const ta = D.tieng_anh;
+  if (!ta) return khoa(chuKhoa('tieng-anh', 'Bài mẫu tiếng Anh mở lúc 17:10, khi Ban tiếng Anh bắt đầu.'));
+  const nha = D.nha_ds.find(x => x.id === D.toi.nha);
+  const ds = ta.part.slice().sort((a, b) => (b.nha === nha.id) - (a.nha === nha.id));
+  /* mức 2, 3: bốc thăm, ô gõ của nhà, bài mẫu (chỉ có khi Ban cố vấn mở); Combo 01 không có phần nào trong ba phần này */
+  let dau = '';
+  const boc = D.boc_tham_ta;
+  if (boc && boc.ds) {
+    const k = boc.ds.indexOf(nha.id);
+    dau += `<div class="khung trang"><h2 style="margin-top:0">Thứ tự trình (bốc thăm)</h2><ol>${boc.ds.map(id => `<li>${chip(D.nha_ds.find(x => x.id === id))}${id === nha.id ? ' <b>nhà mình</b>' : ''}</li>`).join('')}</ol>
+      <p class="goi-y">${k >= 0 ? `Nhà trình thứ ${k + 1}.` : 'Nhà không có tên trong lượt bốc thăm này.'}</p></div>`;
+  }
+  if ((ta.o_nhap || []).length) {
+    const v = gt('tieng_anh'), cua = ta.part.find(p => p.nha === nha.id);
+    dau += `<section class="khung trang" data-phan="tieng_anh"><h2 style="margin-top:0">${esc(ta.tieu_nhap || 'Bài của nhà')}${cua ? ' · ' + esc(cua.tieu) : ''}</h2>
+      ${ta.cach_lam ? `<p class="goi-y">${esc(ta.cach_lam)}</p>` : ''}
+      ${ta.o_nhap.map(x => `<label>${esc(x.nhan)}<textarea data-k="${esc(x.ma)}" data-luu="tieng_anh.${esc(x.ma)}" rows="${+x.dong || 2}" lang="en" spellcheck="true">${esc(v[x.ma])}</textarea></label>`).join('')}
+      ${chanPhieu('tieng_anh', 'Gửi Ban tiếng Anh')}</section>`;
+  }
+  const bm = D.tieng_anh_bai_mau;
+  if (bm) dau += `<div class="khung trang"><h2 style="margin-top:0">Bài mẫu</h2>${bm.ghi_chu ? `<p class="goi-y">${esc(bm.ghi_chu)}</p>` : ''}
+      ${bm.part.map(p => `<div class="part ${p.nha === nha.id ? 'cua-nha' : ''}">${p.nha ? chip(D.nha_ds.find(x => x.id === p.nha)) + ' ' : ''}<b>${esc(p.tieu)}</b>
+        <p lang="en">${esc(p.doan)}</p>${p.the_mau ? `<div class="goi-y" lang="en">Thẻ mẫu: ${esc(p.the_mau)}</div>` : ''}</div>`).join('')}</div>`;
+  return dau + ds.map(p =>`<div class="part ${p.nha === nha.id ? 'cua-nha' : ''}">${chip(D.nha_ds.find(x => x.id === p.nha))} <b>${esc(p.tieu)}</b>
+      <p lang="en">${esc(p.van)}</p><div>${p.tu.map(([w, pa, ng]) => `<span class="tu" lang="en">${esc(w)}<span lang="vi">${esc(pa ? pa + ' · ' : '')}${esc(ng)}</span></span>`).join('')}</div></div>`).join('') +
+    `<div class="khung"><h3 style="margin-top:0">Khung câu dùng lại cho mọi ca</h3><ul lang="en">${ta.khung_cau.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+};
+VE['bieu-quyet'] = () => {
+  const b = D.bieu_quyet;
+  if (!b || !b.cau) return khoa(chuKhoa('bieu-quyet', 'Biểu quyết mở trong chuyên đề 1.'));
+  const mo = b.mo && b.vong;
+  return `<div class="khung trang"><h2 style="margin-top:0">${mo ? 'Vòng ' + b.vong.slice(1) + ' đang mở' : 'Biểu quyết chưa mở hoặc đã đóng'}</h2>
+    <p style="font-size:18px">${esc(b.cau.cau)}</p>
+    <p class="goi-y">Mỗi nhà một phiếu. Thống nhất trong nhóm rồi bấm. Trong lúc vòng còn mở, bấm lại để đổi.</p>
+    <div class="lua-chon">${b.cau.lua_chon.map(([c, t]) => `<button data-bau="${c}" class="${b.cua_nha === c ? 'chon' : ''}" ${mo ? '' : 'disabled'}><b>${c}</b>${esc(t)}</button>`).join('')}</div></div>`;
+};
+VE['hang-doi'] = () => {
+  const ds = D.hang_doi;
+  if (!ds) return khoa(chuKhoa('hang-doi', 'Hàng đợi câu hỏi mở trong phần chuyên đề.'));
+  const x = nhap.hang_doi || {};
+  const xep = ds.slice().sort((a, b) => (a.tt === 'xong') - (b.tt === 'xong') || b.phieu - a.phieu);
+  return `<div class="khung trang"><h2 style="margin-top:0">Gửi câu hỏi cho nhóm trình</h2>
+      <label>Câu hỏi có căn cứ (ghi tài liệu, DOI hoặc trang nếu có)<textarea data-nhap="hang_doi" data-f="cau" data-luu="hd.cau" rows="2">${esc(x.cau)}</textarea></label>
+      <div class="chan-phieu"><span class="tinh-trang">Câu nào nhiều phiếu bình chọn sẽ được hỏi trước.</span>${nutGui('cau', 'gui-cau', 'Gửi câu hỏi')}</div></div>
+    ${xep.map(q => `<div class="hd-dong ${q.tt}"><button class="bau" data-bc="${q.id}" ${q.da_bau ? 'disabled' : ''}>▲<b>${q.phieu}</b></button>
+      <div><div>${esc(q.cau)}</div><div class="goi-y">${chip(D.nha_ds.find(n => n.id === q.nha))} ${q.tt === 'dang' ? '· đang hỏi' : q.tt === 'xong' ? '· đã trả lời' : ''}</div></div></div>`).join('') || '<p class="goi-y">Chưa có câu hỏi nào.</p>'}`;
+};
+VE['thong-ke'] = () => {
+  const de = D.thong_ke;
+  if (!de) return khoa(chuKhoa('thong-ke', 'Bài tập thống kê mở ở buổi 2, lúc 16:30.'));
+  const v = gt('thong_ke');
+  const ob = k => `<input data-k="${esc(k)}" data-luu="tk.${esc(k)}" value="${esc(v[k])}" inputmode="decimal">`;
+  const dau = m => `${m.tieu ? `<h3>${esc(m.tieu)}</h3>` : ''}${m.mo_ta ? `<p class="goi-y">${esc(m.mo_ta)}</p>` : ''}`;
+  /* bài tập đọc từ thong_ke.de.bai_tap của tệp nội dung; đáp án không xuống máy nhà */
+  const MUC = {
+    xem: m => dau(m) + (m.bang ? `<div class="cuon-ngang"><table class="bang"><tr>${m.bang[0].map(c => `<th>${esc(c)}</th>`).join('')}</tr>${m.bang.slice(1).map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>` : ''),
+    bang_nhap: m => dau(m) + `<div class="o-22"${m.cot.length !== 2 ? ` style="grid-template-columns:110px repeat(${m.cot.length},1fr)"` : ''}><span></span>${m.cot.map(c => `<b>${esc(c)}</b>`).join('')}
+      ${m.hang.map(h => `<b>${esc(h.nhan)}</b>${h.o.map(x => x ? ob(x.ma) : '<span></span>').join('')}`).join('')}</div>`,
+    o_so: m => dau(m) + `<div class="hang">${m.o.map(x => o('thong_ke', esc(x.ma), esc(x.nhan), v[x.ma], 'input', 'inputmode="decimal"')).join('')}</div>`,
+    chon: m => dau(m) + m.hang.map(h => `<div class="dong-chon"><b>${esc(h.nhan)}</b>
+      <select data-k="${esc(h.ma)}" data-luu="tk.${esc(h.ma)}" aria-label="${esc(h.nhan)}"><option value="">Chọn…</option>${m.lua_chon.map(([g, t]) => `<option value="${esc(g)}" ${v[h.ma] === g ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>
+      ${m.ly_do === false ? '' : `<input data-k="${esc(h.ma)}_ly" data-luu="tk.${esc(h.ma)}_ly" value="${esc(v[h.ma + '_ly'])}" placeholder="Lý do" aria-label="Lý do: ${esc(h.nhan)}">`}</div>`).join(''),
+    chu: m => dau(m) + m.o.map(x => o('thong_ke', esc(x.ma), esc(x.nhan), v[x.ma], 'textarea')).join('')
+  };
+  return `<section class="khung trang" data-phan="thong_ke"><h2 style="margin-top:0">Bài tập thống kê</h2>
+    ${de.cau_neo ? `<p class="goi-y"><b>Câu neo:</b> ${esc(de.cau_neo)}</p>` : ''}${de.gia_dinh ? `<p class="goi-y">${esc(de.gia_dinh)}</p>` : ''}${de.kich_ban ? `<p><b>${esc(de.kich_ban)}</b></p>` : ''}
+    ${(de.bai_tap || []).map(m => (MUC[m.loai] || (() => ''))(m)).join('\n    ')}
+    <h3>Câu hỏi thảo luận</h3>
+    ${de.cau_thao_luan.map((c, k) => o('thong_ke', 'tl' + (k + 1), `${k + 1}. ${esc(c)}`, v['tl' + (k + 1)], 'textarea')).join('')}
+    <h3>Đọc bài báo cùng nhau</h3><p class="goi-y">${esc(de.bai_bao.nguon)}</p>
+    <div class="cuon-ngang"><table class="bang"><tr><th>Kết quả</th><th>Số liệu</th></tr>${de.bai_bao.bang.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table></div>
+    ${de.bai_bao.cau.map((c, k) => o('thong_ke', 'bb' + (k + 1), `${k + 1}. ${esc(c)}`, v['bb' + (k + 1)], 'textarea')).join('')}
+    ${chanPhieu('thong_ke', 'Gửi Ban cố vấn')}</section>`;
+};
+/* tình huống chung buổi 3 (30/11/2026): cả 6 nhà cùng một tình huống; chỉ gõ được pha đang mở, pha A khóa khi sang pha B, khóa hết khi Ban cố vấn chữa */
+VE['tinh-huong'] = () => {
+  const t = D.tinh_huong;
+  if (!t) return khoa(chuKhoa('tinh-huong', 'Tình huống chung mở ở buổi 3.'));
+  if (!t.dang) return `<div class="khung" style="text-align:center"><h2 style="margin-top:0">Chờ Ban cố vấn mở tình huống</h2><p class="goi-y">${esc(t.cach_lam)}</p></div>`;
+  const v = gt('tinh_huong'), sua = !t.khoa;
+  const bang = b => b.length ? `<div class="cuon-ngang"><table class="bang th-bang">${b.map(r => `<tr>${r.map((c, j) => j ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</table></div>` : '';
+  const pha = (p, k) => {
+    const ph = 'ab'[k], dang = ph === t.pha && sua;
+    const cau = p.cau.map((c, j) => {
+      const ma = `${t.dang}_${ph}${j + 1}`;
+      return dang ? `<label class="th-cau">${j + 1}. ${esc(c)}<textarea data-k="${ma}" data-luu="th.${ma}" rows="4">${esc(v[ma])}</textarea></label>`
+        : `<div class="th-cau">${j + 1}. ${esc(c)}<div class="th-tl">${esc(v[ma]) || '<span class="goi-y">Nhà chưa trả lời câu này.</span>'}</div></div>`;
+    }).join('');
+    const than = `<p class="th-chu">${esc(p.chu)}</p>${bang(p.bang)}${cau}`;
+    /* đang ở pha B thì pha A thu gọn (bấm để xem lại đề và bài của nhà) */
+    if (k === 0 && t.de.length > 1) return `<details class="khung trang th-cu"><summary>Pha A · đề và bài của nhà (đã khóa)</summary>${than}</details>`;
+    return `<div class="khung trang th-pha ${dang ? 'dang' : ''}"><h3 style="margin-top:0">Pha ${ph.toUpperCase()}${dang ? ' · đang làm' : ' · đã khóa'}</h3>${than}</div>`;
+  };
+  return `<section data-phan="tinh_huong"><div class="khung trang"><div class="goi-y">Tình huống ${t.so}/${t.tong} · ${esc(t.nhan)}</div>
+      <h2 style="margin:4px 0 0">${esc(t.ten)}</h2>
+      ${t.khoa ? '<p class="th-khoa">Bài đã khóa: Ban cố vấn đang chữa. Bài của 6 nhà và đáp án hiện trên màn chiếu.</p>'
+        : `<p class="goi-y">Máy nào trong nhà gõ cũng được, app tự lưu; hai máy đừng gõ cùng một câu. Hết giờ pha ${t.pha.toUpperCase()}, bấm “Gửi Ban cố vấn”.</p>`}</div>
+    ${t.de.map(pha).join('')}
+    ${sua ? chanPhieu('tinh_huong', 'Gửi Ban cố vấn') : ''}</section>`;
+};
+VE['mot-phut'] = () => {
+  const x = nhap.mot_phut || {};
+  if (!(D.phien.mo || []).includes('mot-phut')) return khoa(chuKhoa('mot-phut', 'Phiếu một phút mở cuối buổi 2.'));
+  return `<div class="khung trang"><h2 style="margin-top:0">Phiếu câu hỏi một phút</h2>
+    <p class="goi-y">Mỗi bạn một phiếu, gửi xong chuyển máy cho bạn kế tiếp. Nhà đã gửi ${D.mot_phut} phiếu.</p>
+    <label>Điều quan trọng nhất em học được là gì?<textarea data-nhap="mot_phut" data-f="hoc" data-luu="mp.hoc" rows="3">${esc(x.hoc)}</textarea></label>
+    <label>Điều em còn chưa rõ là gì?<textarea data-nhap="mot_phut" data-f="chua" data-luu="mp.chua" rows="3">${esc(x.chua)}</textarea></label>
+    <label>Tên (không bắt buộc)<input data-nhap="mot_phut" data-f="ten" data-luu="mp.ten" value="${esc(x.ten)}"></label>
+    <div class="chan-phieu"><span></span>${nutGui('1p', 'gui-1p', 'Gửi phiếu')}</div></div>`;
+};
+VE['nhan-xet'] = () => {
+  const n = D.du_lieu, d = D.diem;
+  const cho = !(D.phien.mo || []).length ? `<div class="khung" style="text-align:center"><h2 style="margin-top:0">Chờ Ban cố vấn mở bước đầu tiên</h2><p class="goi-y">Máy ${D.toi.so} giữ vai ${VAI[D.toi.so] || ''}. Khi Ban cố vấn chuyển bước, máy tự mở phần cần làm.</p></div>` : '';
+  return `${cho}<div class="khung trang"><h2 style="margin-top:0">Điểm của nhà: ${fmt(d.tong, 1)}</h2>
+      <table class="bang diem-bang"><tr><td>Câu hỏi đạt</td><td>${d.cau_hoi}</td></tr><tr><td>DOI mở được</td><td>${d.doi}</td></tr>
+      <tr><td>Phản biện có căn cứ</td><td>${d.phan_bien}</td></tr><tr><td>Trắc nghiệm (thang 10)</td><td>${fmt(d.trac_nghiem, 1)}</td></tr>
+      ${d.tinh_huong || D.phien.buoi === '3' ? `<tr><td>Tình huống chung (thang 10)</td><td>${fmt(d.tinh_huong, 1)}</td></tr>` : ''}
+      <tr><td>Điểm thưởng</td><td>${d.thuong}</td></tr></table>
+      ${n.thuong.slice().reverse().map(t => `<div class="nhan-xet"><b>${t.diem > 0 ? '+' : ''}${t.diem}</b> ${esc(t.ly_do)} <span class="phu">· ${esc(t.bcv)} · ${hhmm(t.luc)}</span></div>`).join('')}</div>
+    <h2>Nhận xét của Ban cố vấn</h2>
+    ${n.nhan_xet.slice().reverse().map(x => `<div class="nhan-xet">${esc(x.noi_dung)}<div class="phu">${esc(x.bcv)} · ${hhmm(x.luc)}</div></div>`).join('') || '<p class="goi-y">Chưa có nhận xét.</p>'}`;
+};
+
+/* ---------------- vẽ ---------------- */
+const dangGo = () => { const a = document.activeElement; return a && $('#noi-dung').contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName); };
+function moDuoc(id) { return id === 'nhan-xet' || (D.phien.mo || []).includes(id); }
+let buocTruoc = null;
+function veTab() {
+  const buoi = D.phien.buoi;
+  const hien = TAB.filter(([id, , b]) => b === buoi || moDuoc(id) || (id === 'nhan-xet'));
+  /* sang bước mới thì đưa máy về phần chính của vai máy (trừ khi đang gõ dở) */
+  if (D.phien.buoc !== buocTruoc && !dangGo()) { if (buocTruoc !== null || !tab) tab = null; buocTruoc = D.phien.buoc; }
+  if (!tab || !moDuoc(tab)) {
+    const md = D.phien.tab || MAC_DINH[D.toi.so];   // bước có thể chỉ định phần mở sẵn cho mọi máy (ví dụ tiếng Anh)
+    tab = moDuoc(md) ? md : (hien.find(([id]) => moDuoc(id) && id !== 'nhan-xet') || ['nhan-xet'])[0];
+  }
+  const dem = {the: D.the.length, 'nhan-xet': D.du_lieu.nhan_xet.length};
+  $('#tab').innerHTML = hien.map(([id, ten]) => `<button data-tab="${id}" class="${id === tab ? 'dang' : ''} ${moDuoc(id) ? '' : 'khoa'}">${ten}${dem[id] ? `<span class="so" style="background:var(--xanh)">${dem[id]}</span>` : ''}</button>`).join('');
+}
+function veNoiDung() {
+  const cuon = scrollY;
+  $('#noi-dung').innerHTML = (VE[tab] || (() => ''))();
+  scrollTo(0, cuon);
+  choVe = false;
+}
+function veDau() {
+  const nha = D.nha_ds.find(x => x.id === D.toi.nha);
+  $('#chip-nha').innerHTML = chip(nha, 'lon');
+  const may = D.may_nha.map(m => `${m.so}${m.online ? '' : '·tắt'}`).join(' ');
+  $('#vai-may').textContent = `Máy ${D.toi.so} · ${VAI[D.toi.so] || ''}${D.toi.ten ? ' · ' + D.toi.ten : ''} · nhà có máy ${may}`;
+  $('#buoc').textContent = `Buổi ${D.phien.buoi} · ${D.phien.ten_buoc}`;
+  $('#diem').textContent = '★ ' + fmt(D.diem.tong, 1).replace(/,0$/, '');
+  const tb = D.phien.thong_bao;
+  $('#thong-bao').hidden = !tb; if (tb) $('#thong-bao').textContent = '📣 ' + tb.noi_dung;
+}
+function baoMoi() {
+  const n = D.du_lieu;
+  if (truoc.the !== null && D.the.length > truoc.the) bao(`Ban cố vấn mở thêm ${D.the.length - truoc.the} thẻ dữ kiện`, 'tot');
+  if (truoc.thuong !== null && n.thuong.length > truoc.thuong) { const t = n.thuong[n.thuong.length - 1]; bao(`Điểm thưởng ${t.diem > 0 ? '+' : ''}${t.diem}: ${t.ly_do}`, 'tot'); }
+  if (truoc.nx !== null && n.nhan_xet.length > truoc.nx) bao('Ban cố vấn vừa gửi nhận xét, xem mục Nhận xét');
+  const tl = n.cau_hoi.filter(c => c.tt !== 'cho').length;
+  if (truoc.tl !== undefined && tl > truoc.tl) { const c = n.cau_hoi.filter(c => c.tt !== 'cho').pop(); if (c && c.tt !== 'dat') bao('Ban cố vấn đã phản hồi câu hỏi: ' + TEN_TT[c.tt]); }
+  /* tình huống chung: báo khi Ban cố vấn mở pha mới hay khóa bài, vì máy đang gõ dở chưa vẽ lại ngay */
+  const t = D.tinh_huong, th = t && t.dang ? `${t.dang}_${t.pha}_${t.khoa}` : null;
+  if (truoc.th !== undefined && th && th !== truoc.th) {
+    bao(t.khoa ? 'Bài tình huống đã khóa: Ban cố vấn bắt đầu chữa' : `Ban cố vấn mở tình huống ${t.so}, pha ${t.pha.toUpperCase()}`, 'tot');
+    const a = document.activeElement;
+    if (a && a.closest && a.closest('section[data-phan="tinh_huong"]')) a.blur();   // ô pha cũ không nhận chữ nữa: vẽ lại ngay
+  }
+  truoc = {the: D.the.length, thuong: n.thuong.length, nx: n.nhan_xet.length, tl, th};
+}
+function khiCo(d) {
+  D = d; D.tra_cuu_buoc = D.tra_cuu_buoc || TRA_CUU_BUOC;
+  veDau(); veTab(); baoMoi();
+  if (dangGo()) { choVe = true; return; }
+  veNoiDung();
+}
+const TRA_CUU_BUOC = ['Tìm trên PubMed bằng từ khóa tiếng Anh của vấn đề, lọc “Guideline” hoặc “Practice Guideline”, ưu tiên 5 năm gần nhất.',
+  'Kiểm nguồn: tổ chức nào ban hành, năm nào, đã có bản cập nhật chưa.', 'Kiểm DOI bằng cách dán vào doi.org; DOI không mở được thì không đưa vào slide.',
+  'Hỏi “dân số của hướng dẫn có giống người bệnh của mình không”.', 'Khi hai hướng dẫn khác nhau, ghi cả hai và nêu điểm khác, không chọn im lặng một bên.'];
+
+/* ---------------- sự kiện ---------------- */
+$('#tab').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (!moDuoc(b.dataset.tab)) { bao('Phần này chưa mở. Ban cố vấn sẽ mở theo từng bước.'); return; }
+  tab = b.dataset.tab; veTab(); veNoiDung(); scrollTo(0, 0);
+});
+$('#noi-dung').addEventListener('input', e => {
+  const el = e.target;
+  if (el.dataset.nhap) { (nhap[el.dataset.nhap] = nhap[el.dataset.nhap] || {})[el.dataset.f] = el.value; return; }
+  const s = el.closest('section[data-phan]'); if (s) daSua(s.dataset.phan);
+});
+$('#noi-dung').addEventListener('change', e => { const s = e.target.closest('section[data-phan]'); if (s && e.target.type === 'checkbox') daSua(s.dataset.phan); });
+$('#noi-dung').addEventListener('focusout', () => setTimeout(() => { if (choVe && !dangGo()) veNoiDung(); }, 150));
+$('#noi-dung').addEventListener('click', async e => {
+  const t = e.target;
+  const hang = t.closest('tr[data-hang]');
+  if (hang) { const k = +hang.dataset.hang; danhDau.has(k) ? danhDau.delete(k) : danhDau.add(k); hang.classList.toggle('danh'); return; }
+  const tu = t.closest('.tu'); if (tu) { tu.classList.toggle('mo'); return; }
+  const b = t.closest('button'); if (!b) return;
+  try {
+    if (b.classList.contains('them-dong')) {
+      const v = {...gt('van_de'), ...thu('van_de')}; v.dong = v.dong.length ? v.dong : [{}, {}, {}]; v.dong.push({vd: '', goi_y: '', thieu: ''});
+      nhap.van_de = v; lanSua.van_de = (lanSua.van_de || 0) + 1; veNoiDung(); const r = $$('.dong-vd input'); r[r.length - 3]?.focus();
+    } else if (b.dataset.xoa !== undefined) {
+      const v = {...gt('van_de'), ...thu('van_de')}; v.dong.splice(+b.dataset.xoa, 1); nhap.van_de = v; veNoiDung(); daSua('van_de');
+    } else if (b.classList.contains('gui-phieu')) {
+      await guiCoBao(b.dataset.gui, () => luu(b.dataset.phan, true));
+    } else if (b.classList.contains('gui-the')) {
+      const x = nhap.xin_the || {};
+      // một lần bấm một câu: nút khóa tới khi máy chủ trả lời (diễn tập 22/11/2026)
+      await guiCoBao('the', () => api('/api/nha', {token, lenh: 'xin_the', cau: x.cau, quyet_dinh: x.quyet_dinh, cach_lay: x.cach_lay}));
+      delete nhap.xin_the; bao(`Máy chủ đã nhận câu hỏi lúc ${gioNhan()}. Câu hỏi đang chờ Ban cố vấn duyệt, xem ở mục “Câu hỏi đã gửi”.`, 'tot'); document.activeElement.blur(); veNoiDung();
+    } else if (b.dataset.bau) {
+      await api('/api/nha', {token, lenh: 'bau', lua_chon: b.dataset.bau}); bao(`Đã ghi phiếu của nhà: ${b.dataset.bau}. Máy chủ nhận lúc ${gioNhan()}.`, 'tot');
+    } else if (b.classList.contains('gui-cau')) {
+      await guiCoBao('cau', () => api('/api/nha', {token, lenh: 'cau_hoi_moi', cau: (nhap.hang_doi || {}).cau}));
+      delete nhap.hang_doi; bao(`Máy chủ đã nhận câu hỏi lúc ${gioNhan()}.`, 'tot'); veNoiDung();
+    } else if (b.dataset.bc) {
+      await api('/api/nha', {token, lenh: 'binh_chon', id: +b.dataset.bc});
+    } else if (b.classList.contains('gui-1p')) {
+      const x = nhap.mot_phut || {};
+      await guiCoBao('1p', () => api('/api/nha', {token, lenh: 'phieu_1p', hoc: x.hoc, chua: x.chua, ten: x.ten}));
+      delete nhap.mot_phut; bao(`Máy chủ đã nhận phiếu lúc ${gioNhan()}. Chuyển máy cho bạn kế tiếp.`, 'tot'); veNoiDung();
+    }
+  } catch (er) { bao(er.message, er.cho ? 'cho' : 'loi', !!er.cho); }
+});
+$('#diem').addEventListener('click', () => { tab = 'nhan-xet'; veTab(); veNoiDung(); });
+addEventListener('beforeunload', () => { for (const p in nhap) if (['van_de', 'tra_cuu', 'nhan_dinh', 'thong_ke', 'tieng_anh', 'tinh_huong'].includes(p)) luu(p, false); });
+setInterval(() => { if (D) APP.veDongHo($('#dong-ho'), D.phien.dong_ho); }, 500);
+
+APP.lang(token, {
+  quanTam: k => ['chung', 'may', 'bq', 'hd'].includes(k) || k === 'nha:' + (D ? D.toi.nha : ''),
+  khiCo,
+  khiHet: () => { APP.boToken('nha'); alert('Máy này đã được giải phóng hoặc phiên đã hết. Vào lại app.'); location.replace('./'); }
+});
+</script>
+</body>
+</html>

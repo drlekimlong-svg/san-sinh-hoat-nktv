@@ -1,0 +1,1359 @@
+{
+ "frames": [
+  {
+   "filename": "seiryu 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 1",
+   "frame": {
+    "x": 132,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 2",
+   "frame": {
+    "x": 264,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 3",
+   "frame": {
+    "x": 396,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 4",
+   "frame": {
+    "x": 528,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 5",
+   "frame": {
+    "x": 660,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 6",
+   "frame": {
+    "x": 792,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 7",
+   "frame": {
+    "x": 924,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 8",
+   "frame": {
+    "x": 0,
+    "y": 126,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 9",
+   "frame": {
+    "x": 132,
+    "y": 126,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 10",
+   "frame": {
+    "x": 264,
+    "y": 126,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 11",
+   "frame": {
+    "x": 396,
+    "y": 126,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 12",
+   "frame": {
+    "x": 528,
+    "y": 126,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 13",
+   "frame": {
+    "x": 660,
+    "y": 126,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 14",
+   "frame": {
+    "x": 792,
+    "y": 126,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 15",
+   "frame": {
+    "x": 924,
+    "y": 126,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 16",
+   "frame": {
+    "x": 0,
+    "y": 252,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 17",
+   "frame": {
+    "x": 132,
+    "y": 252,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 18",
+   "frame": {
+    "x": 264,
+    "y": 252,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 19",
+   "frame": {
+    "x": 396,
+    "y": 252,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 20",
+   "frame": {
+    "x": 528,
+    "y": 252,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 21",
+   "frame": {
+    "x": 660,
+    "y": 252,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 22",
+   "frame": {
+    "x": 792,
+    "y": 252,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 23",
+   "frame": {
+    "x": 924,
+    "y": 252,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 24",
+   "frame": {
+    "x": 0,
+    "y": 378,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 25",
+   "frame": {
+    "x": 132,
+    "y": 378,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 26",
+   "frame": {
+    "x": 264,
+    "y": 378,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 27",
+   "frame": {
+    "x": 396,
+    "y": 378,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 28",
+   "frame": {
+    "x": 528,
+    "y": 378,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 29",
+   "frame": {
+    "x": 660,
+    "y": 378,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 30",
+   "frame": {
+    "x": 792,
+    "y": 378,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 31",
+   "frame": {
+    "x": 924,
+    "y": 378,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 32",
+   "frame": {
+    "x": 0,
+    "y": 504,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 33",
+   "frame": {
+    "x": 132,
+    "y": 504,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 34",
+   "frame": {
+    "x": 264,
+    "y": 504,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 35",
+   "frame": {
+    "x": 396,
+    "y": 504,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 36",
+   "frame": {
+    "x": 528,
+    "y": 504,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 37",
+   "frame": {
+    "x": 660,
+    "y": 504,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 38",
+   "frame": {
+    "x": 792,
+    "y": 504,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 39",
+   "frame": {
+    "x": 924,
+    "y": 504,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 40",
+   "frame": {
+    "x": 0,
+    "y": 630,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 41",
+   "frame": {
+    "x": 132,
+    "y": 630,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 42",
+   "frame": {
+    "x": 264,
+    "y": 630,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 43",
+   "frame": {
+    "x": 396,
+    "y": 630,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 44",
+   "frame": {
+    "x": 528,
+    "y": 630,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 45",
+   "frame": {
+    "x": 660,
+    "y": 630,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 46",
+   "frame": {
+    "x": 792,
+    "y": 630,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 47",
+   "frame": {
+    "x": 924,
+    "y": 630,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 48",
+   "frame": {
+    "x": 0,
+    "y": 756,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 49",
+   "frame": {
+    "x": 132,
+    "y": 756,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 50",
+   "frame": {
+    "x": 264,
+    "y": 756,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 51",
+   "frame": {
+    "x": 396,
+    "y": 756,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 52",
+   "frame": {
+    "x": 528,
+    "y": 756,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 53",
+   "frame": {
+    "x": 660,
+    "y": 756,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 54",
+   "frame": {
+    "x": 792,
+    "y": 756,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 55",
+   "frame": {
+    "x": 924,
+    "y": 756,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 56",
+   "frame": {
+    "x": 0,
+    "y": 882,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 57",
+   "frame": {
+    "x": 132,
+    "y": 882,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 58",
+   "frame": {
+    "x": 264,
+    "y": 882,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu 59",
+   "frame": {
+    "x": 396,
+    "y": 882,
+    "w": 132,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 132,
+    "h": 126
+   },
+   "duration": 67
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "seiryu.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1056,
+   "h": 1008
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "seiryu",
+    "from": 0,
+    "to": 59,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "mascots/seiryu",
+   "name": "Seiryu",
+   "fps": 15,
+   "loop": true,
+   "frames": 60,
+   "frameSize": [
+    132,
+    126
+   ],
+   "pivot": [
+    64,
+    112
+   ],
+   "columns": 8
+  }
+ }
+}

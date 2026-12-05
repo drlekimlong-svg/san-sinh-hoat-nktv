@@ -1,0 +1,123 @@
+/* Giao diện chung của app sinh hoạt, CLB Ngoại khoa Trưng Vương. Màu theo kiểu slide 0.4 của CLB. */
+*{box-sizing:border-box}
+:root{--nen:#DCE2E8;--the:#F5F6F4;--muc:#17231E;--navy:#16324F;--xanh:#1D5C42;--thep:#7E8FA0;--bac:#A8C3B6;--mo:#4A524D;--vien:#C2CAD2;--vang:#B7791F;--do:#A33A3A;--trang:#fff}
+html,body{margin:0;background:var(--nen);color:var(--muc);font:16px/1.45 "Segoe UI Semibold","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;-webkit-text-size-adjust:100%}
+button,input,textarea,select{font:inherit;color:inherit}
+h1,h2,h3{font-family:"Segoe UI",system-ui,sans-serif;font-weight:700;color:var(--navy);margin:0}
+h1{font-size:24px}h2{font-size:19px;margin:18px 0 8px}h3{font-size:17px;margin:12px 0 6px}
+p{margin:6px 0}
+a{color:var(--xanh)}
+code{font-family:Consolas,monospace;background:rgba(22,50,79,.08);padding:1px 5px;border-radius:4px}
+
+/* đầu trang */
+.dau-app{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:9px 14px}
+.dau-app .gian{flex:1}
+.dau-app .nho-sang{color:#C9D6E0;font-size:14px}
+.buoc{font-weight:700;font-size:15px}
+.dong-ho-chung{font:700 18px "Segoe UI";font-variant-numeric:tabular-nums;background:rgba(255,255,255,.14);border-radius:999px;padding:2px 12px}
+.dong-ho-chung.sap{background:var(--vang)}
+.dong-ho-chung.het{background:var(--do)}
+.dong-ho-chung:empty{display:none}
+.diem-nha{font-weight:700;background:var(--xanh);border-radius:999px;padding:2px 12px;cursor:pointer}
+.cham-ket-noi{width:12px;height:12px;border-radius:50%;background:#4CC38A;flex:none}
+body.mat-ket-noi .cham-ket-noi{background:var(--do);animation:nhay 1s infinite}
+@keyframes nhay{50%{opacity:.3}}
+.mat-ket-noi-bao{display:none;background:var(--do);color:#fff;text-align:center;padding:6px;font-weight:700}
+body.mat-ket-noi .mat-ket-noi-bao{display:block}
+.thong-bao{background:#F3E3C0;border-bottom:2px solid var(--vang);color:#5A3D08;padding:10px 14px;font-weight:700}
+
+/* nhãn nhà */
+.nha{display:inline-flex;align-items:center;gap:7px;background:var(--m);color:#fff;font:700 15px/1.2 "Segoe UI";padding:4px 12px 4px 9px;border-radius:999px;white-space:nowrap}
+.nha::before{content:"";width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.85)}
+.nha.lon{font-size:20px;padding:6px 16px 6px 12px}
+
+/* thanh thẻ */
+.tab{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;background:#E9EDF1;border-bottom:1px solid var(--vien);position:sticky;top:46px;z-index:15;scrollbar-width:thin}
+.tab button{flex:none;border:1.5px solid var(--vien);background:#fff;border-radius:999px;padding:7px 14px;font-weight:700;color:var(--navy);cursor:pointer;white-space:nowrap;position:relative}
+.tab button.dang{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab button.khoa{opacity:.45}
+.tab button .so{display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--do);color:#fff;font-size:12px}
+
+.noi-dung{max-width:980px;margin:0 auto;padding:14px 14px 80px}
+.khung{background:var(--the);border:1.5px solid var(--vien);border-radius:12px;padding:14px 16px;margin:0 0 14px}
+.khung.trang{background:#fff}
+.goi-y{color:var(--mo);font-size:15px}
+.luat{background:#fff;border-left:6px solid var(--xanh);border-radius:8px;padding:10px 14px;margin:0 0 12px}
+.khoa-tab{text-align:center;color:var(--mo);padding:40px 10px}
+.khoa-tab b{display:block;font-size:20px;color:var(--navy);margin-bottom:6px}
+
+/* ô nhập */
+label{display:block;font-weight:700;color:var(--navy);font-size:15px;margin:10px 0 0}
+label input,label textarea,label select{display:block;width:100%;margin-top:4px;font-weight:600;color:var(--muc);background:#fff;border:1.5px solid var(--vien);border-radius:8px;padding:9px 11px}
+textarea{resize:vertical;min-height:44px}
+input:focus,textarea:focus,select:focus{outline:3px solid rgba(29,92,66,.35);border-color:var(--xanh)}
+.hang{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 12px}
+.ngang{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chk{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--navy);margin-top:10px}
+.chk input{width:20px;height:20px}
+
+/* nút */
+.nut{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:8px;padding:9px 15px;font-weight:700;cursor:pointer;white-space:nowrap}
+.nut:hover{background:#EEF2F5}
+.nut:disabled{opacity:.45;cursor:not-allowed}
+.nut.chinh{background:var(--xanh);border-color:var(--xanh);color:#fff}
+.nut.do{background:var(--do);border-color:var(--do);color:#fff}
+.nut.vang{background:var(--vang);border-color:var(--vang);color:#fff}
+.nut.nho{padding:6px 11px;font-size:14px}
+.nut.dang{background:var(--navy);color:#fff}
+.chan-phieu{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--vien)}
+.tinh-trang{color:var(--mo);font-size:14px}
+
+/* bảng vấn đề */
+.dong-vd{display:grid;grid-template-columns:28px 1fr 1fr 1fr 36px;gap:8px;align-items:end;background:#fff;border:1.5px solid var(--vien);border-radius:10px;padding:8px 10px;margin:8px 0}
+.dong-vd .so{font:700 18px "Segoe UI";color:var(--navy);align-self:center}
+.dong-vd label{margin:0}
+.xoa{border:0;background:transparent;color:var(--do);font:700 24px "Segoe UI";cursor:pointer;align-self:center}
+@media (max-width:700px){.dong-vd{grid-template-columns:28px 1fr 36px}.dong-vd label{grid-column:2}.dong-vd .xoa{grid-column:3;grid-row:1}}
+
+/* thẻ dữ kiện */
+.luoi-the{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.the-dk{background:#fff;border:1.5px solid var(--vien);border-left:6px solid var(--xanh);border-radius:10px;padding:10px 12px}
+.the-dk b{font:700 22px "Segoe UI";color:var(--xanh);margin-right:8px}
+.the-dk .ten{font-weight:700;color:var(--navy)}
+.cau-gui{background:#fff;border:1.5px solid var(--vien);border-radius:10px;padding:10px 12px;margin:8px 0}
+.cau-gui .tt{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;margin-bottom:4px}
+.tt.cho{background:#F3E3C0;color:#7A5410}.tt.dat{background:#DDEBE3;color:var(--xanh)}.tt.chua{background:#F3DEDE;color:var(--do)}.tt.chua-co{background:#DCE4EE;color:var(--navy)}
+.cau-gui .phu{color:var(--mo);font-size:14px}
+.phan-hoi{margin-top:6px;padding:6px 10px;border-radius:8px;background:#EEF2F5;font-size:15px}
+
+/* bảng */
+table.bang{border-collapse:collapse;width:100%;background:#fff;font-size:15px}
+.bang th,.bang td{border:1px solid var(--vien);padding:6px 9px;text-align:left;vertical-align:top}
+.bang th{background:#E9EDF1;color:var(--navy)}
+.cuon-ngang{overflow-x:auto}
+
+/* biểu quyết */
+.lua-chon{display:grid;gap:10px;margin-top:10px}
+.lua-chon button{text-align:left;border:2px solid var(--vien);background:#fff;border-radius:12px;padding:14px 16px;font-weight:700;font-size:18px;color:var(--navy);cursor:pointer}
+.lua-chon button b{color:var(--xanh);margin-right:10px}
+.lua-chon button.chon{border-color:var(--xanh);background:#DDEBE3}
+.lua-chon button:disabled{cursor:default}
+
+/* hàng đợi */
+.hd-dong{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;background:#fff;border:1.5px solid var(--vien);border-radius:10px;padding:8px 12px;margin:8px 0}
+.hd-dong.dang{border-color:var(--xanh);box-shadow:inset 6px 0 0 var(--xanh)}
+.hd-dong.xong{opacity:.5}
+.bau{display:flex;flex-direction:column;align-items:center;border:1.5px solid var(--vien);background:#fff;border-radius:10px;padding:4px 0;font-weight:700;color:var(--xanh);cursor:pointer}
+.bau b{font-size:22px;color:var(--navy)}
+.bau:disabled{background:#DDEBE3;cursor:default}
+
+/* nhận xét */
+.nhan-xet{background:#fff;border-left:6px solid var(--navy);border-radius:8px;padding:8px 12px;margin:6px 0}
+.nhan-xet .phu{color:var(--mo);font-size:13px}
+
+/* thông báo nhanh */
+#bao-nhanh{position:fixed;left:50%;bottom:18px;transform:translate(-50%,120px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;z-index:50;transition:transform .3s;max-width:92vw;text-align:center}
+#bao-nhanh.hien{transform:translate(-50%,0)}
+#bao-nhanh.loi{background:var(--do)}
+#bao-nhanh.tot{background:var(--xanh)}
+#bao-nhanh.cho{background:var(--vang)}
+
+/* hộp thoại */
+.lop-phu{position:fixed;inset:0;background:rgba(14,24,34,.55);display:flex;align-items:center;justify-content:center;z-index:40;padding:16px}
+.hop{background:#fff;border-radius:14px;padding:18px 20px;max-width:520px;width:100%;max-height:90vh;overflow:auto}

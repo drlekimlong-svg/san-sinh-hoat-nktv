@@ -1,0 +1,435 @@
+{
+ "frames": [
+  {
+   "filename": "suzaku-don 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 44
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 44
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 44
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-don 1",
+   "frame": {
+    "x": 104,
+    "y": 0,
+    "w": 104,
+    "h": 44
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 44
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 44
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-don 2",
+   "frame": {
+    "x": 208,
+    "y": 0,
+    "w": 104,
+    "h": 44
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 44
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 44
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-don 3",
+   "frame": {
+    "x": 0,
+    "y": 44,
+    "w": 104,
+    "h": 44
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 44
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 44
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-don 4",
+   "frame": {
+    "x": 104,
+    "y": 44,
+    "w": 104,
+    "h": 44
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 44
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 44
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-don 5",
+   "frame": {
+    "x": 208,
+    "y": 44,
+    "w": 104,
+    "h": 44
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 44
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 44
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-don 6",
+   "frame": {
+    "x": 0,
+    "y": 88,
+    "w": 104,
+    "h": 44
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 44
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 44
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-don 7",
+   "frame": {
+    "x": 104,
+    "y": 88,
+    "w": 104,
+    "h": 44
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 44
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 44
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-don 8",
+   "frame": {
+    "x": 208,
+    "y": 88,
+    "w": 104,
+    "h": 44
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 44
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 44
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-don 9",
+   "frame": {
+    "x": 0,
+    "y": 132,
+    "w": 104,
+    "h": 44
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 44
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 44
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-don 10",
+   "frame": {
+    "x": 104,
+    "y": 132,
+    "w": 104,
+    "h": 44
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 44
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 44
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-don 11",
+   "frame": {
+    "x": 208,
+    "y": 132,
+    "w": 104,
+    "h": 44
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 44
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 44
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-don 12",
+   "frame": {
+    "x": 0,
+    "y": 176,
+    "w": 104,
+    "h": 44
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 44
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 44
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-don 13",
+   "frame": {
+    "x": 104,
+    "y": 176,
+    "w": 104,
+    "h": 44
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 44
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 44
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-don 14",
+   "frame": {
+    "x": 208,
+    "y": 176,
+    "w": 104,
+    "h": 44
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 44
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 44
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-don 15",
+   "frame": {
+    "x": 0,
+    "y": 220,
+    "w": 104,
+    "h": 44
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 44
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 44
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-don 16",
+   "frame": {
+    "x": 104,
+    "y": 220,
+    "w": 104,
+    "h": 44
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 44
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 44
+   },
+   "duration": 67
+  },
+  {
+   "filename": "suzaku-don 17",
+   "frame": {
+    "x": 208,
+    "y": 220,
+    "w": 104,
+    "h": 44
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 44
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 44
+   },
+   "duration": 67
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "suzaku-don.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 312,
+   "h": 264
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "suzaku-don",
+    "from": 0,
+    "to": 17,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "mascots/suzaku-don",
+   "name": "Suzaku – đạn",
+   "fps": 15,
+   "loop": true,
+   "frames": 18,
+   "frameSize": [
+    104,
+    44
+   ],
+   "pivot": [
+    52,
+    22
+   ],
+   "columns": 3
+  }
+ }
+}

@@ -1,0 +1,721 @@
+{
+ "frames": [
+  {
+   "filename": "seiryu-phong-thu 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu-phong-thu 1",
+   "frame": {
+    "x": 250,
+    "y": 0,
+    "w": 250,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu-phong-thu 2",
+   "frame": {
+    "x": 500,
+    "y": 0,
+    "w": 250,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu-phong-thu 3",
+   "frame": {
+    "x": 750,
+    "y": 0,
+    "w": 250,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu-phong-thu 4",
+   "frame": {
+    "x": 1000,
+    "y": 0,
+    "w": 250,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu-phong-thu 5",
+   "frame": {
+    "x": 0,
+    "y": 132,
+    "w": 250,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu-phong-thu 6",
+   "frame": {
+    "x": 250,
+    "y": 132,
+    "w": 250,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu-phong-thu 7",
+   "frame": {
+    "x": 500,
+    "y": 132,
+    "w": 250,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu-phong-thu 8",
+   "frame": {
+    "x": 750,
+    "y": 132,
+    "w": 250,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu-phong-thu 9",
+   "frame": {
+    "x": 1000,
+    "y": 132,
+    "w": 250,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu-phong-thu 10",
+   "frame": {
+    "x": 0,
+    "y": 264,
+    "w": 250,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu-phong-thu 11",
+   "frame": {
+    "x": 250,
+    "y": 264,
+    "w": 250,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu-phong-thu 12",
+   "frame": {
+    "x": 500,
+    "y": 264,
+    "w": 250,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu-phong-thu 13",
+   "frame": {
+    "x": 750,
+    "y": 264,
+    "w": 250,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu-phong-thu 14",
+   "frame": {
+    "x": 1000,
+    "y": 264,
+    "w": 250,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu-phong-thu 15",
+   "frame": {
+    "x": 0,
+    "y": 396,
+    "w": 250,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu-phong-thu 16",
+   "frame": {
+    "x": 250,
+    "y": 396,
+    "w": 250,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu-phong-thu 17",
+   "frame": {
+    "x": 500,
+    "y": 396,
+    "w": 250,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu-phong-thu 18",
+   "frame": {
+    "x": 750,
+    "y": 396,
+    "w": 250,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu-phong-thu 19",
+   "frame": {
+    "x": 1000,
+    "y": 396,
+    "w": 250,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu-phong-thu 20",
+   "frame": {
+    "x": 0,
+    "y": 528,
+    "w": 250,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu-phong-thu 21",
+   "frame": {
+    "x": 250,
+    "y": 528,
+    "w": 250,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu-phong-thu 22",
+   "frame": {
+    "x": 500,
+    "y": 528,
+    "w": 250,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu-phong-thu 23",
+   "frame": {
+    "x": 750,
+    "y": 528,
+    "w": 250,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu-phong-thu 24",
+   "frame": {
+    "x": 1000,
+    "y": 528,
+    "w": 250,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu-phong-thu 25",
+   "frame": {
+    "x": 0,
+    "y": 660,
+    "w": 250,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu-phong-thu 26",
+   "frame": {
+    "x": 250,
+    "y": 660,
+    "w": 250,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu-phong-thu 27",
+   "frame": {
+    "x": 500,
+    "y": 660,
+    "w": 250,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu-phong-thu 28",
+   "frame": {
+    "x": 750,
+    "y": 660,
+    "w": 250,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu-phong-thu 29",
+   "frame": {
+    "x": 1000,
+    "y": 660,
+    "w": 250,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 132
+   },
+   "duration": 67
+  },
+  {
+   "filename": "seiryu-phong-thu 30",
+   "frame": {
+    "x": 0,
+    "y": 792,
+    "w": 250,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 250,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 250,
+    "h": 132
+   },
+   "duration": 67
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "seiryu-phong-thu.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1250,
+   "h": 924
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "seiryu-phong-thu",
+    "from": 0,
+    "to": 30,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "mascots/seiryu-phong-thu",
+   "name": "Seiryu – phòng thủ",
+   "fps": 15,
+   "loop": true,
+   "frames": 31,
+   "frameSize": [
+    250,
+    132
+   ],
+   "pivot": [
+    160,
+    118
+   ],
+   "columns": 5
+  }
+ }
+}

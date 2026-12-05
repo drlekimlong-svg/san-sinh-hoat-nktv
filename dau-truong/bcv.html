@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi"><head>
+<script src="../cau_noi.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đấu trường · Ban cố vấn</title><link rel="stylesheet" href="chung.css">
+<style>
+.ctl button{font-size:15px}
+.ctl button.now{outline:3px solid var(--gold)}
+.qi{display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:8px;background:var(--panel2);margin:4px 0;font-size:14px}
+.qi.da{opacity:.45}.qi .t{flex:1}
+.dd{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.dd .h{background:var(--panel2);border-radius:10px;padding:8px 10px}
+.dd label{display:block;font-size:13px;padding:2px 0}
+.big{font-size:40px}
+</style></head>
+<body>
+<div class="top"><h1><img src="hinh/logo_clb.png" alt="" style="height:1.4em;vertical-align:middle;background:#F0EEE9;border-radius:50%;padding:3px"> Đấu trường Ngoại khoa Trưng Vương · Ban cố vấn</h1><span class="r" id="pha"></span><span class="big" id="timer"></span></div>
+<div class="wrap" style="max-width:1300px">
+  <div class="err" id="err"></div>
+  <div class="panel ctl"><h2>Điều khiển lượt</h2>
+    <div class="row">
+      <button id="moCau">② Mở câu hỏi</button><input id="giayTl" type="number" value="45" style="width:70px"> giây
+      <button id="latDap">③ Lật đáp án + chiến lược</button><input id="giayCl" type="number" value="30" style="width:70px"> giây
+      <button id="tranChien">④ Trận chiến</button>
+      <button id="bangHp">⑤ Bảng HP</button>
+      <button id="themGio">+15 giây</button>
+      <button id="hoanTac">↶ Hoàn tác</button>
+      <button id="tongKet">🏆 Tổng kết</button>
+    </div>
+    <p class="muted" id="goiY"></p>
+  </div>
+  <div class="panel" id="cauHt"></div>
+  <div class="panel"><h2>Các nhà</h2><div style="overflow:auto"><table id="bang"></table></div></div>
+  <div class="panel"><h2>① Chọn câu mở lượt</h2><p class="muted">★ là 8 câu đề xuất. Bấm "Mở lượt" khi tới slide dừng; các nhà lật thẻ và cử người lên máy A.</p><div id="cauDs"></div></div>
+  <div class="panel" id="ketQua" style="display:none"></div>
+  <div class="panel"><h2>Điểm danh (trước khi bắt đầu)</h2>
+    <p class="muted">Nhập số có mặt và sĩ số (gồm cả Junior tham dự). HP khởi đầu = % có mặt; đủ 100% thì có sẵn 1 MP.</p>
+    <div class="dd" id="diemDanh"></div>
+    <div class="row" style="margin-top:10px"><button class="pri" id="batDau">Bắt đầu trận: đặt HP và MP theo điểm danh</button>
+      <span style="margin-left:auto"></span><input id="xoa" placeholder="gõ XOA" style="width:110px"><button class="no" id="tranMoi">Trận mới</button></div>
+  </div>
+</div>
+<script src="chung.js"></script>
+<script>
+const PIN = localStorage.getItem('dt_pin') || prompt('Mã PIN Ban cố vấn');
+localStorage.setItem('dt_pin', PIN);
+let D = null, ky = '', kyDD = '';
+async function lenh(d) {
+  $('#err').textContent = '';
+  try { await gui('/api/bcv', {pin: PIN, ...d}); await tai(true); } catch (e) { $('#err').textContent = e.message; }
+}
+const GOI_Y = {cho: 'Chọn câu ở mục ① rồi bấm "Mở lượt".', lat_the: 'Nhóm trưởng (máy B) lật thẻ; người lên chọn tên ở máy A. Xong thì bấm ② Mở câu hỏi (nhà nào chưa lật, app lật hộ).',
+  tra_loi: 'Đang trả lời. Hết giờ thì bấm ③. Bảng dưới cho thấy nhà nào đã gửi.', chien_luoc: 'Chữa câu trong lúc các nhà chốt chiến lược trên máy B. Hết giờ thì bấm ④ Trận chiến.',
+  tran_chien: 'Màn chiếu đang diễn trận. Xong thì bấm ⑤ Bảng HP, hoặc mở lượt mới.', bang_hp: 'Mở lượt mới ở mục ①, hoặc 🏆 Tổng kết khi hết câu.', tong_ket: 'Đã tổng kết. Nhập điểm cộng vào app sinh hoạt.'};
+function ve() {
+  $('#pha').textContent = (D.luot ? `Lượt ${D.luot} · ` : '') + PHA[D.pha];
+  $('#goiY').textContent = GOI_Y[D.pha] || '';
+  const now = {lat_the: 'moCau', tra_loi: 'latDap', chien_luoc: 'tranChien', tran_chien: 'bangHp'}[D.pha];
+  document.querySelectorAll('.ctl button').forEach(b => b.classList.toggle('now', b.id === now));
+  const c = D.cau;
+  $('#cauHt').innerHTML = c ? `<div class="muted">Câu ${esc(c.so)} · ${esc(c.van_de)} · dừng ở ${esc(c.slide)}</div><div class="q">${esc(c.hoi)}</div>
+    ${c.chon ? `<div class="opts">${c.chon.map((t, i) => `<div class="opt ${'ABCD'[i] === c.dap ? 'right' : ''}"><b style="background:${MAU_CHON[i]}">${'ABCD'[i]}</b>${esc(t)}</div>`).join('')}</div>` : ''}
+    <div class="ans"><b>Đáp án: ${esc(c.dap)}</b><br>${esc(c.giai)}<small>Nguồn: ${esc(c.nguon)}</small></div>` : '<span class="muted">Chưa mở câu nào.</span>';
+  $('#bang').innerHTML = `<tr><th>Nhà</th><th>HP</th><th>MP</th><th>Thẻ</th><th>A</th><th>B</th><th>Kết quả</th><th>Chiến lược</th><th>Ẩn</th><th>Chỉnh tay</th></tr>` +
+    D.cac_nha.map(x => { const t = D.chi_tiet[x.id], kq = x.kq;
+      return `<tr><td><b style="color:${MAU[x.id]}">${TEN[x.id]}</b> ${x.ko ? '💤' : ''}${x.lua ? '🔥' + x.lua : ''}</td><td style="min-width:140px">${hpBar(x.hp)}</td><td>${t.mp}${t.nhan_doi ? ' 🌟' : ''}</td>
+      <td>${theTag(x.the)}</td><td>${esc(t.tl_a ?? '…')}</td><td>${esc(t.tl_b ?? '…')}</td>
+      <td>${kq ? `${kq.a ? '✅' : '❌'}${kq.b ? '✅' : '❌'} ⚔${kq.atk} 🛡${kq.def}` : ''}</td>
+      <td>${Object.keys(t.cl).length ? esc(JSON.stringify(t.cl).replace(/[{}"]/g, '').replace(/,/g, ', ')) : ''}</td><td>${t.an.length}${t.kn_mo.length ? ' (' + t.kn_mo.join(', ') + ')' : ''}</td>
+      <td><button data-c="${x.id}" data-hp="-10">−10</button><button data-c="${x.id}" data-hp="10">+10</button><button data-c="${x.id}" data-mp="-1">MP−</button><button data-c="${x.id}" data-mp="1">MP+</button></td></tr>`; }).join('');
+  $('#cauDs').innerHTML = D.cau_ds.map(c => `<div class="qi ${c.da ? 'da' : ''}"><b>${c.de_xuat ? '★' : ''} Câu ${esc(c.so)}</b><span class="t">${esc(c.van_de)} · ${esc(c.slide)} · ${esc(c.hoi)}</span><button class="pri" data-mo="${c.id}">Mở lượt</button></div>`).join('');
+  const k = D.ket_qua;
+  $('#ketQua').style.display = k ? 'block' : 'none';
+  if (k) $('#ketQua').innerHTML = `<h2>🏆 Kết quả, điểm cộng vào điểm nhà</h2><table><tr><th>Hạng</th><th>Nhà</th><th>HP</th><th>Sát thương đã gây</th><th>Điểm trận (HP + ½ gây)</th><th>Điểm cộng</th></tr>${k.map(r => `<tr><td>${r.hang}</td><td>${TEN[r.nha]}</td><td>${r.hp}</td><td>${r.gay}</td><td>${r.diem_tran ?? r.hp}</td><td><b>${r.diem}</b>${r.nhan_doi ? ' (nhân đôi)' : ''}</td></tr>`).join('')}</table>`;
+}
+function veDD() {
+  $('#diemDanh').innerHTML = D.cac_nha.map(x => { const t = D.chi_tiet[x.id], pc = Math.round(t.co_mat * 100 / Math.max(1, t.si_so));
+    return `<div class="h"><b style="color:${MAU[x.id]}">${TEN[x.id]}</b>
+      <div class="row" style="margin-top:6px">Có mặt <input type="number" min="0" value="${t.co_mat}" data-dd="${x.id}" data-k="co_mat" style="width:70px">
+      / sĩ số <input type="number" min="1" value="${t.si_so}" data-dd="${x.id}" data-k="si_so" style="width:70px">
+      = <b>${pc}%</b> → ${pc} HP, ${pc >= 100 ? 1 : 0} MP</div></div>`; }).join('');
+}
+async function tai(ep) {
+  D = await lay(`/api/xem?vai=bcv&pin=${encodeURIComponent(PIN)}`);
+  const k = JSON.stringify([D.v]);
+  if (k !== ky || ep) { ky = k; ve(); }
+  const kd = JSON.stringify(D.cac_nha.map(x => D.chi_tiet[x.id].co_mat + '/' + D.chi_tiet[x.id].si_so));
+  if (kd !== kyDD && !(document.activeElement && document.activeElement.tagName === 'INPUT' && document.activeElement.type !== 'checkbox' && document.activeElement.closest('#diemDanh'))) { kyDD = kd; veDD(); }
+  $('#timer').textContent = D.con != null && ['tra_loi', 'chien_luoc'].includes(D.pha) ? D.con + 's' : '';
+  baoMoi(D.bao);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.mo) lenh({lenh: 'mo_luot', cau: b.dataset.mo});
+  else if (b.dataset.c) lenh({lenh: 'chinh', nha: b.dataset.c, hp: +(b.dataset.hp || 0), mp: +(b.dataset.mp || 0)});
+  else ({moCau: () => lenh({lenh: 'mo_cau', giay: +$('#giayTl').value}), latDap: () => lenh({lenh: 'lat_dap_an', giay: +$('#giayCl').value}),
+    tranChien: () => lenh({lenh: 'tran_chien'}), bangHp: () => lenh({lenh: 'bang_hp'}), themGio: () => lenh({lenh: 'them_gio', giay: 15}),
+    hoanTac: () => lenh({lenh: 'hoan_tac'}), tongKet: () => confirm('Tổng kết trận?') && lenh({lenh: 'tong_ket'}),
+    batDau: () => confirm('Đặt HP và MP khởi đầu theo điểm danh?') && lenh({lenh: 'bat_dau'}),
+    tranMoi: () => lenh({lenh: 'tran_moi', xac_nhan: $('#xoa').value.trim()})}[b.id] || (() => {}))();
+});
+document.addEventListener('change', e => {
+  const el = e.target;
+  if (el.dataset.dd) { kyDD = ''; lenh({lenh: 'diem_danh', nha: el.dataset.dd, [el.dataset.k]: +el.value}); el.blur(); }
+});
+vongLap(() => tai(false), 1000);
+</script>
+</body></html>

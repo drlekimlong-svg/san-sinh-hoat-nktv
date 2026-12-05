@@ -1,0 +1,391 @@
+{
+ "frames": [
+  {
+   "filename": "byakko-ky-nang 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-ky-nang 1",
+   "frame": {
+    "x": 200,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-ky-nang 2",
+   "frame": {
+    "x": 400,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-ky-nang 3",
+   "frame": {
+    "x": 600,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-ky-nang 4",
+   "frame": {
+    "x": 0,
+    "y": 160,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-ky-nang 5",
+   "frame": {
+    "x": 200,
+    "y": 160,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-ky-nang 6",
+   "frame": {
+    "x": 400,
+    "y": 160,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-ky-nang 7",
+   "frame": {
+    "x": 600,
+    "y": 160,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-ky-nang 8",
+   "frame": {
+    "x": 0,
+    "y": 320,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-ky-nang 9",
+   "frame": {
+    "x": 200,
+    "y": 320,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-ky-nang 10",
+   "frame": {
+    "x": 400,
+    "y": 320,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-ky-nang 11",
+   "frame": {
+    "x": 600,
+    "y": 320,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-ky-nang 12",
+   "frame": {
+    "x": 0,
+    "y": 480,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-ky-nang 13",
+   "frame": {
+    "x": 200,
+    "y": 480,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-ky-nang 14",
+   "frame": {
+    "x": 400,
+    "y": 480,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  },
+  {
+   "filename": "byakko-ky-nang 15",
+   "frame": {
+    "x": 600,
+    "y": 480,
+    "w": 200,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 160
+   },
+   "duration": 67
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "byakko-ky-nang.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 800,
+   "h": 640
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "byakko-ky-nang",
+    "from": 0,
+    "to": 15,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "mascots/byakko-ky-nang",
+   "name": "Byakko – kỹ năng",
+   "fps": 15,
+   "loop": false,
+   "frames": 16,
+   "frameSize": [
+    200,
+    160
+   ],
+   "pivot": [
+    100,
+    150
+   ],
+   "columns": 4
+  }
+ }
+}
