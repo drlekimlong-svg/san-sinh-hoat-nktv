@@ -2,7 +2,7 @@
 -- 1. id yêu cầu ngẫu nhiên 48 bit: ai có mã phòng không dò được phản hồi của máy khác qua cn_ket_qua (token Ban cố vấn, đáp án).
 -- 2. Mở lại phòng (tab Máy chủ mở lại, hoặc chạy thử hôm trước rồi chạy thật hôm sau): xóa gương cũ và yêu cầu còn treo,
 --    nếu không các máy đọc mãi bản gương cũ vì máy chủ mới không biết để làm mới.
--- 3. Yêu cầu chờ quá 25 giây (máy gửi đã báo lỗi sau 20 giây) không chạy muộn nữa: tránh lệnh chạy hai lần khi người dùng bấm lại.
+-- 3. Yêu cầu chờ quá 15 giây (máy gửi đã báo lỗi sau 20 giây) không chạy muộn nữa: tránh lệnh chạy hai lần khi người dùng bấm lại.
 -- 4. Dọn yêu cầu đã xong sau 1 phút; chặn thân yêu cầu quá 200 KB (cơ sở dữ liệu dùng chung với app thành viên).
 
 alter table cau_noi.yeu_cau alter column id set default ('x' || encode(extensions.gen_random_bytes(6), 'hex'))::bit(48)::bigint;
@@ -37,7 +37,7 @@ begin
   delete from cau_noi.yeu_cau where phong = p_phong and xong and tao_luc < now() - interval '1 minute';
   update cau_noi.yeu_cau set xong = true, ma = 504, kieu = 'application/json; charset=utf-8',
          tra_loi = '{"loi": "Máy chủ chưa kịp trả lời. Thử lại."}'
-    where phong = p_phong and not xong and tao_luc < now() - interval '25 seconds';
+    where phong = p_phong and not xong and tao_luc < now() - interval '15 seconds';
   if random() < 0.01 then
     delete from cau_noi.yeu_cau where tao_luc < now() - interval '20 minutes';
   end if;

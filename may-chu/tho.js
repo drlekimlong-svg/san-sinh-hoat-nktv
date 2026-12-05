@@ -13,7 +13,7 @@ const log = chu => bao('log', {chu: new Date().toLocaleTimeString('vi-VN') + '  
 const ngu = ms => new Promise(ok => setTimeout(ok, ms));
 
 async function rpc(ten, than) {
-  const r = await fetch(CFG.url + '/rest/v1/rpc/' + ten, {method: 'POST', cache: 'no-store',
+  const r = await fetch(CFG.url + '/rest/v1/rpc/' + ten, {method: 'POST', cache: 'no-store', signal: AbortSignal.timeout(20000),
     headers: {'Content-Type': 'application/json', apikey: CFG.khoa}, body: JSON.stringify(than)});
   const t = await r.text();
   let d = null; try { d = t ? JSON.parse(t) : null; } catch (e) { d = t; }
@@ -91,7 +91,7 @@ async function ghiDuLieu(epBuoc) {
   const doi = [];
   for (const [td, day] of docDuLieu()) {
     let s; try { s = py.FS.readFile(day, {encoding: 'utf8'}); } catch (e) { continue; }
-    if (TEP_DA_GHI.get(td) !== s) { TEP_DA_GHI.set(td, s); doi.push([td, s]); }
+    if (epBuoc || TEP_DA_GHI.get(td) !== s) { TEP_DA_GHI.set(td, s); doi.push([td, s]); }   // Ghi ngay, Dừng: ghi lại cả khi lần trước ghi lỗi
   }
   for (const [td, s] of doi) bao('ghi_tep', {duong: td, noi_dung: s});
   if (doi.length && (epBuoc || bayGio - lanSaoLuu > 15000)) {
