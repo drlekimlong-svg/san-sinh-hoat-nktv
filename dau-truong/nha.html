@@ -111,7 +111,7 @@ function chienLuoc(t) {
   if (t.kn_mo.length) h += `<div class="opt-t"><b>Kỹ năng ẩn đã mở (dùng một lần)</b>
     <label><input type="radio" name="kn_mo" value="" ${sel('kn_mo', '')}> Chưa dùng</label>
     ${t.kn_mo.map(k => `<label><input type="radio" name="kn_mo" value="${k.ma}" ${sel('kn_mo', k.ma)}> 🔓 ${esc(k.ten)}</label>`).join('')}
-    ${t.kn_mo.some(k => k.ma === 'lien_kich') ? `<div class="row">Liên kích đánh thêm: <select name="muc_tieu2"><option value="">ngẫu nhiên</option>${song.map(x => `<option value="${x.id}" ${(tam.muc_tieu2 ?? cl.muc_tieu2) === x.id ? 'selected' : ''}>${TEN[x.id]}</option>`).join('')}</select></div>` : ''}</div>`;
+    ${t.kn_mo.some(k => k.ma === 'lien_kich') ? `<div class="row">Liên kích đánh thêm (nhà khác nhà tấn công chính): <select name="muc_tieu2"><option value="">ngẫu nhiên</option>${song.map(x => `<option value="${x.id}" ${(tam.muc_tieu2 ?? cl.muc_tieu2) === x.id ? 'selected' : ''}>${TEN[x.id]}</option>`).join('')}</select></div>` : ''}</div>`;
   h += `<div class="row"><button class="pri" id="chot">Chốt chiến lược</button>${Object.keys(cl).length ? '<span class="tag">✔ đã chốt, còn giờ thì sửa được</span>' : ''}</div></div>`;
   return h;
 }
@@ -173,6 +173,13 @@ function ve() {
   $('#hpmp').innerHTML = hpBar(t.hp) + (MAY !== 'A' ? `<div style="margin-top:6px">${mpDots(t.mp)}<span class="muted">${t.mp} MP ${t.ko ? '· 💤 bất tỉnh' : ''}</span></div>` : '');
   const f = MAY === 'A' ? veA : MAY === 'B' ? veB : veC;
   $('#noiDung').innerHTML = f(t) + (MAY === 'B' ? veKyNang(t) : '') + (MAY !== 'A' ? veLichSu() : '');
+  chanTrung();
+}
+function chanTrung() {   // ô Liên kích không cho chọn nhà đang là mục tiêu chính
+  const s = document.querySelector('select[name="muc_tieu2"]'); if (!s) return;
+  const m = tam.muc_tieu ?? (D.toi.cl || {}).muc_tieu;
+  for (const o of s.options) o.disabled = !!o.value && o.value === m;
+  if (s.value && s.value === m) { s.value = ''; tam.muc_tieu2 = ''; }
 }
 function kyHieu() { const t = D.toi; return JSON.stringify([D.pha, D.luot, t.the, t.tl, t.tl_b, t.tl_a, t.hp, t.mp, t.cl, t.kq, t.an.length, t.kn_mo.length, D.cau && D.cau.goi_y, D.cau && D.cau.dap, (D.lich_su_tran || []).length, t.kn_mo.length, MAY === 'C' || MAY === 'B' ? D.cac_nha.map(x => x.hp + '' + x.ko) : 0, t.da_gui_a, t.da_gui_b]); }
 async function tai(ep) {
@@ -208,7 +215,7 @@ document.addEventListener('click', e => {
     lenh({lenh: 'chien_luoc', muc_tieu: g('muc_tieu') || null, mascot: mascot && mascot.checked, chung: g('chung') || null, kn_mo: g('kn_mo') || null, muc_tieu2: g('muc_tieu2') || null, muc_tieu_hoi: g('muc_tieu_hoi') || null});
   }
 });
-document.addEventListener('change', e => { const el = e.target; if (!el.name) return; tam[el.name] = el.type === 'checkbox' ? el.checked : el.value; });
+document.addEventListener('change', e => { const el = e.target; if (!el.name) return; tam[el.name] = el.type === 'checkbox' ? el.checked : el.value; if (el.name === 'muc_tieu') chanTrung(); });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'soTl') $('#guiSo').click(); });
 vongLap(() => tai(false), 1000);
 </script>
