@@ -189,9 +189,10 @@ async function tai(ep) {
   D = await lay(`/api/xem?vai=nha&nha=${NHA}&may=${MAY}`);
   const k = kyHieu();
   if (k !== ky || ep) {
-    if (D.pha !== (JSON.parse(ky || '[]')[0])) tam = {};
+    const doiPha = D.pha !== (JSON.parse(ky || '[]')[0]);
+    if (doiPha) tam = {};
     const dangGo = document.activeElement && document.activeElement.id === 'soTl';
-    if (!dangGo || ep) { ky = k; ve(); }
+    if (!dangGo || ep || doiPha) { ky = k; ve(); }   // sang pha mới thì vẽ lại dù đang gõ, kẻo lỡ bước chiến lược
   }
   if (MAY !== 'A') {
     const t = D.toi; $('#boBaiP').style.display = '';
