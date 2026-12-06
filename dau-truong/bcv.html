@@ -29,7 +29,7 @@
     <p class="muted" id="goiY"></p>
   </div>
   <div class="panel" id="cauHt"></div>
-  <div class="panel"><h2>Các nhà</h2><div style="overflow:auto"><table id="bang"></table></div></div>
+  <div class="panel"><h2>Các nhà</h2><p class="muted">Máy A, B của mỗi nhà thuộc về điện thoại vào đầu tiên; điện thoại khác bị chặn. Nhà báo bị chặn nhầm (đổi điện thoại, mở lại trong Zalo) thì bấm "giải phóng" ở dòng nhà đó.</p><div style="overflow:auto"><table id="bang"></table></div></div>
   <div class="panel"><h2>① Chọn câu mở lượt</h2><p class="muted">★ là 8 câu đề xuất. Bấm "Mở lượt" khi tới slide dừng; các nhà lật thẻ và cử người lên máy A.</p><div id="cauDs"></div></div>
   <div class="panel" id="ketQua" style="display:none"></div>
   <div class="panel"><h2>Điểm danh (trước khi bắt đầu)</h2>
@@ -61,8 +61,10 @@ function ve() {
     ${c.chon ? `<div class="opts">${c.chon.map((t, i) => `<div class="opt ${'ABCD'[i] === c.dap ? 'right' : ''}"><b style="background:${MAU_CHON[i]}">${'ABCD'[i]}</b>${esc(t)}</div>`).join('')}</div>` : ''}
     <div class="ans"><b>Đáp án: ${esc(c.dap)}</b><br>${esc(c.giai)}<small>Nguồn: ${esc(c.nguon)}</small></div>` : '<span class="muted">Chưa mở câu nào.</span>';
   $('#bang').innerHTML = `<tr><th>Nhà</th><th>HP</th><th>MP</th><th>Thẻ</th><th>A</th><th>B</th><th>Kết quả</th><th>Chiến lược</th><th>Ẩn</th><th>Chỉnh tay</th></tr>` +
-    D.cac_nha.map(x => { const t = D.chi_tiet[x.id], kq = x.kq;
-      return `<tr><td><b style="color:${MAU[x.id]}">${TEN[x.id]}</b> ${x.ko ? '💤' : ''}${x.lua ? '🔥' + x.lua : ''}</td><td style="min-width:140px">${hpBar(x.hp)}</td><td>${t.mp}${t.nhan_doi ? ' 🌟' : ''}</td>
+    D.cac_nha.map(x => { const t = D.chi_tiet[x.id], kq = x.kq, giu = (D.may_giu || {})[x.id] || {};
+      const veGiu = m => giu[m] ? `${m}: 📱 <button data-gp="${x.id}" data-may="${m}" style="font-size:12px;padding:2px 6px">giải phóng</button>` : `${m}: trống`;
+      return `<tr><td><b style="color:${MAU[x.id]}">${TEN[x.id]}</b> ${x.ko ? '💤' : ''}${x.lua ? '🔥' + x.lua : ''}
+      <div class="muted" style="font-size:12px;white-space:nowrap;margin-top:4px">${veGiu('A')} · ${veGiu('B')}</div></td><td style="min-width:140px">${hpBar(x.hp)}</td><td>${t.mp}${t.nhan_doi ? ' 🌟' : ''}</td>
       <td>${theTag(x.the)}</td><td>${esc(t.tl_a ?? '…')}</td><td>${esc(t.tl_b ?? '…')}</td>
       <td>${kq ? `${kq.a ? '✅' : '❌'}${kq.b ? '✅' : '❌'} ⚔${kq.atk} 🛡${kq.def}` : ''}</td>
       <td>${Object.keys(t.cl).length ? esc(JSON.stringify(t.cl).replace(/[{}"]/g, '').replace(/,/g, ', ')) : ''}</td><td>${t.an.length}${t.kn_mo.length ? ' (' + t.kn_mo.join(', ') + ')' : ''}</td>
@@ -92,6 +94,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.mo) lenh({lenh: 'mo_luot', cau: b.dataset.mo});
   else if (b.dataset.c) lenh({lenh: 'chinh', nha: b.dataset.c, hp: +(b.dataset.hp || 0), mp: +(b.dataset.mp || 0)});
+  else if (b.dataset.gp) { if (confirm(`Giải phóng máy ${b.dataset.may} của ${TEN[b.dataset.gp]}? Chỉ bấm khi nhóm trưởng nhà này xác nhận. Điện thoại vào lại máy này đầu tiên sẽ giữ máy.`)) lenh({lenh: 'giai_phong_may', nha: b.dataset.gp, may: b.dataset.may}); }
   else ({moCau: () => lenh({lenh: 'mo_cau', giay: +$('#giayTl').value}), latDap: () => lenh({lenh: 'lat_dap_an', giay: +$('#giayCl').value}),
     tranChien: () => lenh({lenh: 'tran_chien'}), bangHp: () => lenh({lenh: 'bang_hp'}), themGio: () => lenh({lenh: 'them_gio', giay: 15}),
     hoanTac: () => lenh({lenh: 'hoan_tac'}), tongKet: () => confirm('Tổng kết trận?') && lenh({lenh: 'tong_ket'}),

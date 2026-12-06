@@ -30,7 +30,7 @@ function ve() {
 ve();
 document.addEventListener('click', e => {
   const n = e.target.closest('[data-nha]'); if (n) { chon = n.dataset.nha; localStorage.setItem('dt_nha', chon); ve(); }
-  const m = e.target.closest('[data-may]'); if (m) { if (!chon) return toast('Chọn nhà trước.'); location.href = `nha.html?nha=${chon}&may=${m.dataset.may}`; }
+  const m = e.target.closest('[data-may]'); if (m) { if (!chon) return toast('Chọn nhà trước.'); location.href = `nha.html?nha=${chon}&may=${m.dataset.may}` + (window.CAU_NOI && CAU_NOI.phong ? '&p=' + encodeURIComponent(CAU_NOI.phong) : ''); }   // kèm mã phòng: mở lại trong trình duyệt khác vẫn vào được
 });
 $('#pin').value = localStorage.getItem('dt_pin') || '';
 $('#bcv').onclick = () => { localStorage.setItem('dt_pin', $('#pin').value.trim()); location.href = 'bcv.html'; };

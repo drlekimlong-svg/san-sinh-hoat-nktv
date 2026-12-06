@@ -16,9 +16,14 @@ async function lay(url) {
 async function gui(url, d) {
   const r = await fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(d)});
   const j = await r.json().catch(() => ({loi: 'Lỗi mạng'}));
-  if (!r.ok) throw new Error(j.loi || 'Lỗi');
+  if (!r.ok) { const e = new Error(j.loi || 'Lỗi'); e.ma = r.status; throw e; }
   return j;
 }
+// mã riêng của điện thoại này, để máy A, B mỗi nhà chỉ một điện thoại giữ (06/12/2026)
+const MAY_ID = localStorage.getItem('dt_may_id') || (() => {
+  const v = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
+  localStorage.setItem('dt_may_id', v); return v;
+})();
 function hpBar(hp, max = 100) {
   const p = Math.max(0, hp) / max * 100, c = p > 50 ? 'var(--hp)' : p > 25 ? 'var(--hpmid)' : 'var(--hplow)';
   return `<div class="bar"><i style="width:${p}%;background:${c}"></i><b>${hp} / ${max} HP</b></div>`;

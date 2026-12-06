@@ -45,8 +45,23 @@ $('#tenNha').textContent = TEN[NHA]; $('#tenNha').style.color = MAU[NHA];
 
 async function lenh(d) {
   $('#err').textContent = '';
-  try { await gui('/api/nha', {nha: NHA, may: MAY, ...d}); await tai(true); }
-  catch (e) { $('#err').textContent = e.message; }
+  try { await gui('/api/nha', {nha: NHA, may: MAY, id: MAY_ID, ...d}); await tai(true); }
+  catch (e) { if (e.ma === 409) chan(e.message); else $('#err').textContent = e.message; }
+}
+// Máy A, B: điện thoại này xin giữ máy; máy đã có điện thoại khác giữ thì chặn (06/12/2026)
+let daNhan = MAY === 'C', lanNhan = 0, biChan = false;
+async function nhanMay() {
+  if (daNhan || Date.now() - lanNhan < 5000) return;
+  lanNhan = Date.now();
+  try { await gui('/api/nha', {nha: NHA, may: MAY, id: MAY_ID, lenh: 'nhan_may'}); daNhan = true; }
+  catch (e) { if (e.ma === 409) chan(e.message); else if (e.ma === 400) daNhan = true; }   // 400: máy chủ bản cũ chưa có khóa máy
+  lanNhan = Date.now();   // hãm tính từ lúc xong, để máy chủ chậm (504 sau 20 s) không làm trang treo liên tục
+}
+function chan(chu) {
+  biChan = true;
+  $('.wrap').innerHTML = `<div class="panel"><h2>⛔ Máy ${esc(MAY)} của ${esc(TEN[NHA] || '')} đang có người dùng</h2><p>${esc(chu)}</p>
+    <p class="muted">Nếu chính điện thoại này vừa mở máy ${esc(MAY)} ở trình duyệt khác (ví dụ quét QR trong Zalo rồi mở lại bằng Chrome hoặc Safari), hãy quay lại trang cũ mà dùng tiếp. Ban cố vấn giải phóng xong thì bấm Thử lại.</p>
+    <div class="row"><button class="pri" onclick="location.reload()">Thử lại</button><button onclick="location.href='index.html'">Về trang chọn máy</button></div></div>`;
 }
 function ketQua(kq) {
   if (!kq) return '';
@@ -161,6 +176,9 @@ function ve() {
 }
 function kyHieu() { const t = D.toi; return JSON.stringify([D.pha, D.luot, t.the, t.tl, t.tl_b, t.tl_a, t.hp, t.mp, t.cl, t.kq, t.an.length, t.kn_mo.length, D.cau && D.cau.goi_y, D.cau && D.cau.dap, (D.lich_su_tran || []).length, t.kn_mo.length, MAY === 'C' || MAY === 'B' ? D.cac_nha.map(x => x.hp + '' + x.ko) : 0, t.da_gui_a, t.da_gui_b]); }
 async function tai(ep) {
+  if (biChan) return;
+  await nhanMay();
+  if (biChan) return;
   D = await lay(`/api/xem?vai=nha&nha=${NHA}&may=${MAY}`);
   const k = kyHieu();
   if (k !== ky || ep) {
