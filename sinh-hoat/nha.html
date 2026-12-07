@@ -34,6 +34,15 @@
 .th-khoa{background:#FBEFD2;border:1.5px solid var(--vang);border-radius:8px;padding:8px 12px;font-weight:700;margin:10px 0 0}
 .th-pha.dang{border:2px solid var(--xanh)}
 details.th-cu>summary{cursor:pointer;font-weight:700;color:var(--navy);padding:4px 0}
+/* thanh dưới Mini-CEX gọn còn khoảng 80 px (tổng và nút một hàng, trạng thái một dòng chữ nhỏ), luôn ở đáy khung nhìn; báo nổi và cuộn chừa chỗ cho thanh (07/12/2026) */
+.mc-chan{position:sticky;bottom:0;z-index:12;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px;background:var(--navy);color:#fff;border-radius:12px 12px 0 0;padding:8px 12px;box-shadow:0 -4px 14px rgba(14,24,34,.25)}
+.mc-chan .mc-tong{font:700 16px/1.3 "Segoe UI"}
+.mc-chan .tinh-trang{grid-column:1/-1;color:#C9D6E0;font-size:13px;line-height:1.3}
+.mc-chan .nut{min-height:44px;max-width:140px;padding:6px 12px;white-space:normal;line-height:1.2}
+html:has(.mc-chan){scroll-padding-bottom:96px}
+body:has(.mc-chan) .noi-dung{padding-bottom:0}
+body:has(.mc-chan) #bao-nhanh{bottom:96px}
+body:has(.mc-chan) #bao-nhanh:not(.hien){transform:translate(-50%,240px)}
 </style>
 </head>
 <body>
@@ -57,7 +66,7 @@ if (!token) location.replace('./');
 
 const TAB = [['ho-so', 'Hồ sơ', '1'], ['van-de', 'Vấn đề', '1'], ['tra-cuu', 'Tra cứu', '1'], ['the', 'Thẻ dữ kiện', '1'],
   ['nhan-dinh', 'Nhận định', '1'], ['tieng-anh', 'Tiếng Anh', '1'], ['bieu-quyet', 'Biểu quyết', '2'], ['hang-doi', 'Câu hỏi', '2'],
-  ['tinh-huong', 'Tình huống', '3'], ['thong-ke', 'Thống kê', '3'], ['mot-phut', 'Phiếu một phút', '2'], ['nhan-xet', 'Nhận xét', '0']];
+  ['tinh-huong', 'Tình huống', '3'], ['mini-cex', 'Mini-CEX', '3'], ['thong-ke', 'Thống kê', '3'], ['mot-phut', 'Phiếu một phút', '2'], ['nhan-xet', 'Nhận xét', '0']];
 const MAC_DINH = {1: 'van-de', 2: 'tra-cuu', 3: 'nhan-dinh'};
 const TAB_PHAN = {'van-de': 'van_de', 'tra-cuu': 'tra_cuu', 'nhan-dinh': 'nhan_dinh', 'thong-ke': 'thong_ke', 'tinh-huong': 'tinh_huong'};
 const VAI = {1: 'Thư ký', 2: 'Người tra cứu', 3: 'Người trình bày'};
@@ -308,6 +317,56 @@ VE['tinh-huong'] = () => {
     ${t.de.map(pha).join('')}
     ${sua ? chanPhieu('tinh_huong', 'Gửi Ban cố vấn') : ''}</section>`;
 };
+/* Mini-CEX buổi 3 (07/12/2026): nhà được phân nhận xét chấm bác sĩ của nhà khác trên phiếu theo format Mini-CEX tư vấn Y3 của anh Long.
+   Mỗi thay đổi chỉ gửi khóa vừa đổi (doi), nên 2–3 máy cùng nhà chấm một phiếu, mỗi máy một nhóm mục, không đè nhau. */
+const mcCho = {}, mcMo = {};   // khóa đã đổi trên máy này mà máy chủ chưa nhận; mức đang mở của từng lĩnh vực
+let mcHen = null;
+const mcLuot = () => ((D.mini_cex || {}).phan || [])[0];
+const mcPhieuMay = x => APP.mcGhep(D.mini_cex, x, JSON.parse(JSON.stringify(x.phieu)), mcCho);
+const mcTT = x => x.khoa ? 'Đã khóa: Ban cố vấn đã khóa phiếu để so sánh.' + (Object.keys(mcCho).length ? ' Phần chưa lưu chỉ còn trên máy này.' : '')
+  : x.phieu.gui ? `Đã gửi lúc ${hhmm(x.phieu.gui)}. Sửa rồi gửi lại được tới khi khóa.` : x.phieu.sua_luc ? `Đã lưu ${hhmm(x.phieu.sua_luc)}${x.phieu.may ? ' từ máy ' + x.phieu.may : ''}, chưa gửi.` : 'Chưa lưu. Bấm tới đâu, app tự lưu tới đó.';
+function mcDat(k, v, cho = 300) {
+  mcCho[k] = v;
+  clearTimeout(mcHen); mcHen = setTimeout(() => mcLuu(false), cho);
+  const t = $('[data-tt="mc"]'); if (t) t.textContent = 'Đang lưu…';
+}
+async function mcLuu(gui) {
+  clearTimeout(mcHen); mcHen = null;
+  const x = mcLuot(), doi = {...mcCho};
+  if (!x || (!gui && !Object.keys(doi).length)) return;
+  try {
+    const kq = await api('/api/nha', {token, lenh: 'mini_cex', mc: x.id, doi, gui});
+    /* máy chủ đã nhận: ghép vào bản đang giữ để phiếu không lùi về dữ liệu cũ trong lúc chờ tải lại */
+    const x2 = mcLuot();
+    if (x2 && x2.id === x.id) Object.assign(APP.mcGhep(D.mini_cex, x2, x2.phieu, doi), {sua_luc: kq.sua_luc, gui: kq.gui, may: D.toi.so});
+    for (const k in doi) if (mcCho[k] === doi[k]) delete mcCho[k];
+    const t = $('[data-tt="mc"]'); if (t) t.textContent = mcTT({...x, phieu: {...x.phieu, sua_luc: kq.sua_luc, may: D.toi.so, gui: kq.gui}});
+    if (gui) bao(`Đã gửi phiếu cho Ban cố vấn. Máy chủ nhận lúc ${gioNhan()}.`, 'tot');
+  } catch (e) {
+    const t = $('[data-tt="mc"]');
+    if (t) t.textContent = e.ma === 0 ? 'Chưa lưu lên máy chủ vì mất kết nối. Phiếu vẫn còn trên máy này; có wifi lại thì bấm tiếp để app tự lưu, hoặc bấm gửi lại.' : 'Chưa lưu được: ' + e.message;
+    if (gui) throw e;
+    if (e.ma !== 0) bao(e.message, 'loi');
+  }
+}
+VE['mini-cex'] = () => {
+  const M = D.mini_cex;
+  if (!M) return khoa(chuKhoa('mini-cex', 'Phiếu chấm Mini-CEX mở ở buổi 3.'));
+  const x = mcLuot();
+  if (!x) return `<div class="khung trang"><h2 style="margin-top:0">${esc(M.ten)}</h2><p>${esc(M.cach_lam)}</p>
+    <p class="th-khoa">Nhà em không chấm lượt nào. Theo dõi các bạn trình và ghi lại điều học được.</p></div>`;
+  const p = mcPhieuMay(x), t = APP.mcTong(M, p), bs = D.nha_ds.find(n => n.ten === x.bs_nha);
+  return `<section class="mc-phieu"><div class="khung trang"><div class="goi-y">Lượt ${x.so} · ${esc(x.nhan)}${M.dang === x.id ? ' · <b>đang trình</b>' : ''}</div>
+      <h2 style="margin:4px 0 6px">${esc(x.ten)}</h2>
+      <p>Bác sĩ: <b>${esc(x.bs_ten || 'chưa có tên')}</b> ${chip(bs)}</p>
+      <p><b>Nhiệm vụ của bác sĩ:</b> ${esc(x.nhiem_vu)}</p>
+      <details><summary class="goi-y">Bối cảnh người bệnh</summary><p>${esc(x.boi_canh)}</p></details>
+      <p class="goi-y">Đồng hồ chung ở đầu trang: ${esc(M.phut_gap)} phút gặp người bệnh. Đánh dấu điểm then chốt trong lúc nghe, chấm ${M.thang.length} lĩnh vực khi hết giờ. Máy nào trong nhà chấm cũng được, mỗi máy có thể lo một nhóm mục.</p>
+      ${x.khoa ? '<p class="th-khoa">Phiếu đã khóa để so sánh với phiếu Ban cố vấn.</p>' : ''}</div>
+    ${APP.mcPhieu(M, x, p, {khoa: x.khoa, mo: mcMo})}
+    <div class="mc-chan"><span class="mc-tong">${APP.mcTomTat(M, t)}</span>${nutGui('mc', 'gui-mc', 'Gửi phiếu cho Ban cố vấn', x.khoa)}
+      <span class="tinh-trang" data-tt="mc">${mcTT(x)}</span></div></section>`;
+};
 VE['mot-phut'] = () => {
   const x = nhap.mot_phut || {};
   if (!(D.phien.mo || []).includes('mot-phut')) return khoa(chuKhoa('mot-phut', 'Phiếu một phút mở cuối buổi 2.'));
@@ -348,8 +407,9 @@ function veTab() {
   $('#tab').innerHTML = hien.map(([id, ten]) => `<button data-tab="${id}" class="${id === tab ? 'dang' : ''} ${moDuoc(id) ? '' : 'khoa'}">${ten}${dem[id] ? `<span class="so" style="background:var(--xanh)">${dem[id]}</span>` : ''}</button>`).join('');
 }
 function veNoiDung() {
-  const cuon = scrollY;
+  const cuon = scrollY, mo = $$('#noi-dung details[open]>summary').map(s => s.textContent);   // giữ ô gập đang mở khi vẽ lại (07/12/2026)
   $('#noi-dung').innerHTML = (VE[tab] || (() => ''))();
+  $$('#noi-dung details>summary').forEach(s => { if (mo.includes(s.textContent)) s.parentNode.open = true; });
   scrollTo(0, cuon);
   choVe = false;
 }
@@ -377,7 +437,16 @@ function baoMoi() {
     const a = document.activeElement;
     if (a && a.closest && a.closest('section[data-phan="tinh_huong"]')) a.blur();   // ô pha cũ không nhận chữ nữa: vẽ lại ngay
   }
-  truoc = {the: D.the.length, thuong: n.thuong.length, nx: n.nhan_xet.length, tl, th};
+  /* Mini-CEX: báo khi nhà được phân chấm một lượt hay phiếu bị khóa */
+  const x = D.mini_cex && mcLuot(), mc = x ? `${x.id}_${x.khoa}` : null;
+  if (truoc.mc !== undefined && mc && mc !== truoc.mc) {
+    bao(x.khoa ? `Phiếu Mini-CEX lượt ${x.so} đã khóa` : `Nhà em chấm Mini-CEX lượt ${x.so}: mở mục Mini-CEX`, 'tot');
+    const a = document.activeElement;
+    if (x.khoa && a && a.closest && a.closest('.mc-phieu')) a.blur();
+  }
+  /* Ban cố vấn đổi phân công (nhà chuyển sang lượt khác): bỏ phần chưa lưu của lượt cũ, để không ghi nhầm vào phiếu lượt mới */
+  if (x && truoc.mcId && x.id !== truoc.mcId) { for (const k in mcCho) delete mcCho[k]; for (const k in mcMo) delete mcMo[k]; }
+  truoc = {the: D.the.length, thuong: n.thuong.length, nx: n.nhan_xet.length, tl, th, mc, mcId: x ? x.id : truoc.mcId};
 }
 function khiCo(d) {
   D = d; D.tra_cuu_buoc = D.tra_cuu_buoc || TRA_CUU_BUOC;
@@ -398,6 +467,7 @@ $('#tab').addEventListener('click', e => {
 $('#noi-dung').addEventListener('input', e => {
   const el = e.target;
   if (el.dataset.nhap) { (nhap[el.dataset.nhap] = nhap[el.dataset.nhap] || {})[el.dataset.f] = el.value; return; }
+  if (el.dataset.mc) { mcDat(el.dataset.mc, el.value, 1200); return; }
   const s = el.closest('section[data-phan]'); if (s) daSua(s.dataset.phan);
 });
 $('#noi-dung').addEventListener('change', e => { const s = e.target.closest('section[data-phan]'); if (s && e.target.type === 'checkbox') daSua(s.dataset.phan); });
@@ -408,8 +478,18 @@ $('#noi-dung').addEventListener('click', async e => {
   if (hang) { const k = +hang.dataset.hang; danhDau.has(k) ? danhDau.delete(k) : danhDau.add(k); hang.classList.toggle('danh'); return; }
   const tu = t.closest('.tu'); if (tu) { tu.classList.toggle('mo'); return; }
   const b = t.closest('button'); if (!b) return;
+  if (b.dataset.mc !== undefined || b.dataset.mcMuc !== undefined) {   // nút của phiếu Mini-CEX: đổi trên máy, vẽ lại, tự lưu
+    const x = mcLuot(); if (!x || x.khoa) return;
+    const doi = APP.mcBam(D.mini_cex, mcPhieuMay(x), b, mcMo);
+    if (doi) mcDat(...doi);
+    veNoiDung();
+    return;
+  }
   try {
-    if (b.classList.contains('them-dong')) {
+    if (b.classList.contains('gui-mc')) {
+      if (mcLuot() && mcLuot().khoa) return;
+      await guiCoBao('mc', () => mcLuu(true));
+    } else if (b.classList.contains('them-dong')) {
       const v = {...gt('van_de'), ...thu('van_de')}; v.dong = v.dong.length ? v.dong : [{}, {}, {}]; v.dong.push({vd: '', goi_y: '', thieu: ''});
       nhap.van_de = v; lanSua.van_de = (lanSua.van_de || 0) + 1; veNoiDung(); const r = $$('.dong-vd input'); r[r.length - 3]?.focus();
     } else if (b.dataset.xoa !== undefined) {
@@ -436,7 +516,7 @@ $('#noi-dung').addEventListener('click', async e => {
   } catch (er) { bao(er.message, er.cho ? 'cho' : 'loi', !!er.cho); }
 });
 $('#diem').addEventListener('click', () => { tab = 'nhan-xet'; veTab(); veNoiDung(); });
-addEventListener('beforeunload', () => { for (const p in nhap) if (['van_de', 'tra_cuu', 'nhan_dinh', 'thong_ke', 'tieng_anh', 'tinh_huong'].includes(p)) luu(p, false); });
+addEventListener('beforeunload', () => { for (const p in nhap) if (['van_de', 'tra_cuu', 'nhan_dinh', 'thong_ke', 'tieng_anh', 'tinh_huong'].includes(p)) luu(p, false); if (Object.keys(mcCho).length) mcLuu(false); });
 setInterval(() => { if (D) APP.veDongHo($('#dong-ho'), D.phien.dong_ho); }, 500);
 
 APP.lang(token, {

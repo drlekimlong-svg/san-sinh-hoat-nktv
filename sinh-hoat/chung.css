@@ -121,3 +121,34 @@ table.bang{border-collapse:collapse;width:100%;background:#fff;font-size:15px}
 /* hộp thoại */
 .lop-phu{position:fixed;inset:0;background:rgba(14,24,34,.55);display:flex;align-items:center;justify-content:center;z-index:40;padding:16px}
 .hop{background:#fff;border-radius:14px;padding:18px 20px;max-width:520px;width:100%;max-height:90vh;overflow:auto}
+
+/* phiếu Mini-CEX (buổi 3, 07/12/2026): nút cao từ 42 px cho ngón tay trên điện thoại */
+.mc-khoi h3{margin-top:0}
+.mc-dau{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.mc-dem,.mc-diem{font:700 22px "Segoe UI";color:var(--navy);white-space:nowrap}
+.mc-diem small{font-size:14px;color:var(--mo)}
+.mc-tc{margin:8px 0 0;padding-left:22px}
+.mc-tc li{margin:0 0 12px}.mc-tc p{margin:0 0 6px}
+.mc-ba{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mc-nut{min-height:42px;border:1.5px solid var(--vien);background:#fff;border-radius:8px;padding:6px 8px;font-weight:700;color:var(--navy);cursor:pointer;line-height:1.2}
+.mc-nut[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.mc-nut.tc2[aria-pressed="true"],.mc-nut.nd-tot[aria-pressed="true"],.mc-m.m2[aria-pressed="true"]{background:var(--xanh);border-color:var(--xanh)}
+.mc-nut.tc1[aria-pressed="true"],.mc-nut.nd-dat[aria-pressed="true"],.mc-m.m1[aria-pressed="true"]{background:var(--vang);border-color:var(--vang)}
+.mc-nut.tc0[aria-pressed="true"],.mc-nut.nd-chua_dat[aria-pressed="true"],.mc-m.m0[aria-pressed="true"]{background:var(--do);border-color:var(--do)}
+.mc-nut:disabled{opacity:.4;cursor:not-allowed}
+.mc-m{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.mc-m small{font-weight:600;font-size:13px}
+.mc-m.mo{box-shadow:0 0 0 3px rgba(22,50,79,.3)}
+.mc-lv{border-top:1px solid var(--vien);padding:10px 0}
+.mc-mt{font-size:14px;color:var(--mo);margin:6px 0}
+.mc-so{display:flex;flex-wrap:wrap;gap:6px}
+.mc-so .mc-nut{min-width:44px}
+.mc-ghi{font-size:14px;color:var(--navy);margin:4px 0}
+.mc-canh{background:#FBEFD2;border-left:5px solid var(--vang);border-radius:6px;padding:6px 10px;font-size:14px;font-weight:700;margin:6px 0}
+.mc-loi{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:1.5px solid var(--vien);background:#fff;border-radius:10px;padding:10px 12px;margin:6px 0;font-weight:700;color:var(--muc);cursor:pointer;min-height:44px}
+.mc-loi .mc-hop{flex:none;width:22px;height:22px;border:2px solid var(--do);border-radius:5px;margin-top:1px}
+.mc-loi[aria-pressed="true"]{border-color:var(--do);background:#F7E6E6}
+.mc-loi[aria-pressed="true"] .mc-hop{background:var(--do);box-shadow:inset 0 0 0 3px #fff}
+.mc-loi small{display:block;font-weight:600;color:var(--mo);font-size:13px;margin-top:2px}
+.mc-loi:disabled{cursor:not-allowed;opacity:.7}
+.mc-gs{display:grid;gap:6px}.mc-gs .mc-nut{text-align:left}

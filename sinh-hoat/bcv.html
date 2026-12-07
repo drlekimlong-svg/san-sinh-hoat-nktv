@@ -67,6 +67,10 @@
 .th-o{background:#F4F6F8;border:1px solid var(--vien);border-radius:8px;padding:8px 10px;white-space:pre-wrap;font-size:14px}
 .th-o .nha{margin-bottom:4px}
 .th-da li{margin-bottom:6px}
+.mc-pc select,.mc-pc input{width:100%;padding:8px;border:1.5px solid var(--vien);border-radius:8px;background:#fff;font-weight:600}
+.mc-pc td{vertical-align:middle}
+.mc-ss td,.mc-ss th{text-align:center}.mc-ss td:first-child,.mc-ss th:first-child{text-align:left}
+.mc-ph p{margin:4px 0}
 </style>
 </head>
 <body>
@@ -88,14 +92,16 @@ const {$, $$, esc, chip, hhmm, fmt, so, api, bao, khongDau, coTu} = APP;
 const token = APP.layToken('bcv');
 if (!token) location.replace('./');
 
-const TAB = [['dk', 'Điều khiển'], ['the', 'Thẻ dữ kiện'], ['nha', 'Các nhà'], ['cs', 'Chỉ số'], ['ta', 'Tiếng Anh'], ['diem', 'Điểm nhà'], ['b2', 'Buổi 2'], ['th', 'Tình huống'], ['may', 'Máy'], ['xuat', 'Xuất dữ liệu']];
+const TAB = [['dk', 'Điều khiển'], ['the', 'Thẻ dữ kiện'], ['nha', 'Các nhà'], ['cs', 'Chỉ số'], ['ta', 'Tiếng Anh'], ['diem', 'Điểm nhà'], ['b2', 'Buổi 2'], ['th', 'Tình huống'], ['mc', 'Mini-CEX'], ['may', 'Máy'], ['xuat', 'Xuất dữ liệu']];
 const PHAN = [['ho-so', 'Hồ sơ'], ['van-de', 'Vấn đề'], ['tra-cuu', 'Tra cứu'], ['the', 'Thẻ dữ kiện'], ['nhan-dinh', 'Nhận định'], ['tieng-anh', 'Tiếng Anh'], ['bai-mau', 'Bài mẫu tiếng Anh'],
-  ['bieu-quyet', 'Biểu quyết'], ['hang-doi', 'Hàng đợi câu hỏi'], ['tinh-huong', 'Tình huống'], ['thong-ke', 'Thống kê'], ['mot-phut', 'Phiếu một phút']];
+  ['bieu-quyet', 'Biểu quyết'], ['hang-doi', 'Hàng đợi câu hỏi'], ['tinh-huong', 'Tình huống'], ['mini-cex', 'Mini-CEX'], ['thong-ke', 'Thống kê'], ['mot-phut', 'Phiếu một phút']];
 /* mục Tiếng Anh và ô “Bài mẫu tiếng Anh” chỉ có khi tệp nội dung có ô gõ, bốc thăm hay bài mẫu tách riêng (Combo 01 không có) */
 const coTA = () => !!(D && ((D.nd.tieng_anh.o_nhap || []).length || D.nd.tieng_anh.boc_tham || D.nd.tieng_anh_bai_mau));
 /* tình huống chung buổi 3 (30/11/2026): chỉ có khi tệp nội dung có khối tinh_huong */
 const TH = () => ((D && D.nd.tinh_huong) || {}).ds || [];
-const coPhan = id => (id !== 'bai-mau' || !!(D && D.nd.tieng_anh_bai_mau)) && (id !== 'tinh-huong' || TH().length > 0);
+/* Mini-CEX buổi 3 (07/12/2026): chỉ có khi tệp nội dung có khối mini_cex */
+const MC = () => D && D.nd.mini_cex;
+const coPhan = id => (id !== 'bai-mau' || !!(D && D.nd.tieng_anh_bai_mau)) && (id !== 'tinh-huong' || TH().length > 0) && (id !== 'mini-cex' || !!MC());
 let D = null, tab = TAB.some(([id]) => id === location.hash.slice(1)) ? location.hash.slice(1) : 'dk', nhaChon = null, choVe = false, amBao = true, soChoTruoc = null;
 const chonThe = {}, nhap = {};
 const N = id => D.nd.nha.find(n => n.id === id);
@@ -397,8 +403,9 @@ VE.th = () => {
     ${t.tu_van ? `<h3>Lời tư vấn mẫu</h3><p>“${esc(t.tu_van)}”</p>` : ''}
     ${t.loi.length ? `<h3>Lỗi thường gặp</h3><ul>${t.loi.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
     ${t.ghi_chu ? `<details><summary><b>Ghi chú cho Ban cố vấn (chỗ cần chốt)</b></summary><p>${esc(t.ghi_chu)}</p></details>` : ''}</div>`;
-  const o = n => { const kk = `thd_${t.id}_${n.id}`; if (nhap[kk] === undefined) { const v = (D.nha[n.id].th_diem || {})[t.id]; nhap[kk] = v === undefined ? '' : String(v).replace('.', ','); }
-    return `<label>${esc(n.ten)}<input data-nhap="${kk}" data-thd="${n.id}" value="${esc(nhap[kk])}" inputmode="decimal"></label>`; };
+  // ô chưa sửa luôn theo máy chủ, để máy này bấm Lưu không xóa điểm máy Ban cố vấn khác vừa lưu
+  const o = n => { const kk = `thd_${t.id}_${n.id}`, v = (D.nha[n.id].th_diem || {})[t.id];
+    return `<label>${esc(n.ten)}<input data-nhap="${kk}" data-thd="${n.id}" value="${esc(nhap[kk] ?? (v === undefined ? '' : String(v).replace('.', ',')))}" inputmode="decimal"></label>`; };
   const cham = `<div class="khung trang"><h2 style="margin-top:0">Chấm tình huống ${k + 1} (thang 10)</h2>
     <table class="bang">${t.cham.map(c => `<tr><td>${esc(c.tieu_chi)}</td><td style="text-align:right"><b>${fmt(c.diem, 1).replace(/,0$/, '')}</b></td></tr>`).join('')}</table>
     <div class="hang">${nha.map(o).join('')}</div>
@@ -411,6 +418,94 @@ const veThDiem = ds => `<div class="khung trang"><h2 style="margin-top:0">Điể
   <p class="goi-y">Vào điểm nhà = tổng điểm các tình huống chia ${ds.length} (thang 10, như trắc nghiệm). Có cộng vào điểm nhà hay không: chờ Ban cố vấn chốt.</p></div>`;
 const veThVeNha = () => { const ds = (D.nd.tinh_huong || {}).ve_nha || []; return ds.length ? `<div class="khung trang"><h2 style="margin-top:0">Bài tập về nhà (phiếu in, không làm trên app)</h2>
   <ul>${ds.map(x => `<li>Tình huống ${x.so} · ${esc(x.nhan)}: ${esc(x.ten)}</li>`).join('')}</ul></div>` : ''; };
+
+/* ---------------- Mini-CEX buổi 3 (07/12/2026) ----------------
+   Phân công 3 lượt; chọn lượt đang chấm (đặt đồng hồ), khóa phiếu, bảng chiếu; phiếu nhà nhận xét cạnh phiếu Ban cố vấn;
+   kịch bản người đóng vai và điểm dạy; điểm thưởng đề xuất (gửi bằng lệnh thuong, máy chủ không cộng hai lần cùng lý do). */
+const mcCho = {}, mcMo = {}, mcBan = new Set();   // khóa phiếu Ban cố vấn chưa lưu (theo lượt); mức đang mở; nút đang chờ máy chủ
+let mcHen = null;
+const mcSo = t => fmt(t, 1).replace(/,0$/, '');
+const mcPhieuB = x => APP.mcGhep(MC(), x, JSON.parse(JSON.stringify(D.mini_cex.bcv[x.id] || APP.mcTrong(MC(), x, true))), mcCho[x.id] || {});
+const mcPhieuN = x => { const nx = (D.mini_cex.phan_cong[x.id] || {}).nx_nha; return nx ? D.nha[nx].mini_cex[x.id] || null : null; };
+function mcDatB(x, k, v, cho = 300) { (mcCho[x.id] = mcCho[x.id] || {})[k] = v; clearTimeout(mcHen); mcHen = setTimeout(mcLuuB, cho); }
+async function mcLuuB() {
+  for (const id in mcCho) {
+    const doi = {...mcCho[id]}; if (!Object.keys(doi).length) continue;
+    try {
+      await lenh('mc_phieu', {mc: id, doi});
+      const x = MC().ds.find(y => y.id === id);   // máy chủ đã nhận: ghép vào bản đang giữ để phiếu không lùi về dữ liệu cũ trong lúc chờ tải lại
+      APP.mcGhep(MC(), x, D.mini_cex.bcv[id] = D.mini_cex.bcv[id] || APP.mcTrong(MC(), x, true), doi);
+      for (const k in doi) if (mcCho[id][k] === doi[k]) delete mcCho[id][k];
+    }
+    catch (e) { bao('Phiếu Ban cố vấn chưa lưu: ' + e.message, 'loi'); }
+  }
+}
+/* nút điều khiển Mini-CEX: báo đang gửi, chặn bấm đúp tới khi máy chủ trả lời, rồi báo đã nhận */
+async function mcGui(b, ten, viec) {
+  if (mcBan.has(ten)) return bao('Lệnh trước chưa xong, không cần bấm lại.', 'cho');
+  const cu = b.textContent;
+  mcBan.add(ten); b.disabled = true; b.textContent = 'Đang gửi…'; bao(`Đang gửi: ${ten}…`, 'cho', true);
+  try { const kq = await viec(); bao(`Máy chủ đã nhận: ${ten}`, 'tot'); return kq; }
+  finally { mcBan.delete(ten); if (b.isConnected) { b.disabled = false; b.textContent = cu; } }
+}
+/* điểm thưởng đề xuất của một lượt: nhà bác sĩ theo nhận định phiếu Ban cố vấn, nhà nhận xét +1 khi đã gửi phiếu đủ ba ô phản hồi */
+function mcThuong(x) {
+  const pc = D.mini_cex.phan_cong[x.id] || {}, pb = D.mini_cex.bcv[x.id], tb = pb && APP.mcTong(MC(), pb), pn = mcPhieuN(x), so_ = MC().ds.indexOf(x) + 1;
+  const bs = tb && tb.nd ? {chua_dat: 0, dat: 1, tot: 2}[tb.nd] : null, nxOk = !!(pn && pn.gui && ['tot', 'sua', 'thay'].every(k => (pn[k] || '').trim()));
+  return [pc.bs_nha && {nha: pc.bs_nha, diem: bs || 0, ly_do: `Mini-CEX lượt ${so_}`, vi: bs === null ? 'chờ nhận định ở phiếu Ban cố vấn' : `bác sĩ, phiếu Ban cố vấn: ${APP.MC_ND[tb.nd]}`},
+    pc.nx_nha && {nha: pc.nx_nha, diem: nxOk ? 1 : 0, ly_do: `Nhận xét Mini-CEX lượt ${so_}`, vi: nxOk ? 'nhà nhận xét, phiếu đủ ba ô phản hồi' : 'nhà nhận xét: phiếu chưa gửi hoặc chưa đủ ba ô phản hồi'}]
+    .filter(Boolean).map(t => ({...t, da: D.nha[t.nha].thuong.some(y => y.ly_do === t.ly_do)}));
+}
+VE.mc = () => {
+  const M = MC(), S = D.mini_cex;
+  if (!M || !S) return '<div class="khung trang"><p class="goi-y">Combo này không có Mini-CEX.</p></div>';
+  const x = M.ds.find(y => y.id === S.dang), so_ = x ? M.ds.indexOf(x) + 1 : 0, khoa = !!(x && S.khoa[x.id]);
+  const dk = D.phien.dk, kh = dk && dk.mid !== D.toi.mid ? 'disabled' : '';
+  const ban = (k, v) => nhap[k] ?? (v || '');   // ô chưa sửa luôn theo máy chủ (máy Ban cố vấn khác vừa lưu phân công)
+  const chonNha = (mc, f, nhan) => { const k = `mcpc_${mc}_${f}`, v = ban(k, (S.phan_cong[mc] || {})[f]);
+    return `<select data-nhap="${k}" aria-label="${nhan}"><option value="">Chọn nhà…</option>${D.nd.nha.map(n => `<option value="${n.id}" ${v === n.id ? 'selected' : ''}>${esc(n.ten)}</option>`).join('')}</select>`; };
+  const phanCong = `<div class="khung trang"><h2 style="margin-top:0">Phân công Mini-CEX</h2>
+    <p class="goi-y">${esc(M.cach_lam)}</p>
+    <div class="cuon-ngang"><table class="bang mc-pc"><tr><th>Lượt</th><th>Nhà bác sĩ</th><th>Tên bác sĩ</th><th>Nhà nhận xét</th></tr>
+    ${M.ds.map((y, j) => `<tr><td><b>Lượt ${j + 1}</b> · ${esc(y.nhan)}</td><td>${chonNha(y.id, 'bs_nha', `Lượt ${j + 1}: nhà bác sĩ`)}</td>
+      <td><input data-nhap="mcpc_${y.id}_bs_ten" value="${esc(ban(`mcpc_${y.id}_bs_ten`, (S.phan_cong[y.id] || {}).bs_ten))}" maxlength="60" aria-label="Lượt ${j + 1}: tên bác sĩ"></td>
+      <td>${chonNha(y.id, 'nx_nha', `Lượt ${j + 1}: nhà nhận xét`)}</td></tr>`).join('')}</table></div>
+    <div class="ngang" style="margin-top:8px"><button class="nut chinh" data-mc-luu-pc>Lưu phân công</button><span class="goi-y">Mỗi nhà làm bác sĩ tối đa một lượt, nhận xét tối đa một lượt; nhà nhận xét khác nhà của bác sĩ.</span></div></div>`;
+  const dieuKhien = `<div class="khung trang th-dk"><h2 style="margin-top:0">Điều khiển</h2>
+    ${kh ? `<p class="goi-y">${esc(dk.ten)} đang giữ quyền điều khiển; nút chọn lượt, khóa phiếu, bảng chiếu trên máy này bị khóa (nhận quyền ở mục Điều khiển).</p>` : ''}
+    <div class="ngang">${M.ds.map((y, j) => `<button class="nut ${S.dang === y.id ? 'chinh' : ''}" data-mc-dang="${y.id}" ${kh}>Lượt ${j + 1} · ${esc(y.nhan)}</button>`).join('')}</div>
+    <div class="ngang" style="margin-top:10px"><span class="dh-lon" id="dh-lon"></span><button class="nut chinh" data-dh="chay" ${kh}>Chạy đồng hồ</button><button class="nut" data-dh="dung" ${kh}>Tạm dừng</button>
+      ${x ? `<button class="nut ${khoa ? '' : 'do'}" data-mc-khoa="${khoa ? 0 : 1}" ${kh}>${khoa ? `Mở lại phiếu lượt ${so_}` : `Khóa phiếu lượt ${so_}`}</button>` : ''}</div>
+    <h3>Bảng trên màn chiếu</h3><div class="ngang">${[['phan_cong', 'Phân công'], ['so_sanh', 'So sánh lượt đang chấm'], ['', 'Tắt']].map(([v, ten]) => `<button class="nut nho ${(S.xem || '') === v ? 'dang' : ''}" data-mc-xem="${v}" ${kh}>${ten}</button>`).join('')}</div>
+    <p class="goi-y">Chọn lượt: đồng hồ chung đặt ${esc(M.phut_gap)} phút gặp người bệnh (chưa chạy). Chiếu “So sánh” thì phiếu lượt đó tự khóa.</p></div>`;
+  const ds = a => `<ul>${(a || []).map(c => `<li>${esc(c)}</li>`).join('')}</ul>`;
+  /* kịch bản cả ba lượt: người đóng vai đọc trước lượt sau mà không phải chọn lượt (chọn lượt đặt lại đồng hồ, đổi bảng chiếu) */
+  const vai = M.ds.map((y, j) => { const v = y.vai || {}; return `<details class="khung trang"><summary><b>Kịch bản người đóng vai người bệnh · lượt ${j + 1} · ${esc(y.nhan)}</b></summary>
+      <p><b>Nhân vật:</b> ${esc(v.nhan_vat)}</p><p><b>Tâm trạng:</b> ${esc(v.tam_trang)}</p><p><b>Câu mở đầu:</b> ${esc(v.mo_dau)}</p>
+      <p><b>Chỉ nói khi bác sĩ hỏi:</b></p>${ds(v.chi_noi)}<p><b>Câu hỏi của người bệnh:</b></p>${ds(v.cau_hoi)}
+      <p><b>Câu thử thách:</b> ${esc(v.thu_thach)}</p><p><b>Phản ứng theo cách bác sĩ nói:</b></p>${ds(v.phan_ung)}</details>`; }).join('');
+  if (!x) return `<div class="luoi2">${phanCong}${dieuKhien}</div><div class="khung trang"><p class="goi-y">Chọn lượt đang chấm để thấy phiếu của nhà nhận xét và phiếu Ban cố vấn.</p></div>${vai}`;
+  const pc = S.phan_cong[x.id] || {}, pn = mcPhieuN(x), tn = pn && APP.mcTong(M, pn), pb = mcPhieuB(x), tb = APP.mcTong(M, pb);
+  const nhaNx = N(pc.nx_nha), loiChu = p => x.loi.filter((_, k) => p.loi[k]).map(s => esc(s.replace(/\.$/, ''))).join('; ');
+  const trai = `<div class="khung trang mc-ph"><h2 style="margin-top:0">Phiếu ${nhaNx ? chip(nhaNx) : 'nhà nhận xét (chưa phân)'}</h2>
+    ${pn ? `<p><b style="font-size:20px">${APP.mcTomTat(M, tn)}</b></p>
+      <p>Điểm then chốt <b>${mcSo(tn.tc)}/${x.then_chot.length}</b> · ${pn.gui ? `gửi lúc <b>${hhmm(pn.gui)}</b>` : '<span class="sai">chưa gửi</span>'}${pn.sua_luc ? ` · lưu ${hhmm(pn.sua_luc)}${pn.may ? ' từ máy ' + pn.may : ''}` : ''}</p>
+      ${tn.loi ? `<p class="sai">Lỗi nghiêm trọng: ${loiChu(pn)}</p>` : '<p>Lỗi nghiêm trọng: không</p>'}
+      <table class="bang mc-ss"><tr><th>Lĩnh vực</th><th>Nhà</th><th>Ban cố vấn</th></tr>${M.thang.map((lv, i) => `<tr><td>${i + 1}. ${esc(lv.ten)}</td><td>${pn.lv[i] ?? '—'}</td><td>${pb.lv[i] ?? '—'}</td></tr>`).join('')}</table>
+      <p><b>Làm tốt nhất:</b> ${esc(pn.tot) || '—'}</p><p><b>Nên sửa:</b> ${esc(pn.sua) || '—'}</p><p><b>Câu nhà sẽ nói thay:</b> ${esc(pn.thay) || '—'}</p>`
+      : '<p class="goi-y">Nhà nhận xét chưa chấm mục nào.</p>'}</div>`;
+  const day = `<details class="khung trang"><summary><b>Điểm dạy · lượt ${so_}</b></summary>${ds(x.diem_day)}<p class="goi-y">${esc(x.nguon)}</p></details>`;
+  const th = mcThuong(x);
+  const thuong = `<div class="khung trang"><h2 style="margin-top:0">Điểm thưởng đề xuất · lượt ${so_}</h2>
+    <ul>${th.map(t => `<li>${chip(N(t.nha))} <b>${t.diem ? '+' + t.diem : '0'}</b> · ${esc(t.vi)}${t.da ? ' · <span class="dung">đã cộng</span>' : ''}</li>`).join('') || '<li class="goi-y">Chưa phân công lượt này.</li>'}</ul>
+    <button class="nut chinh" data-mc-thuong="${x.id}" ${th.some(t => t.diem > 0 && !t.da) ? '' : 'disabled'}>Cộng điểm thưởng đề xuất</button>
+    <p class="goi-y">Lý do ghi “Mini-CEX lượt ${so_}” (bác sĩ: Đạt +1, Tốt +2) và “Nhận xét Mini-CEX lượt ${so_}” (+1). Mỗi lý do chỉ cộng một lần.</p></div>`;
+  const phai = `<section data-mc-luot="${x.id}"><div class="khung trang"><h2 style="margin-top:0">Phiếu Ban cố vấn · lượt ${so_} · ${esc(x.nhan)}</h2>
+      <p>Bác sĩ: <b>${esc(pc.bs_ten || 'chưa có tên')}</b> ${chip(N(pc.bs_nha))}</p><p><b>Nhiệm vụ:</b> ${esc(x.nhiem_vu)}</p>
+      <p><b style="font-size:20px">${APP.mcTomTat(M, tb)}</b>${pb.bcv ? ` <span class="goi-y">· ${esc(pb.bcv)}${pb.sua_luc ? ' · lưu ' + hhmm(pb.sua_luc) : ''}</span>` : ''}</p></div>
+    ${APP.mcPhieu(M, x, pb, {bcv: true, mo: mcMo[x.id] = mcMo[x.id] || {}})}</section>`;
+  return `<div class="luoi2">${phanCong}${dieuKhien}</div><div class="luoi2"><div>${trai}${day}${vai}${thuong}</div><div>${phai}</div></div>`;
+};
 
 /* ---------------- máy ---------------- */
 VE.may = () => {
@@ -436,9 +531,15 @@ VE.xuat = () => `<div class="khung trang"><h2 style="margin-top:0">Xuất dữ l
 const dangGo = () => { const a = document.activeElement; return a && $('#noi-dung').contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== 'checkbox'; };
 function veTab() {
   const cho = choDuyet().length;
-  $('#tab').innerHTML = TAB.filter(([id]) => (id !== 'ta' || coTA()) && (id !== 'th' || TH().length > 0)).map(([id, ten]) => `<button data-tab="${id}" class="${id === tab ? 'dang' : ''}">${ten}${id === 'the' && cho ? `<span class="so">${cho}</span>` : ''}</button>`).join('');
+  $('#tab').innerHTML = TAB.filter(([id]) => (id !== 'ta' || coTA()) && (id !== 'th' || TH().length > 0) && (id !== 'mc' || !!MC())).map(([id, ten]) => `<button data-tab="${id}" class="${id === tab ? 'dang' : ''}">${ten}${id === 'the' && cho ? `<span class="so">${cho}</span>` : ''}</button>`).join('');
 }
-function veNoiDung() { const c = scrollY; $('#noi-dung').innerHTML = VE[tab](); scrollTo(0, c); choVe = false; veDh(); }
+/* vẽ lại giữ ô gập đang mở (theo chữ ở summary), để người đóng vai đọc kịch bản không bị đóng mỗi lần có thay đổi (07/12/2026) */
+function veNoiDung() {
+  const c = scrollY, mo = $$('#noi-dung details[open]>summary').map(s => s.textContent);
+  $('#noi-dung').innerHTML = VE[tab]();
+  $$('#noi-dung details>summary').forEach(s => { if (mo.includes(s.textContent)) s.parentNode.open = true; });
+  scrollTo(0, c); choVe = false; veDh();
+}
 function veDh() { APP.veDongHo($('#dong-ho'), D.phien.dong_ho); const l = $('#dh-lon'); if (l) { APP.veDongHo(l, D.phien.dong_ho); l.classList.add('dh-lon'); if (!l.textContent) l.textContent = '—'; } }
 function khiCo(d) {
   D = d;
@@ -453,7 +554,10 @@ function khiCo(d) {
   veNoiDung();
 }
 $('#tab').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; tab = b.dataset.tab; veTab(); veNoiDung(); scrollTo(0, 0); });
-$('#noi-dung').addEventListener('input', e => { if (e.target.dataset.nhap) nhap[e.target.dataset.nhap] = e.target.value; });
+$('#noi-dung').addEventListener('input', e => {
+  if (e.target.dataset.nhap) nhap[e.target.dataset.nhap] = e.target.value;
+  else if (e.target.dataset.mc) { const s = e.target.closest('[data-mc-luot]'); mcDatB(MC().ds.find(y => y.id === s.dataset.mcLuot), e.target.dataset.mc, e.target.value, 1200); }
+});
 $('#noi-dung').addEventListener('focusout', () => setTimeout(() => { if (choVe && !dangGo()) veNoiDung(); }, 150));
 $('#noi-dung').addEventListener('change', async e => {
   const t = e.target;
@@ -525,6 +629,40 @@ $('#noi-dung').addEventListener('click', async e => {
       if (cung && ds.pha === 'a' && s.pha === 'b' && !confirm('Quay lại pha A? Các nhà sửa lại được bài pha A.')) return;
       if (!cung && s.dang && !s.khoa && !confirm('Tình huống đang mở chưa khóa bài. Vẫn mở tình huống khác?')) return;
       await lenh('tinh_huong', {dang: ds.thMo, pha: ds.pha, lai: cung && s.pha === ds.pha});
+    }
+    else if (ds.mc !== undefined || ds.mcMuc !== undefined) {   // nút trên phiếu Ban cố vấn: đổi trên máy, vẽ lại, tự lưu
+      const x = MC().ds.find(y => y.id === b.closest('[data-mc-luot]').dataset.mcLuot);
+      const doi = APP.mcBam(MC(), mcPhieuB(x), b, mcMo[x.id] = mcMo[x.id] || {});
+      if (doi) mcDatB(x, ...doi);
+      veNoiDung();
+    }
+    else if (ds.mcLuuPc !== undefined) {
+      /* chỉ gửi lượt có ô vừa sửa trên máy này (máy chủ nhận phân công từng lượt): lượt khác không bị đè bằng giá trị cũ của máy này */
+      const pc = {}, F = ['bs_nha', 'bs_ten', 'nx_nha'];
+      MC().ds.filter(y => F.some(f => nhap[`mcpc_${y.id}_${f}`] !== undefined)).forEach(y => {
+        const cu = D.mini_cex.phan_cong[y.id] || {}, g = f => String(nhap[`mcpc_${y.id}_${f}`] ?? cu[f] ?? '').trim();
+        pc[y.id] = {bs_nha: g('bs_nha') || null, bs_ten: g('bs_ten'), nx_nha: g('nx_nha') || null};
+      });
+      await mcGui(b, 'Lưu phân công Mini-CEX', () => lenh('mc_phan_cong', {phan_cong: pc}));
+      Object.assign(D.mini_cex.phan_cong, pc);
+      Object.keys(nhap).filter(k => k.startsWith('mcpc_')).forEach(k => delete nhap[k]);
+    }
+    else if (ds.mcDang) {
+      const lai = ds.mcDang === D.mini_cex.dang;
+      if (lai && !confirm('Lượt này đang chấm. Đặt lại đồng hồ về đầu lượt?')) return;
+      await mcGui(b, b.textContent.trim(), () => lenh('mc_dk', {dang: ds.mcDang, lai}));
+    }
+    else if (ds.mcKhoa !== undefined) { await mcGui(b, b.textContent.trim(), () => lenh('mc_dk', {khoa: {[D.mini_cex.dang]: ds.mcKhoa === '1'}})); }
+    else if (ds.mcXem !== undefined) { await mcGui(b, 'Bảng chiếu Mini-CEX: ' + b.textContent.trim(), () => lenh('mc_dk', {xem: ds.mcXem || null})); }
+    else if (ds.mcThuong) {
+      const x = MC().ds.find(y => y.id === ds.mcThuong), ds_ = mcThuong(x).filter(t => t.diem > 0 && !t.da);
+      if (!confirm('Cộng: ' + ds_.map(t => `${N(t.nha).ten} +${t.diem} (${t.ly_do})`).join('; ') + '?')) return;
+      await mcGui(b, 'Cộng điểm thưởng đề xuất', async () => {
+        for (const t of ds_) {
+          try { await lenh('thuong', {nha: t.nha, diem: t.diem, ly_do: t.ly_do, mot_lan: true}); }
+          catch (er) { if (er.ma !== 409) throw er; }   // 409: nhà đã có điểm thưởng cùng lý do (máy khác vừa cộng)
+        }
+      });
     }
     else if (ds.thKhoa !== undefined) { await lenh('tinh_huong', {khoa: ds.thKhoa === '1'}); }
     else if (ds.thXem !== undefined) { await lenh('tinh_huong', {xem: ds.thXem || null}); }

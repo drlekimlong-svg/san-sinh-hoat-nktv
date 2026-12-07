@@ -98,6 +98,36 @@ css.textContent = `
 #th-bang .th-diem .cot-dang{background:#DDEBE3;font-weight:700}
 #th-bang .th-diem .nha{font-size:26px;padding:4px 16px 4px 12px}
 #th-bang .ghi{color:var(--mo,#4A524D);font-size:18px}
+#mc-bang{position:absolute;inset:0;z-index:15;background:var(--nen,#DCE2E8);padding:26px 60px 22px;display:none;flex-direction:column;gap:14px;font-family:"Segoe UI",sans-serif;color:var(--muc,#17231E)}
+#mc-bang.mo{display:flex}
+#mc-bang .dau{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+#mc-bang .kicker{color:var(--xanh,#1D5C42);font:700 20px "Segoe UI"}
+#mc-bang h1{color:var(--navy,#16324F);border-bottom:4px solid var(--xanh,#1D5C42);margin:2px 0 0;font-size:40px;line-height:1.15;padding-bottom:6px}
+#mc-bang h1 .nha{font-size:28px;padding:4px 16px 4px 12px;vertical-align:middle}
+#mc-bang .nut{background:#fff;color:var(--navy,#16324F);border:1.5px solid var(--navy,#16324F)}
+#mc-bang .mc-dh{font:700 64px "Segoe UI";font-variant-numeric:tabular-nums;color:var(--navy,#16324F);line-height:1}
+#mc-bang .mc-dh.sap{color:#B7791F}#mc-bang .mc-dh.het{color:#A33A3A}
+#mc-bang .than{flex:1;min-height:0;overflow:auto}
+#mc-bang .mc-luot{display:grid;grid-template-columns:330px 1fr 1fr;gap:20px;align-items:center;background:#fff;border:1.5px solid var(--vien,#C2CAD2);border-left:10px solid var(--vien,#C2CAD2);border-radius:12px;padding:20px 26px;margin-bottom:16px;font-size:30px;line-height:1.3}
+#mc-bang .mc-luot.dang{border-color:var(--xanh,#1D5C42);box-shadow:0 0 0 3px var(--xanh,#1D5C42)}
+#mc-bang .mc-luot b{color:var(--navy,#16324F)}
+#mc-bang .mc-luot small{display:block;font-size:19px;color:var(--mo,#4A524D);font-weight:600}
+#mc-bang .mc-luot .nha{font-size:26px;padding:4px 16px 4px 12px}
+#mc-bang .mc-ss{display:grid;grid-template-columns:1.35fr 1fr;gap:22px;height:100%}
+#mc-bang .mc-trai{display:flex;flex-direction:column;gap:10px;min-height:0}
+#mc-bang table{border-collapse:separate;border-spacing:0;width:100%;background:#fff;border:1.5px solid var(--vien,#C2CAD2);border-radius:10px;overflow:hidden;font-size:23px;line-height:1.25;table-layout:fixed}
+#mc-bang th,#mc-bang td{padding:5px 12px;border-bottom:1px solid var(--vien,#C2CAD2);text-align:center;vertical-align:middle}
+#mc-bang th:first-child,#mc-bang td:first-child{text-align:left}
+#mc-bang th{background:#E9EDF1;font-size:19px}
+#mc-bang th .nha{font-size:16px;padding:3px 10px 3px 8px}
+#mc-bang tr:last-child td{border-bottom:0}
+#mc-bang td.m0{background:#F4DADA;color:#A33A3A;font-weight:700}#mc-bang td.m1{background:#F6EBD3;color:#7A5410;font-weight:700}#mc-bang td.m2{background:#DDEBE3;color:#1D5C42;font-weight:700}
+#mc-bang tr.tong td{font-weight:700;font-size:26px;background:#F4F6F8}
+#mc-bang .mc-fb{display:flex;flex-direction:column;gap:12px;min-height:0}
+#mc-bang .mc-o{background:#fff;border:1.5px solid var(--vien,#C2CAD2);border-left:6px solid var(--xanh,#1D5C42);border-radius:10px;padding:10px 16px;font-size:23px;line-height:1.38;overflow:auto;flex:1;min-height:0}
+#mc-bang .mc-o b{display:block;font-size:18px;color:var(--xanh,#1D5C42)}
+#mc-bang .loi{color:#A33A3A;font-size:22px;line-height:1.3;margin:0;padding-left:28px}
+#mc-bang .ghi{color:var(--mo,#4A524D);font-size:19px}
 `;
 document.head.append(css);
 const tb = document.createElement('div'); tb.id = 'tb-song'; document.body.append(tb);
@@ -373,11 +403,69 @@ thEl.addEventListener('click', e => {
   else if (b.classList.contains('th-xem')) lenh('tinh_huong', {xem: b.dataset.x});
 });
 
+/* ---------------- Mini-CEX buổi 3 (07/12/2026) ----------------
+   Ban cố vấn chọn bảng trên máy của mình: phân công 3 lượt (kèm đồng hồ chung), hoặc so sánh phiếu nhà nhận xét với phiếu Ban cố vấn
+   của lượt đang chấm (máy chủ chỉ gửi phiếu khi lượt đã khóa). Esc ẩn tạm trên laptop tới lần Ban cố vấn đổi bảng. */
+let mcAn = false, mcKy = null;
+const mcEl = document.createElement('div'); mcEl.id = 'mc-bang'; mcEl.setAttribute('aria-label', 'Mini-CEX');
+(document.getElementById('san') || document.body).append(mcEl);
+const mcMo = () => !!(D && D.mini_cex && D.mini_cex.xem && !mcAn);
+function veMC() {
+  const M = D && D.mini_cex;
+  if (!M) return;
+  const ky = [M.xem, M.dang, JSON.stringify(M.khoa)].join('|');
+  if (ky !== mcKy) { mcKy = ky; mcAn = false; }
+  mcEl.classList.toggle('mo', mcMo());
+  if (!mcMo()) return;
+  const luot = M.ds.find(x => x.id === M.dang), ss = M.so_sanh, cn = id => id ? chip(nha(id)) : '<span class="ghi">chưa phân</span>';
+  let kicker = 'Mini-CEX · giải thích cho người bệnh', tieu = 'Ba bác sĩ, ba nhà nhận xét', than;
+  if (M.xem === 'so_sanh' && luot && ss) {
+    const T = ss.nx.tong, B = ss.bcv.tong, PN = ss.nx.phieu, PB = ss.bcv.phieu, toiDa = ss.thang.reduce((a, l) => a + l.toi_da, 0);
+    const o = (p, i) => { const d = p.lv[i]; return d === null || d === undefined ? '<td>—</td>' : `<td class="m${APP.mcMuc(ss.thang[i], d)}">${d}</td>`; };
+    /* ô bảng chỉ ghi số lỗi; nguyên văn lỗi xuống dưới bảng, để cột lĩnh vực không bị bóp và bảng vừa khung (07/12/2026) */
+    const soLoi = p => p.loi.filter(Boolean).length, oLoi = p => soLoi(p) ? `<td class="m0">có (${soLoi(p)})</td>` : '<td>không</td>';
+    const dsLoi = ss.loi.map((c, k) => [c, [PN.loi[k] && 'nhà nhận xét', PB.loi[k] && 'Ban cố vấn'].filter(Boolean)]).filter(([, ai]) => ai.length);
+    kicker = `Mini-CEX · lượt ${luot.so} · ${esc(luot.nhan)} · đã khóa phiếu`;
+    tieu = `Bác sĩ ${esc(luot.bs_ten || '')} ${cn(luot.bs_nha)}`;
+    than = `<div class="mc-ss"><div class="mc-trai"><table><colgroup><col style="width:48%"><col style="width:10%"><col style="width:21%"><col style="width:21%"></colgroup><tr><th>Lĩnh vực</th><th>Tối đa</th><th>${cn(luot.nx_nha)}</th><th>Ban cố vấn</th></tr>
+        ${ss.thang.map((lv, i) => `<tr><td>${i + 1}. ${esc(lv.ten)}</td><td>${lv.toi_da}</td>${o(PN, i)}${o(PB, i)}</tr>`).join('')}
+        <tr><td>Điểm then chốt</td><td>${ss.then_chot.length}</td><td>${DK.fmt(T.tc, 1).replace(/,0$/, '')}</td><td>${DK.fmt(B.tc, 1).replace(/,0$/, '')}</td></tr>
+        ${T.loi || B.loi ? `<tr><td>Lỗi nghiêm trọng</td><td></td>${oLoi(PN)}${oLoi(PB)}</tr>` : ''}
+        <tr class="tong"><td>Tổng</td><td>${toiDa}</td><td>${T.tong}</td><td>${B.tong}</td></tr>
+        <tr class="tong"><td>Nhận định chung</td><td></td><td>${T.nd ? APP.MC_ND[T.nd] : '—'}</td><td>${B.nd ? APP.MC_ND[B.nd] : '—'}</td></tr></table>
+        ${dsLoi.length ? `<ul class="loi">${dsLoi.map(([c, ai]) => `<li>${esc(c)} <span class="ghi">(${ai.join(', ')})</span></li>`).join('')}</ul>` : ''}</div>
+      <div class="mc-fb">${[['tot', 'Điều bạn làm tốt nhất'], ['sua', 'Một điều nên sửa'], ['thay', 'Câu nhà nhận xét sẽ nói thay']].map(([k, t]) => `<div class="mc-o"><b>${t}</b>${esc(PN[k]) || '<span class="ghi">Nhà chưa ghi.</span>'}</div>`).join('')}</div></div>`;
+  } else if (M.xem === 'so_sanh') {
+    than = `<p class="ghi" style="font-size:26px">${luot ? 'Phiếu lượt này chưa khóa.' : 'Ban cố vấn chưa chọn lượt đang chấm.'}</p>`;
+  } else {
+    than = M.ds.map(x => `<div class="mc-luot ${x.id === M.dang ? 'dang' : ''}"><div><b>Lượt ${x.so}</b><small>${esc(x.nhan)}</small></div>
+        <div><small>Bác sĩ</small>${esc(x.bs_ten || '')} ${cn(x.bs_nha)}</div><div><small>Nhà nhận xét</small>${cn(x.nx_nha)}</div></div>`).join('') +
+      `<p class="ghi">Mỗi lượt: ${DK.fmt(M.phut_gap, 0)} phút gặp người bệnh · 30 giây bác sĩ tự nhận xét · 30 giây người đóng vai nói cảm nhận · 1,5 phút nhà nhận xét · 30 giây Ban cố vấn.</p>`;
+  }
+  mcEl.innerHTML = `<div class="dau"><div><div class="kicker">${kicker}</div><h1>${tieu}</h1></div><div style="text-align:right"><div class="mc-dh"></div><button class="nut nho mc-an">Ẩn · Esc</button></div></div><div class="than">${than}</div>`;
+  veDhMC();
+  DK.giuCay(mcEl);
+  /* phản hồi dài (máy chủ nhận tới 600 ký tự): thu cỡ chữ từng ô tới khi vừa, nhỏ nhất 16 px */
+  $$('.mc-o', mcEl).forEach(o => { for (let c = 23; c > 16 && o.scrollHeight > o.clientHeight + 1; c--) o.style.fontSize = c - 1 + 'px'; });
+}
+function veDhMC() {
+  const el = $('.mc-dh', mcEl); if (!el || !D || !D.mini_cex) return;
+  if (D.mini_cex.xem !== 'phan_cong') { el.textContent = ''; return; }
+  APP.veDongHo(el, D.phien.dong_ho);
+}
+mcEl.addEventListener('click', e => { if (e.target.closest('.mc-an')) { mcAn = true; mcEl.classList.remove('mo'); } });
+
 /* bắt phím trước bản trình chiếu: khi một bảng đang mở, chặn phím chuyển slide (trừ F toàn màn hình) */
 addEventListener('keydown', e => {
   if (!token || !D || e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.target instanceof Element && e.target.closest('input,textarea,select')) return;
   const k = e.key;
+  if (mcMo()) {   // bảng Mini-CEX nằm trên cùng: Esc ẩn tạm, các phím khác không chuyển slide
+    if (k === 'f' || k === 'F') return;
+    if (k === 'Escape') { mcAn = true; mcEl.classList.remove('mo'); }
+    e.preventDefault(); e.stopImmediatePropagation();
+    return;
+  }
   if (thMo()) {   // bảng tình huống nằm trên cùng: ← → đổi câu ở bảng bài các nhà, Esc ẩn tạm
     if (k === 'f' || k === 'F') return;
     if (k === 'Escape') { thAn = true; thEl.classList.remove('mo'); }
@@ -408,7 +496,7 @@ function veTatCa() {
   if (phienLuc !== undefined && D.phien.tao_luc !== phienLuc) { location.replace('chieu.html?t=' + encodeURIComponent(token) + '#1'); return; }
   phienLuc = D.phien.tao_luc;
   document.body.classList.add('song');
-  veBia(); veKetNoi(); ve2a(); veNhiet(); veThe(); veBQ(); veHD(); veTN(); veMotPhut(); veDiem(); veLich(); vePhieuNha(); veCS(); veTA(); veTH();
+  veBia(); veKetNoi(); ve2a(); veNhiet(); veThe(); veBQ(); veHD(); veTN(); veMotPhut(); veDiem(); veLich(); vePhieuNha(); veCS(); veTA(); veTH(); veMC();
   const tg = $('#tro-giup table');
   if (coTA() && tg && tg.rows.length && !$('.ta-phim', tg)) tg.rows[tg.rows.length - 1].insertAdjacentHTML('beforebegin', '<tr class="ta-phim"><td><kbd>T</kbd></td><td>Tiếng Anh: thứ tự bốc thăm nhà trình và bài mẫu (khi Ban cố vấn đã mở). Bốc thăm mới thì bảng tự mở. <kbd>Esc</kbd> đóng</td></tr>');
   const t = D.phien.thong_bao;
@@ -493,7 +581,7 @@ function batDau() {
     khiCo: d => { D = d; veTatCa(); },
     khiHet: () => { APP.boToken('chieu'); token = null; hoiPin('Phiên màn chiếu đã hết, nhập lại mã PIN.'); }
   });
-  setInterval(() => { if (D) { DK.capNhatChan(); vePhieuNha(); veDongHoSlide(); veDhTH(); } }, 500);
+  setInterval(() => { if (D) { DK.capNhatChan(); vePhieuNha(); veDongHoSlide(); veDhTH(); veDhMC(); } }, 500);
 }
 fetch('/api/thong-tin', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(tin => {
   if (!tin) return;
