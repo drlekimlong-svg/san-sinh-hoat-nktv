@@ -11,6 +11,19 @@
 .dd .h{background:var(--panel2);border-radius:10px;padding:8px 10px}
 .dd label{display:block;font-size:13px;padding:2px 0}
 .big{font-size:40px}
+/* phản hồi khi bấm (07/12/2026): lệnh qua mạng mất 1–2 giây nên nút phải lún ngay, sáng nhấp nháy tới khi máy chủ nhận */
+button{transition:transform .06s,filter .06s}
+button:active:not(:disabled){transform:scale(.95);filter:brightness(1.3)}
+button.dang{outline:3px solid var(--mp);outline-offset:2px;animation:nhay .6s ease-in-out infinite alternate;cursor:progress}
+@keyframes nhay{to{filter:brightness(1.6)}}
+.ctl button.now.dang{outline-color:var(--mp)}
+@media (prefers-reduced-motion:reduce){button.dang{animation:none;filter:brightness(1.5)}}
+#guiBao{position:fixed;left:50%;bottom:18px;transform:translate(-50%,160%);padding:10px 18px;border-radius:999px;font-weight:700;z-index:95;width:max-content;max-width:92vw;text-align:center;
+  transition:transform .2s;background:#24365c;border:2px solid var(--mp);box-shadow:0 8px 30px #0008;pointer-events:none}
+.wrap{padding-bottom:90px}
+#guiBao.hien{transform:translate(-50%,0)}
+#guiBao.tot{background:var(--ok);border-color:var(--hp)}
+#guiBao.loi{background:var(--no);border-color:var(--hplow)}
 </style></head>
 <body>
 <div class="top"><h1><img src="hinh/logo_clb.png" alt="" style="height:1.4em;vertical-align:middle;background:#F0EEE9;border-radius:50%;padding:3px"> Đấu trường Ngoại khoa Trưng Vương · Ban cố vấn</h1><span class="r" id="pha"></span><span class="big" id="timer"></span></div>
@@ -43,10 +56,24 @@
 <script>
 const PIN = localStorage.getItem('dt_pin') || prompt('Mã PIN Ban cố vấn');
 localStorage.setItem('dt_pin', PIN);
-let D = null, ky = '', kyDD = '';
-async function lenh(d) {
+let D = null, ky = '', kyDD = '', dang = null;   // dang: tên lệnh từ nút đang chờ máy chủ, chặn bấm đúp
+function baoGui(chu, loai = '', ms = 0) {
+  let t = $('#guiBao');
+  if (!t) { t = document.createElement('div'); t.id = 'guiBao'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+  t.textContent = chu; t.className = 'hien ' + loai; clearTimeout(t._h);
+  if (ms) t._h = setTimeout(() => { t.className = loai; }, ms);
+}
+async function lenh(d, b, ten) {
+  ten = ten || (b ? b.textContent.trim() : '');
   $('#err').textContent = '';
-  try { await gui('/api/bcv', {pin: PIN, ...d}); await tai(true); } catch (e) { $('#err').textContent = e.message; }
+  if (b) { dang = ten; b.classList.add('dang'); b.setAttribute('aria-busy', 'true'); }
+  baoGui('⏳ Đang gửi: ' + ten + '…');
+  const t0 = performance.now();
+  try { await gui('/api/bcv', {pin: PIN, ...d}); }
+  catch (e) { $('#err').textContent = e.message; baoGui('✗ ' + ten + ': ' + e.message, 'loi', 7000); return; }
+  finally { if (b) { b.classList.remove('dang'); b.removeAttribute('aria-busy'); dang = null; } }   // nhả khóa ngay khi máy chủ nhận
+  baoGui(`✓ Máy chủ đã nhận: ${ten} (${((performance.now() - t0) / 1000).toFixed(1).replace('.', ',')} giây)`, 'tot', 2500);
+  tai(true).catch(() => { ky = ''; });   // tải hỏng thì vòng 1 giây vẽ lại; hoàn tác trả số v về như cũ nên phải xóa ky
 }
 const GOI_Y = {cho: 'Chọn câu ở mục ① rồi bấm "Mở lượt".', lat_the: 'Nhóm trưởng (máy B) lật thẻ; người lên chọn tên ở máy A. Xong thì bấm ② Mở câu hỏi (nhà nào chưa lật, app lật hộ).',
   tra_loi: 'Đang trả lời. Hết giờ thì bấm ③. Bảng dưới cho thấy nhà nào đã gửi.', chien_luoc: 'Chữa câu trong lúc các nhà chốt chiến lược trên máy B. Hết giờ thì bấm ④ Trận chiến.',
@@ -92,18 +119,24 @@ async function tai(ep) {
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.mo) lenh({lenh: 'mo_luot', cau: b.dataset.mo});
-  else if (b.dataset.c) lenh({lenh: 'chinh', nha: b.dataset.c, hp: +(b.dataset.hp || 0), mp: +(b.dataset.mp || 0)});
-  else if (b.dataset.gp) { if (confirm(`Giải phóng máy ${b.dataset.may} của ${TEN[b.dataset.gp]}? Chỉ bấm khi nhóm trưởng nhà này xác nhận. Điện thoại vào lại máy này đầu tiên sẽ giữ máy.`)) lenh({lenh: 'giai_phong_may', nha: b.dataset.gp, may: b.dataset.may}); }
-  else ({moCau: () => lenh({lenh: 'mo_cau', giay: +$('#giayTl').value}), latDap: () => lenh({lenh: 'lat_dap_an', giay: +$('#giayCl').value}),
-    tranChien: () => lenh({lenh: 'tran_chien'}), bangHp: () => lenh({lenh: 'bang_hp'}), themGio: () => lenh({lenh: 'them_gio', giay: 15}),
-    hoanTac: () => lenh({lenh: 'hoan_tac'}), tongKet: () => confirm('Tổng kết trận?') && lenh({lenh: 'tong_ket'}),
-    batDau: () => confirm('Đặt HP và MP khởi đầu theo điểm danh?') && lenh({lenh: 'bat_dau'}),
-    tranMoi: () => lenh({lenh: 'tran_moi', xac_nhan: $('#xoa').value.trim()})}[b.id] || (() => {}))();
+  if (dang) { baoGui(`⏳ Chưa gửi "${b.textContent.trim()}": lệnh "${dang}" còn đang chờ máy chủ. Thấy báo xanh rồi bấm lại nếu cần.`); return; }
+  if (b.dataset.mo) lenh({lenh: 'mo_luot', cau: b.dataset.mo}, b, 'Mở lượt ' + b.closest('.qi').querySelector('b').textContent.replace('★', '').trim());
+  else if (b.dataset.c) lenh({lenh: 'chinh', nha: b.dataset.c, hp: +(b.dataset.hp || 0), mp: +(b.dataset.mp || 0)}, b, `${TEN[b.dataset.c]} ${b.textContent}`);
+  else if (b.dataset.gp) { if (confirm(`Giải phóng máy ${b.dataset.may} của ${TEN[b.dataset.gp]}? Chỉ bấm khi nhóm trưởng nhà này xác nhận. Điện thoại vào lại máy này đầu tiên sẽ giữ máy.`)) lenh({lenh: 'giai_phong_may', nha: b.dataset.gp, may: b.dataset.may}, b, `Giải phóng máy ${b.dataset.may} của ${TEN[b.dataset.gp]}`); }
+  else {
+    const f = {moCau: () => ({lenh: 'mo_cau', giay: +$('#giayTl').value}), latDap: () => ({lenh: 'lat_dap_an', giay: +$('#giayCl').value}),
+      tranChien: () => ({lenh: 'tran_chien'}), bangHp: () => ({lenh: 'bang_hp'}), themGio: () => ({lenh: 'them_gio', giay: 15}),
+      hoanTac: () => ({lenh: 'hoan_tac'}), tongKet: () => confirm('Tổng kết trận?') && {lenh: 'tong_ket'},
+      batDau: () => confirm('Đặt HP và MP khởi đầu theo điểm danh?') && {lenh: 'bat_dau'},
+      tranMoi: () => ({lenh: 'tran_moi', xac_nhan: $('#xoa').value.trim()})}[b.id];
+    const d = f && f();
+    if (d) lenh(d, b);
+  }
 });
+document.addEventListener('touchstart', () => {}, {passive: true});   // Safari iOS chỉ hiện :active khi trang có nghe chạm
 document.addEventListener('change', e => {
   const el = e.target;
-  if (el.dataset.dd) { kyDD = ''; lenh({lenh: 'diem_danh', nha: el.dataset.dd, [el.dataset.k]: +el.value}); el.blur(); }
+  if (el.dataset.dd) { kyDD = ''; lenh({lenh: 'diem_danh', nha: el.dataset.dd, [el.dataset.k]: +el.value}, null, `Điểm danh ${TEN[el.dataset.dd]}`); el.blur(); }
 });
 vongLap(() => tai(false), 1000);
 </script>
