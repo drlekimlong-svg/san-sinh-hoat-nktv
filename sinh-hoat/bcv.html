@@ -104,6 +104,17 @@ const MC = () => D && D.nd.mini_cex;
 const coPhan = id => (id !== 'bai-mau' || !!(D && D.nd.tieng_anh_bai_mau)) && (id !== 'tinh-huong' || TH().length > 0) && (id !== 'mini-cex' || !!MC());
 let D = null, tab = TAB.some(([id]) => id === location.hash.slice(1)) ? location.hash.slice(1) : 'dk', nhaChon = null, choVe = false, amBao = true, soChoTruoc = null;
 const chonThe = {}, nhap = {};
+/* nháp gửi đi: chụp trước khi gửi, máy chủ nhận xong chỉ xóa ô còn đúng giá trị đã gửi;
+   ô gõ thêm trong lúc chờ trả lời (online khoảng 1 giây) giữ lại cho lần Lưu sau (08/12/2026) */
+const nhapGui = loc => Object.fromEntries(Object.entries(nhap).filter(([k]) => loc(k)));
+const boNhapDaGui = gui => Object.entries(gui).forEach(([k, v]) => { if (nhap[k] === v) delete nhap[k]; });
+/* chặn bấm lại khi lệnh trước cùng nhóm chưa có trả lời: online hai lệnh có thể tới máy chủ ngược thứ tự, lệnh cũ đè lệnh mới */
+const dangGui = new Set();
+const batDauGui = k => dangGui.has(k) ? (bao('Lệnh trước chưa xong. Chờ máy chủ trả lời rồi bấm lại.', 'cho'), false) : (dangGui.add(k), true);
+const baoLuu = (chu, loc) => Object.keys(nhap).some(loc) ? bao(chu + '. Còn ô vừa sửa chưa lưu: bấm Lưu lần nữa.', 'cho') : bao(chu, 'tot');
+/* ô nhận xét, thông báo không lấy lại từ máy chủ: gửi xong vẽ lại để ô không còn hiện chữ đã gửi;
+   còn chữ gõ thêm lúc chờ thì nhắc, vì bấm Gửi lại sẽ gửi cả phần đã gửi thành một tin mới */
+const xongGuiChu = (chu, k) => { choVe = true; veNeuCho(); nhap[k] ? bao(chu + '. Ô còn chữ gõ thêm, có cả phần vừa gửi: xóa phần đã gửi rồi mới bấm Gửi.', 'cho') : bao(chu, 'tot'); };
 const N = id => D.nd.nha.find(n => n.id === id);
 const lenh = (l, du = {}) => api('/api/bcv', {token, lenh: l, ...du});
 /* slide so sánh hiện từng vấn đề (23/11/2026): nút slide sau hiện vấn đề tiếp, nút slide trước ẩn vấn đề vừa hiện, hết mới chuyển slide */
@@ -592,7 +603,13 @@ $('#noi-dung').addEventListener('click', async e => {
       if (ds.dh === 'dat') { const ph = so(nhap.dh_phut); if (!ph) return bao('Nhập số phút', 'loi'); await lenh('dong_ho', {hd: 'dat', giay: Math.round(ph * 60), nhan: nhap.dh_nhan || ''}); }
       else await lenh('dong_ho', {hd: ds.dh});
     }
-    else if (ds.tb) { await lenh('thong_bao', {noi_dung: ds.tb === 'gui' ? (nhap.tb || '') : ''}); if (ds.tb === 'gui') nhap.tb = ''; }
+    else if (ds.tb) {
+      const nd = ds.tb === 'gui' ? (nhap.tb || '') : '';
+      if (ds.tb === 'gui' && !nd.trim()) return bao('Ô thông báo đang trống. Muốn gỡ thông báo thì bấm “Xóa thông báo”.', 'cho');   // gửi rỗng sẽ gỡ thông báo trên mọi máy
+      if (!batDauGui('tb')) return;
+      try { await lenh('thong_bao', {noi_dung: nd}); } finally { dangGui.delete('tb'); }
+      if (ds.tb === 'gui') { if (nhap.tb === nd) nhap.tb = ''; xongGuiChu('Đã gửi thông báo', 'tb'); }
+    }
     else if (ds.sl) {
       if (Date.now() - slLuc < 700) return;
       slLuc = Date.now();
@@ -622,13 +639,21 @@ $('#noi-dung').addEventListener('click', async e => {
     else if (ds.cong) { await lenh('cong', {nha: ds.cong, loai: ds.loai, delta: +ds.delta}); }
     else if (ds.luuTn !== undefined) {
       // ô chưa sửa lấy theo máy chủ, không đọc ô trên trang (có thể cũ khi trang chưa vẽ lại)
-      const g = (k, cu) => { const x = String(nhap[k] ?? cu ?? '').trim(); return x === '' ? '' : so(x); }, tb = {};
+      const gui = nhapGui(k => /^tn[lb]_/.test(k));
+      const g = (k, cu) => { const x = String(gui[k] ?? cu ?? '').trim(); return x === '' ? '' : so(x); }, tb = {};
       const tl = [0, 1, 2, 3, 4].map(k => g('tnl_' + k, D.trac_nghiem.ti_le[k]));
       D.nd.nha.forEach(n => tb[n.id] = g('tnb_' + n.id, D.nha[n.id].tn_tb));
-      await lenh('tn', {ti_le: tl, tb}); Object.keys(nhap).filter(k => /^tn[lb]_/.test(k)).forEach(k => delete nhap[k]); bao('Đã lưu kết quả trắc nghiệm', 'tot');
+      const cuTl = [...D.trac_nghiem.ti_le], cuTb = Object.fromEntries(D.nd.nha.map(n => [n.id, D.nha[n.id].tn_tb]));
+      if (!batDauGui('tn')) return;
+      try { await lenh('tn', {ti_le: tl, tb}); } finally { dangGui.delete('tn'); }
+      // D chỉ mới khi trạng thái về (online chậm 1–3 giây): ghi ngay số vừa gửi, kẻo bấm Lưu lần nữa gửi lại số cũ của D;
+      // ô D đã đổi trong lúc chờ (trạng thái về trước, có số máy khác) thì giữ, không đè
+      tl.forEach((x, k) => { if (D.trac_nghiem.ti_le[k] === cuTl[k]) D.trac_nghiem.ti_le[k] = x === '' ? null : x; });
+      D.nd.nha.forEach(n => { if (D.nha[n.id].tn_tb === cuTb[n.id]) D.nha[n.id].tn_tb = tb[n.id] === '' ? null : tb[n.id]; });
+      boNhapDaGui(gui); baoLuu('Đã lưu kết quả trắc nghiệm', k => /^tn[lb]_/.test(k));
     }
-    else if (ds.nx) { await lenh('nhan_xet', {nha: ds.nx, noi_dung: nhap['nx_' + ds.nx] || ''}); nhap['nx_' + ds.nx] = ''; bao('Đã gửi nhận xét', 'tot'); }
-    else if (ds.nxta) { await lenh('nhan_xet', {nha: ds.nxta, phan: 'tieng-anh', noi_dung: nhap['nxta_' + ds.nxta] || ''}); nhap['nxta_' + ds.nxta] = ''; bao('Đã gửi nhận xét tiếng Anh', 'tot'); }
+    else if (ds.nx) { const k = 'nx_' + ds.nx, nd = nhap[k] || ''; await lenh('nhan_xet', {nha: ds.nx, noi_dung: nd}); if (nhap[k] === nd) nhap[k] = ''; xongGuiChu('Đã gửi nhận xét', k); }
+    else if (ds.nxta) { const k = 'nxta_' + ds.nxta, nd = nhap[k] || ''; await lenh('nhan_xet', {nha: ds.nxta, phan: 'tieng-anh', noi_dung: nd}); if (nhap[k] === nd) nhap[k] = ''; xongGuiChu('Đã gửi nhận xét tiếng Anh', k); }
     else if (ds.bocTa !== undefined) { if (D.boc_tham_ta && !confirm('Bốc thăm lại? Thứ tự cũ sẽ bị thay.')) return; await lenh('boc_tham_ta'); bao('Đã bốc thăm', 'tot'); }
     else if (ds.moBm) { await lenh('mo', {phan: 'bai-mau', bat: ds.moBm === '1'}); }
     else if (ds.thMo) {
@@ -647,14 +672,16 @@ $('#noi-dung').addEventListener('click', async e => {
     }
     else if (ds.mcLuuPc !== undefined) {
       /* chỉ gửi lượt có ô vừa sửa trên máy này (máy chủ nhận phân công từng lượt): lượt khác không bị đè bằng giá trị cũ của máy này */
-      const pc = {}, F = ['bs_nha', 'bs_ten', 'nx_nha'];
-      MC().ds.filter(y => F.some(f => nhap[`mcpc_${y.id}_${f}`] !== undefined)).forEach(y => {
-        const cu = D.mini_cex.phan_cong[y.id] || {}, g = f => String(nhap[`mcpc_${y.id}_${f}`] ?? cu[f] ?? '').trim();
+      const pc = {}, F = ['bs_nha', 'bs_ten', 'nx_nha'], gui = nhapGui(k => k.startsWith('mcpc_'));
+      MC().ds.filter(y => F.some(f => gui[`mcpc_${y.id}_${f}`] !== undefined)).forEach(y => {
+        const cu = D.mini_cex.phan_cong[y.id] || {}, g = f => String(gui[`mcpc_${y.id}_${f}`] ?? cu[f] ?? '').trim();
         pc[y.id] = {bs_nha: g('bs_nha') || null, bs_ten: g('bs_ten'), nx_nha: g('nx_nha') || null};
       });
-      await mcGui(b, 'Lưu phân công Mini-CEX', () => lenh('mc_phan_cong', {phan_cong: pc}));
+      // mcGui bỏ qua (trả undefined) khi lệnh trước chưa xong: khi đó không đụng nháp
+      if (!await mcGui(b, 'Lưu phân công Mini-CEX', async () => { await lenh('mc_phan_cong', {phan_cong: pc}); return true; })) return;
       Object.assign(D.mini_cex.phan_cong, pc);
-      Object.keys(nhap).filter(k => k.startsWith('mcpc_')).forEach(k => delete nhap[k]);
+      boNhapDaGui(gui);
+      if (Object.keys(nhap).some(k => k.startsWith('mcpc_'))) bao('Đã lưu phân công. Còn ô vừa sửa chưa lưu: bấm Lưu phân công lần nữa.', 'cho');
     }
     else if (ds.mcDang) {
       const lai = ds.mcDang === D.mini_cex.dang;
@@ -681,12 +708,13 @@ $('#noi-dung').addEventListener('click', async e => {
     else if (ds.thCauDat !== undefined) { await lenh('tinh_huong', {cau: +ds.thCauDat}); }
     else if (ds.thLuuDiem) {
       // chỉ gửi ô máy này đã sửa: ô khác trên trang có thể cũ (đang gõ thì trang không vẽ lại) và sẽ xóa điểm máy Ban cố vấn khác vừa lưu
-      const id = ds.thLuuDiem, diem = {};
-      D.nd.nha.forEach(n => { const v = nhap[`thd_${id}_${n.id}`]; if (v !== undefined) diem[n.id] = v.trim(); });
+      const id = ds.thLuuDiem, diem = {}, gui = nhapGui(k => k.startsWith(`thd_${id}_`));
+      D.nd.nha.forEach(n => { const v = gui[`thd_${id}_${n.id}`]; if (v !== undefined) diem[n.id] = v.trim(); });
       if (!Object.keys(diem).length) return bao('Chưa sửa ô điểm nào.', 'cho');
-      await lenh('th_diem', {th: id, diem});
-      D.nd.nha.forEach(n => delete nhap[`thd_${id}_${n.id}`]);
-      bao('Đã lưu điểm tình huống', 'tot');
+      if (!batDauGui('th_' + id)) return;
+      try { await lenh('th_diem', {th: id, diem}); } finally { dangGui.delete('th_' + id); }
+      boNhapDaGui(gui);
+      baoLuu('Đã lưu điểm tình huống', k => k.startsWith(`thd_${id}_`));
     }
     else if (ds.bq) { await lenh('bieu_quyet', JSON.parse(ds.bq)); }
     else if (ds.hd) { await lenh('hang_doi', {id: +ds.hd, tt: ds.tt}); }
