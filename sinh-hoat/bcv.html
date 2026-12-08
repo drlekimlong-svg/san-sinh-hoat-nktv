@@ -321,8 +321,8 @@ VE.diem = () => {
       <div class="khung trang"><h2 style="margin-top:0">Nhật ký điểm thưởng</h2>
         ${tat.map(t => `<div class="nhan-xet">${chip(N(t.nha))} <b>${t.diem > 0 ? '+' : ''}${t.diem}</b> ${esc(t.ly_do)} <span class="phu">· ${esc(t.bcv)} · ${hhmm(t.luc)}</span> <button class="nut nho" data-xth="${t.id}" data-nha="${t.nha}">Xóa</button></div>`).join('') || '<p class="goi-y">Chưa có điểm thưởng.</p>'}</div>
       <div class="khung trang"><h2 style="margin-top:0">Kết quả trắc nghiệm (từ app Thành viên)</h2>
-        <div class="hang">${[0, 1, 2, 3, 4].map(k => `<label>Câu ${k + 1}: % đúng<input data-tl="${k}" value="${tl[k] ?? ''}" inputmode="decimal"></label>`).join('')}</div>
-        <div class="hang">${D.nd.nha.map(n => `<label>${esc(n.ten)}: điểm TB (thang 10)<input data-tb="${n.id}" value="${D.nha[n.id].tn_tb ?? ''}" inputmode="decimal"></label>`).join('')}</div>
+        <div class="hang">${[0, 1, 2, 3, 4].map(k => `<label>Câu ${k + 1}: % đúng<input data-nhap="tnl_${k}" value="${esc(nhap['tnl_' + k] ?? String(tl[k] ?? ''))}" inputmode="decimal"></label>`).join('')}</div>
+        <div class="hang">${D.nd.nha.map(n => `<label>${esc(n.ten)}: điểm TB (thang 10)<input data-nhap="tnb_${n.id}" value="${esc(nhap['tnb_' + n.id] ?? String(D.nha[n.id].tn_tb ?? ''))}" inputmode="decimal"></label>`).join('')}</div>
         <div class="ngang" style="margin-top:10px"><button class="nut chinh" data-luu-tn>Lưu kết quả</button></div></div></div>`;
 };
 
@@ -550,7 +550,7 @@ function khiCo(d) {
   if (soChoTruoc !== null && cho > soChoTruoc) { beep(); bao(`Có ${cho - soChoTruoc} câu hỏi xin thẻ mới`, 'tot'); }
   soChoTruoc = cho;
   veTab();
-  if (dangGo()) { choVe = true; return; }
+  if (dangGo() || dangNhan) { choVe = true; return; }
   veNoiDung();
 }
 $('#tab').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; tab = b.dataset.tab; veTab(); veNoiDung(); scrollTo(0, 0); });
@@ -558,7 +558,14 @@ $('#noi-dung').addEventListener('input', e => {
   if (e.target.dataset.nhap) nhap[e.target.dataset.nhap] = e.target.value;
   else if (e.target.dataset.mc) { const s = e.target.closest('[data-mc-luot]'); mcDatB(MC().ds.find(y => y.id === s.dataset.mcLuot), e.target.dataset.mc, e.target.value, 1200); }
 });
-$('#noi-dung').addEventListener('focusout', () => setTimeout(() => { if (choVe && !dangGo()) veNoiDung(); }, 150));
+// đang giữ chuột/ngón thì chưa vẽ lại: vẽ lại thay nút dưới tay làm mất cú bấm (bấm Lưu ngay sau khi gõ ô)
+let dangNhan = false;
+const veNeuCho = () => { if (choVe && !dangGo() && !dangNhan) veNoiDung(); };
+addEventListener('pointerdown', () => { dangNhan = true; }, true);
+const thaNhan = () => { dangNhan = false; setTimeout(veNeuCho, 150); };
+addEventListener('pointerup', thaNhan, true); addEventListener('pointercancel', thaNhan, true);
+addEventListener('blur', e => { if (e.target === window) thaNhan(); });   // cửa sổ mất tiêu điểm khi đang giữ chuột
+$('#noi-dung').addEventListener('focusout', () => setTimeout(veNeuCho, 150));
 $('#noi-dung').addEventListener('change', async e => {
   const t = e.target;
   try {
@@ -614,9 +621,11 @@ $('#noi-dung').addEventListener('click', async e => {
     else if (ds.xth) { if (confirm('Xóa điểm thưởng này?')) await lenh('xoa_thuong', {nha: ds.nha, id: +ds.xth}); }
     else if (ds.cong) { await lenh('cong', {nha: ds.cong, loai: ds.loai, delta: +ds.delta}); }
     else if (ds.luuTn !== undefined) {
-      const tl = $$('[data-tl]').map(i => i.value.trim() === '' ? '' : so(i.value)), tb = {};
-      $$('[data-tb]').forEach(i => tb[i.dataset.tb] = i.value.trim() === '' ? '' : so(i.value));
-      await lenh('tn', {ti_le: tl, tb}); bao('Đã lưu kết quả trắc nghiệm', 'tot');
+      // ô chưa sửa lấy theo máy chủ, không đọc ô trên trang (có thể cũ khi trang chưa vẽ lại)
+      const g = (k, cu) => { const x = String(nhap[k] ?? cu ?? '').trim(); return x === '' ? '' : so(x); }, tb = {};
+      const tl = [0, 1, 2, 3, 4].map(k => g('tnl_' + k, D.trac_nghiem.ti_le[k]));
+      D.nd.nha.forEach(n => tb[n.id] = g('tnb_' + n.id, D.nha[n.id].tn_tb));
+      await lenh('tn', {ti_le: tl, tb}); Object.keys(nhap).filter(k => /^tn[lb]_/.test(k)).forEach(k => delete nhap[k]); bao('Đã lưu kết quả trắc nghiệm', 'tot');
     }
     else if (ds.nx) { await lenh('nhan_xet', {nha: ds.nx, noi_dung: nhap['nx_' + ds.nx] || ''}); nhap['nx_' + ds.nx] = ''; bao('Đã gửi nhận xét', 'tot'); }
     else if (ds.nxta) { await lenh('nhan_xet', {nha: ds.nxta, phan: 'tieng-anh', noi_dung: nhap['nxta_' + ds.nxta] || ''}); nhap['nxta_' + ds.nxta] = ''; bao('Đã gửi nhận xét tiếng Anh', 'tot'); }
@@ -658,10 +667,12 @@ $('#noi-dung').addEventListener('click', async e => {
       const x = MC().ds.find(y => y.id === ds.mcThuong), ds_ = mcThuong(x).filter(t => t.diem > 0 && !t.da);
       if (!confirm('Cộng: ' + ds_.map(t => `${N(t.nha).ten} +${t.diem} (${t.ly_do})`).join('; ') + '?')) return;
       await mcGui(b, 'Cộng điểm thưởng đề xuất', async () => {
+        let trung = 0;
         for (const t of ds_) {
           try { await lenh('thuong', {nha: t.nha, diem: t.diem, ly_do: t.ly_do, mot_lan: true}); }
-          catch (er) { if (er.ma !== 409) throw er; }   // 409: nhà đã có điểm thưởng cùng lý do (máy khác vừa cộng)
+          catch (er) { if (er.ma !== 409) throw er; trung++; }   // 409: nhà đã có điểm thưởng cùng lý do (máy khác vừa cộng)
         }
+        if (trung && trung === ds_.length) throw new Error('Máy Ban cố vấn khác đã cộng điểm thưởng này rồi, máy này không cộng thêm.');
       });
     }
     else if (ds.thKhoa !== undefined) { await lenh('tinh_huong', {khoa: ds.thKhoa === '1'}); }
@@ -669,8 +680,10 @@ $('#noi-dung').addEventListener('click', async e => {
     else if (ds.thCau) { const s = D.tinh_huong, t = TH().find(x => x.id === s.dang); await lenh('tinh_huong', {cau: Math.max(0, Math.min(thCau(t, s.pha) - 1, s.cau + +ds.thCau))}); }
     else if (ds.thCauDat !== undefined) { await lenh('tinh_huong', {cau: +ds.thCauDat}); }
     else if (ds.thLuuDiem) {
+      // chỉ gửi ô máy này đã sửa: ô khác trên trang có thể cũ (đang gõ thì trang không vẽ lại) và sẽ xóa điểm máy Ban cố vấn khác vừa lưu
       const id = ds.thLuuDiem, diem = {};
-      $$('[data-thd]').forEach(i => diem[i.dataset.thd] = i.value.trim());
+      D.nd.nha.forEach(n => { const v = nhap[`thd_${id}_${n.id}`]; if (v !== undefined) diem[n.id] = v.trim(); });
+      if (!Object.keys(diem).length) return bao('Chưa sửa ô điểm nào.', 'cho');
       await lenh('th_diem', {th: id, diem});
       D.nd.nha.forEach(n => delete nhap[`thd_${id}_${n.id}`]);
       bao('Đã lưu điểm tình huống', 'tot');
