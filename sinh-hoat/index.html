@@ -4,49 +4,172 @@
 <script src="../cau_noi.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1D5C42">
+<link rel="preload" href="tai_nguyen/phong/nktv-serif-700-viet.woff" as="font" type="font/woff" crossorigin>
 <title>Vào app sinh hoạt</title>
 <link rel="stylesheet" href="chung.css">
 <style>
-.vao{max-width:760px;margin:0 auto;padding:20px 16px 60px}
-.vao h1{font-size:26px;margin-bottom:4px}
-.chon-vai{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
-.chon-vai button{border:2px solid var(--vien);background:#fff;border-radius:12px;padding:14px 10px;font-weight:700;font-size:17px;color:var(--navy);cursor:pointer}
-.chon-vai button.dang{border-color:var(--navy);background:var(--navy);color:#fff}
-.luoi-nha{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
-.luoi-nha button{border:2px solid var(--vien);background:#fff;border-radius:12px;padding:10px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:6px}
-.luoi-nha button.chon{border-color:var(--m);box-shadow:inset 0 0 0 2px var(--m)}
-.luoi-nha small{color:var(--mo)}
+/* Giao diện trang vào theo bộ nhận diện CLB (hướng "Sáu nhà, một mái nhà", 10/12/2026). Chỉ đổi lớp ngoài; luồng vào app giữ nguyên.
+   Phông và hình nằm trong tai_nguyen/ (phông OFL kèm giấy phép), không gọi máy chủ ngoài. */
+@font-face{font-family:"Be Vietnam Pro";src:url(tai_nguyen/phong/be-vietnam-pro-500.woff) format("woff");font-weight:400 500;font-display:swap}
+@font-face{font-family:"Be Vietnam Pro";src:url(tai_nguyen/phong/be-vietnam-pro-700.woff) format("woff");font-weight:600 800;font-display:swap}
+@font-face{font-family:"NKTV Serif";src:url(tai_nguyen/phong/nktv-serif-700-viet.woff) format("woff");font-weight:600 800;font-display:swap}
+:root{--giay:#F5F6F4;--bac:#DCE2E8;--xanh:#1D5C42;--xanh-dam:#164A35;--xanh-nhat:#E7F1EB;--navy:#16324F;--muc:#17231E;--mo:#4E5B55;--do:#A33A3A;
+  --serif:"NKTV Serif",Georgia,"Times New Roman",serif;--sans:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --chi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='12' fill='none' stroke='%23DCE2E8' stroke-linecap='round'%3E%3Cpath d='M0 6h14' stroke-opacity='.4'/%3E%3Cpath d='M5.6 9.6 8.4 2.4' stroke-width='1.8'/%3E%3C/svg%3E")}
+html,body{background:var(--giay);font-family:var(--sans);font-weight:500}
+.an-chu{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button:focus-visible,a:focus-visible{outline:3px solid var(--xanh);outline-offset:2px}
+
+/* ---- mái vòm: logo trên cùng, đường chỉ khâu cong như dòng chữ trên logo ---- */
+.mai{position:relative;overflow:hidden;background:var(--xanh);color:#fff;text-align:center;padding:12px 16px 14px}
+.vom{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.vom .soi{fill:none;stroke:rgba(255,255,255,.34);stroke-width:1.6;stroke-dasharray:7 6;stroke-linecap:round}
+.vom .ve{fill:none;stroke:#fff;stroke-width:12;stroke-dasharray:1 1;stroke-dashoffset:1;animation:ve 1.4s .15s cubic-bezier(.45,0,.2,1) forwards}
+.mai > *:not(.vom){position:relative}
+.logo{display:block;width:48px;height:51px;margin:0 auto 2px;animation:logo .7s cubic-bezier(.2,.7,.2,1) both}
+.ten-clb{margin:0;font-size:13px;letter-spacing:.02em;color:rgba(255,255,255,.82)}
+.mai h1{font:700 26px/1.15 var(--serif);color:#fff;margin:1px 0;letter-spacing:-.005em}
+#ten-combo{display:block;min-height:19px;font-size:14px;color:#D6E5DC;text-wrap:balance}
+.chuyen{display:flex;align-items:center;gap:6px;width:100%;max-width:400px;margin:8px auto 0;font-size:14px;font-weight:600;color:#fff;white-space:nowrap}
+.chuyen .chang{display:inline-flex;align-items:center;gap:6px;opacity:0;animation:hien .5s ease-out forwards}
+.chuyen .chang::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.22)}
+.chuyen .noi{flex:1;min-width:14px;height:12px;background:var(--chi) left center/14px 12px round no-repeat;transform:scaleX(0);transform-origin:left;animation:noi .45s ease-out forwards}
+.chuyen .chang:nth-child(2){animation-delay:.55s}.chuyen .noi:nth-child(3){animation-delay:.8s}
+.chuyen .chang:nth-child(4){animation-delay:1.1s}.chuyen .noi:nth-child(5){animation-delay:1.35s}
+.chuyen .chang:nth-child(6){animation-delay:1.65s}
+.sau-nha{display:none}
+@keyframes ve{to{stroke-dashoffset:0}}
+@keyframes logo{from{opacity:0;transform:translateY(6px) scale(.86)}to{opacity:1;transform:none}}
+@keyframes hien{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes noi{to{transform:scaleX(1)}}
+@keyframes len{from{opacity:0;transform:translateY(8px) scale(.7)}to{opacity:1;transform:none}}
+
+/* ---- phần vào app ---- */
+.vao{max-width:720px;margin:0 auto;padding:12px 12px 48px}
+#dem-may{margin:0 0 8px;font-size:13.5px;line-height:1.4;color:var(--mo)}
+#dem-may.mat-noi{color:var(--do);font-weight:700}
+.chon-vai{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;margin:0 0 12px;background:#fff;border:1px solid var(--bac);border-radius:14px}
+.chon-vai button{min-height:48px;border:0;background:transparent;border-radius:10px;padding:8px 6px;font-weight:700;font-size:15.5px;line-height:1.2;color:var(--navy);cursor:pointer;transition:background-color .2s,color .2s}
+.chon-vai button.dang{background:var(--xanh);color:#fff}
+.khung{background:#fff;border:1px solid var(--bac);border-radius:16px;padding:14px 12px;margin:0 0 14px}
+section.khung:not([hidden]){animation:hien .25s ease-out}
+#f-nha{box-shadow:inset 0 4px 0 var(--nha,transparent);transition:box-shadow .3s}
+.khung h2{display:flex;align-items:center;gap:8px;font:700 16.5px/1.3 var(--sans);color:var(--navy);margin:14px 0 8px}
+.khung h2:first-child{margin-top:0}
+.khung .goi-y{font-size:14px;line-height:1.4;color:var(--mo);margin:-2px 0 8px}
+
+/* sáu nhà: mascot trong vòng màu nhà; nhà được chọn viền màu nhà, mascot nảy một lần */
+.luoi-nha{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media (min-width:560px){.luoi-nha{grid-template-columns:repeat(3,1fr)}}
+.luoi-nha button{position:relative;display:grid;grid-template-columns:42px 1fr;align-content:center;column-gap:8px;row-gap:1px;min-height:56px;padding:6px 8px 6px 6px;border:1px solid var(--bac);border-radius:12px;background:#fff;text-align:left;cursor:pointer;transition:border-color .2s,background-color .2s}
+.luoi-nha button::before{content:"";grid-row:1 / span 2;align-self:center;width:42px;height:42px;border-radius:50%;background:var(--m) center/88% no-repeat}
+.luoi-nha button[data-nha="seiryu"]::before{background-image:url(tai_nguyen/nha/seiryu.webp)}
+.luoi-nha button[data-nha="suzaku"]::before{background-image:url(tai_nguyen/nha/suzaku.webp)}
+.luoi-nha button[data-nha="byakko"]::before{background-image:url(tai_nguyen/nha/byakko.webp)}
+.luoi-nha button[data-nha="genbu"]::before{background-image:url(tai_nguyen/nha/genbu.webp)}
+.luoi-nha button[data-nha="kirin"]::before{background-image:url(tai_nguyen/nha/kirin.webp)}
+.luoi-nha button[data-nha="yyk"]::before{background-image:url(tai_nguyen/nha/yyk.webp)}
+.luoi-nha button:is([data-nha="seiryu"],[data-nha="suzaku"],[data-nha="byakko"],[data-nha="genbu"],[data-nha="kirin"],[data-nha="yyk"])::before{background-color:#EEF1EF;background-color:color-mix(in srgb,var(--m) 16%,#fff)}
+.luoi-nha .nha{grid-column:2;align-self:end;display:block;background:none;color:var(--muc);padding:0;font:700 15px/1.2 var(--sans);white-space:normal}
+.luoi-nha .nha::before{display:none}
+.luoi-nha small{grid-column:2;align-self:start;font-size:12.5px;line-height:1.3;color:var(--mo)}
+.luoi-nha button.chon{border-color:var(--m);box-shadow:inset 0 0 0 1px var(--m);background:#F4F7F5;background:color-mix(in srgb,var(--m) 7%,#fff)}
+.luoi-nha button.chon::after{content:"";position:absolute;top:6px;right:6px;width:10px;height:10px;border-radius:50%;background:var(--m);box-shadow:0 0 0 2px #fff}
+.luoi-nha.vua-chon button.chon::before{animation:nay .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes nay{0%{transform:scale(.8)}45%{transform:translateY(-6px) scale(1.08)}100%{transform:none}}
+
 .luoi-may{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.luoi-may button{border:2px solid var(--vien);background:#fff;border-radius:12px;padding:10px 8px;cursor:pointer;font-weight:700;color:var(--navy)}
-.luoi-may button small{display:block;font-weight:600;color:var(--mo);font-size:13px}
-.luoi-may button.chon{border-color:var(--xanh);background:#DDEBE3}
-.luoi-may button:disabled{opacity:.45;cursor:not-allowed}
-.tiep{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border:1.5px solid var(--vien);border-radius:12px;padding:10px 12px;margin:8px 0}
-.tiep .gian{flex:1}
+.luoi-may button{min-height:56px;border:1px solid var(--bac);background:#fff;border-radius:12px;padding:8px 4px;cursor:pointer;font-weight:700;font-size:16px;line-height:1.2;color:var(--navy);transition:border-color .2s,background-color .2s}
+.luoi-may button small{display:block;font-weight:500;color:var(--mo);font-size:12.5px;margin-top:2px}
+.luoi-may button.chon{border-color:var(--xanh);box-shadow:inset 0 0 0 1px var(--xanh);background:var(--xanh-nhat)}
+.luoi-may button:disabled{opacity:.45;cursor:not-allowed;background:#F1F3F2}
+
+.khung .hang{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));align-items:stretch;margin-top:4px}
+.khung .hang label{display:flex;flex-direction:column;justify-content:space-between}
+.khung label{font-size:14px;font-weight:700;color:var(--navy);margin-top:10px}
+.khung label small{display:block;font-weight:500;font-size:12.5px;line-height:1.35;color:var(--mo)}
+.khung label input{min-height:46px;border:1px solid #C2CAD2;border-radius:10px;font-weight:500}
+#ma-vao{font:700 22px/1 var(--sans);letter-spacing:.32em;text-align:center;font-variant-numeric:tabular-nums}
+.chan-phieu{display:grid;justify-content:stretch;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--bac)}
+.chan-phieu .loi:empty{display:none}
+.chan-phieu .nut.chinh{width:100%;min-height:50px;border-radius:12px;font-size:17px;background:var(--xanh);border-color:var(--xanh);transition:background-color .2s}
+.chan-phieu .nut.chinh:hover{background:var(--xanh-dam)}
 .loi{color:var(--do);font-weight:700}
+
+.tiep{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border:1px solid var(--bac);border-left:4px solid var(--xanh);border-radius:12px;padding:10px 12px;margin:0 0 10px}
+.tiep > span:first-child{flex:1 1 240px}
+.tiep .gian{display:none}
+.tiep .nut{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+/* nhà trong dải Tiếp tục: chữ mực có chấm màu nhà (chữ trắng trên màu Yin-Yang Kois dưới mức AA) */
+.tiep .nha{background:none;color:var(--muc);padding:0;font:700 15px/1.25 var(--sans);gap:6px;white-space:normal}
+.tiep .nha::before{width:8px;height:8px;background:var(--m);flex:none}
+
+/* laptop: mái vòm thành cột trái đứng yên, phần vào app bên phải */
+@media (min-width:960px){
+  body{display:grid;grid-template-columns:minmax(380px,40%) 1fr;min-height:100vh}
+  .mai{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:40px 36px}
+  .logo{width:120px;height:128px;margin-bottom:12px}
+  .ten-clb{font-size:15px}
+  .mai h1{font-size:42px;margin:6px 0}
+  #ten-combo{font-size:16px}
+  /* cỡ chữ câu chuyện co theo bề rộng cột trái để ba chặng luôn trên một dòng khi cửa sổ hẹp (960–1100 px) */
+  .mai{container-type:inline-size}
+  .chuyen{max-width:420px;margin-top:26px;font-size:16px;font-size:min(16px,4.2cqi);gap:10px}
+  .vom{top:auto;bottom:0;height:calc(50% + 200px)}
+  .vao{width:100%;padding:36px 40px 48px}
+  /* sáu mascot dưới mái vòm, chỉ trên laptop (điện thoại đã thấy mascot ở lưới chọn nhà) */
+  .sau-nha{display:flex;justify-content:center;gap:10px;margin:22px 0 0;padding:0;list-style:none}
+  .sau-nha img{display:block;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.92);padding:3px;animation:len .5s cubic-bezier(.3,1.5,.5,1) both}
+  .sau-nha li:nth-child(1) img{animation-delay:1.8s}.sau-nha li:nth-child(2) img{animation-delay:1.88s}.sau-nha li:nth-child(3) img{animation-delay:1.96s}
+  .sau-nha li:nth-child(4) img{animation-delay:2.04s}.sau-nha li:nth-child(5) img{animation-delay:2.12s}.sau-nha li:nth-child(6) img{animation-delay:2.2s}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .vom .ve{stroke-dashoffset:0}
+  .chuyen .chang{opacity:1}.chuyen .noi{transform:none}
+}
+@media (max-width:374px){.chon-vai button{font-size:14.5px;padding-left:4px;padding-right:4px}}
 </style>
 </head>
 <body>
-<div class="dau-app"><b>CLB Ngoại khoa Trưng Vương</b><span class="gian"></span><span id="ten-combo" class="nho-sang"></span></div>
+<header class="mai">
+  <svg class="vom" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <defs><mask id="ve-vom" maskUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120"><path class="ve" pathLength="1" d="M0 100C6-28 94-28 100 100"/></mask></defs>
+    <path class="soi" d="M0 100C6-28 94-28 100 100" mask="url(#ve-vom)" vector-effect="non-scaling-stroke"/>
+  </svg>
+  <img class="logo" src="tai_nguyen/logo_trang.webp" width="240" height="256" alt="">
+  <p class="ten-clb">CLB Ngoại khoa Trưng Vương</p>
+  <h1>Vào&nbsp;app sinh&nbsp;hoạt</h1>
+  <span id="ten-combo" class="nho-sang"></span>
+  <p class="chuyen"><span class="an-chu">Đón Nhận – Trưởng thành – Trao lại</span><span class="chang" aria-hidden="true">Đón Nhận</span><span class="noi" aria-hidden="true"></span><span class="chang" aria-hidden="true">Trưởng thành</span><span class="noi" aria-hidden="true"></span><span class="chang" aria-hidden="true">Trao lại</span></p>
+  <ul class="sau-nha" aria-hidden="true">
+    <li><img src="tai_nguyen/nha/seiryu.webp" width="112" height="112" alt="" loading="lazy"></li>
+    <li><img src="tai_nguyen/nha/suzaku.webp" width="112" height="112" alt="" loading="lazy"></li>
+    <li><img src="tai_nguyen/nha/byakko.webp" width="112" height="112" alt="" loading="lazy"></li>
+    <li><img src="tai_nguyen/nha/genbu.webp" width="112" height="112" alt="" loading="lazy"></li>
+    <li><img src="tai_nguyen/nha/kirin.webp" width="112" height="112" alt="" loading="lazy"></li>
+    <li><img src="tai_nguyen/nha/yyk.webp" width="112" height="112" alt="" loading="lazy"></li>
+  </ul>
+</header>
 <main class="vao">
-  <h1>Vào app sinh hoạt</h1>
   <p class="goi-y" id="dem-may">Đang kết nối máy chủ…</p>
   <div id="tiep-tuc"></div>
-  <div class="chon-vai">
-    <button data-vai="nha" class="dang">Máy của nhà</button>
-    <button data-vai="bcv">Ban cố vấn</button>
-    <button data-vai="chieu">Màn chiếu</button>
+  <div class="chon-vai" role="group" aria-label="Máy này vào với vai">
+    <button data-vai="nha" class="dang">Máy của&nbsp;nhà</button>
+    <button data-vai="bcv">Ban cố&nbsp;vấn</button>
+    <button data-vai="chieu">Màn&nbsp;chiếu</button>
   </div>
 
   <section id="f-nha" class="khung">
-    <h2 style="margin-top:0">1. Chọn nhà</h2>
+    <h2>1. Chọn nhà</h2>
     <div class="luoi-nha"></div>
     <h2>2. Chọn máy</h2>
     <p class="goi-y">Mỗi nhà tối đa 3 máy, mỗi máy một vai. Ô mờ là máy đã có người dùng.</p>
     <div class="luoi-may"></div>
     <div class="hang">
-      <label>Mã vào (xem trên màn chiếu)<input id="ma-vao" inputmode="numeric" maxlength="4" autocomplete="off"></label>
-      <label>Tên người giữ máy (không bắt buộc)<input id="ten-nha" maxlength="40" autocomplete="off"></label>
+      <label>Mã vào <small>(xem trên màn&nbsp;chiếu)</small><input id="ma-vao" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+      <label>Tên người giữ máy <small>(không bắt buộc)</small><input id="ten-nha" maxlength="40" autocomplete="off"></label>
     </div>
     <div class="chan-phieu"><span class="loi" id="loi-nha"></span><button class="nut chinh" id="vao-nha">Vào app</button></div>
   </section>
@@ -54,7 +177,7 @@
   <section id="f-bcv" class="khung" hidden>
     <div class="hang">
       <label>Mã PIN Ban cố vấn<input id="pin-bcv" inputmode="numeric" type="password" autocomplete="off"></label>
-      <label>Tên hiển thị (ví dụ: anh Long)<input id="ten-bcv" maxlength="40" autocomplete="off"></label>
+      <label>Tên hiển thị <small>(ví dụ: anh&nbsp;Long)</small><input id="ten-bcv" maxlength="40" autocomplete="off"></label>
     </div>
     <div class="chan-phieu"><span class="loi" id="loi-bcv"></span><button class="nut chinh" id="vao-bcv">Vào màn hình Ban cố vấn</button></div>
   </section>
@@ -137,6 +260,42 @@ $('#tiep-tuc').addEventListener('click', async e => {
 });
 taiTin().then(tiepTuc);
 setInterval(taiTin, 5000);
+</script>
+<script>
+/* Trang trí, không đổi luồng vào app (10/12/2026): chạy sau các xử lý ở trên.
+   Vừa chọn nhà thì mascot nảy một lần (lưới vẽ lại mỗi 5 giây nên chỉ bật lớp vua-chon trong chốc lát) và khung lấy màu nhà;
+   nút vai báo aria-pressed cho trình đọc màn hình; dòng đếm máy không xuống hàng giữa "màn chiếu", "Ban cố vấn"
+   (chỉ thay dấu cách bằng dấu cách không ngắt) và chuyển chữ đỏ khi chưa kết nối được máy chủ. */
+(() => {
+  const luoi = document.querySelector('.luoi-nha'), khung = document.getElementById('f-nha');
+  let hen = 0;
+  luoi.addEventListener('click', e => {
+    const b = e.target.closest('button') && luoi.querySelector('button.chon');
+    if (!b) return;
+    khung.style.setProperty('--nha', b.style.getPropertyValue('--m'));
+    luoi.classList.add('vua-chon'); clearTimeout(hen); hen = setTimeout(() => luoi.classList.remove('vua-chon'), 700);
+  });
+  const nutVai = document.querySelectorAll('.chon-vai button');
+  const bao = () => nutVai.forEach(x => x.setAttribute('aria-pressed', x.classList.contains('dang')));
+  nutVai.forEach(x => x.addEventListener('click', bao)); bao();
+  const dem = document.getElementById('dem-may');
+  const giu = () => {
+    const c = dem.textContent, m = c.replace(/màn chiếu/g, 'màn\u00a0chiếu').replace(/Ban cố vấn/g, 'Ban\u00a0cố\u00a0vấn');
+    if (m !== c) dem.textContent = m;
+    dem.classList.toggle('mat-noi', m.includes('Chưa kết nối được máy chủ'));
+  };
+  new MutationObserver(giu).observe(dem, {childList: true, characterData: true, subtree: true});
+  giu();
+  /* chữ do script chính vẽ lại (dải Tiếp tục, ô máy, ô nhà, câu báo lỗi): giữ cụm từ không xuống hàng giữa chừng;
+     chỉ đổi dấu cách trong nút chữ, không theo dõi characterData nên không tự gọi lại */
+  const CUM = /(màn|Màn) chiếu|Ban cố vấn|trình bày|tra cứu|Thư ký|đã vào/g;
+  const giuCum = el => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n;
+    while ((n = w.nextNode())) { const m = n.data.replace(CUM, x => x.replace(/ /g, '\u00a0')); if (m !== n.data) n.data = m; } };
+  [...['tiep-tuc', 'loi-nha', 'loi-bcv', 'loi-chieu'].map(id => document.getElementById(id)), luoi, document.querySelector('.luoi-may')]
+    .forEach(el => { new MutationObserver(() => giuCum(el)).observe(el, {childList: true, subtree: true}); giuCum(el); });
+  /* bấm Back từ nha.html, bcv.html: trình duyệt khôi phục trang cũ trong bộ nhớ (thiếu dải Tiếp tục), tải lại cho đúng */
+  addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
+})();
 </script>
 </body>
 </html>
