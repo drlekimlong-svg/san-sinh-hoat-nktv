@@ -71,6 +71,15 @@
 .mc-pc td{vertical-align:middle}
 .mc-ss td,.mc-ss th{text-align:center}.mc-ss td:first-child,.mc-ss th:first-child{text-align:left}
 .mc-ph p{margin:4px 0}
+.tc-khung .nut{min-height:44px}
+.tc-ds td{vertical-align:top}.tc-ds [lang=en]{margin-top:6px}
+.buoc-ds button.di-tab{display:block;text-align:center;background:#fff;border-color:var(--xanh);color:var(--xanh);min-height:44px}
+@media (max-width:600px){
+  .tc-ds,.tc-ds tbody,.tc-ds tr,.tc-ds td{display:block}
+  .tc-ds tr{border:1.5px solid var(--vien);border-radius:10px;margin-bottom:10px;overflow:hidden}
+  .tc-ds td{border:0;padding:8px 12px}.tc-ds td+td{padding-top:0}
+  .dau-app{position:static}.tab{top:0}   /* đầu trang xuống ba dòng trên điện thoại từng che thanh mục khi cuộn */
+}
 </style>
 </head>
 <body>
@@ -96,7 +105,7 @@ const TAB = [['dk', 'Điều khiển'], ['the', 'Thẻ dữ kiện'], ['nha', 'C
 const PHAN = [['ho-so', 'Hồ sơ'], ['van-de', 'Vấn đề'], ['tra-cuu', 'Tra cứu'], ['the', 'Thẻ dữ kiện'], ['nhan-dinh', 'Nhận định'], ['tieng-anh', 'Tiếng Anh'], ['bai-mau', 'Bài mẫu tiếng Anh'],
   ['bieu-quyet', 'Biểu quyết'], ['hang-doi', 'Hàng đợi câu hỏi'], ['tinh-huong', 'Tình huống'], ['mini-cex', 'Mini-CEX'], ['thong-ke', 'Thống kê'], ['mot-phut', 'Phiếu một phút']];
 /* mục Tiếng Anh và ô “Bài mẫu tiếng Anh” chỉ có khi tệp nội dung có ô gõ, bốc thăm hay bài mẫu tách riêng (Combo 01 không có) */
-const coTA = () => !!(D && ((D.nd.tieng_anh.o_nhap || []).length || D.nd.tieng_anh.boc_tham || D.nd.tieng_anh_bai_mau));
+const coTA = () => !!(D && ((D.nd.tieng_anh.o_nhap || []).length || D.nd.tieng_anh.boc_tham || D.nd.tieng_anh_bai_mau || (D.nd.ta_cau && D.ta_cau)));
 /* tình huống chung buổi 3 (30/11/2026): chỉ có khi tệp nội dung có khối tinh_huong */
 const TH = () => ((D && D.nd.tinh_huong) || {}).ds || [];
 /* Mini-CEX buổi 3 (07/12/2026): chỉ có khi tệp nội dung có khối mini_cex */
@@ -197,7 +206,7 @@ VE.dk = () => {
   return `${dkThanh}<div class="luoi2 ${khoa ? 'khoa-dk' : ''}">
     <div class="khung trang"><h2 style="margin-top:0">Bước của buổi</h2>
       <div class="ngang" style="margin-bottom:8px">${Object.keys(D.nd.buoc).map(x => `<button class="nut nho ${x === b ? 'dang' : ''}" data-buoi="${x}" ${kh}>Buổi ${x}</button>`).join('')}</div>
-      <div class="buoc-ds">${D.nd.buoc[b].map(x => `<button data-buoc="${x.id}" class="${x.id === p.buoc ? 'dang' : ''}" ${kh}><small>${gio(x.bd)}–${gio(x.kt)}</small>${esc(x.ten)}</button>`).join('')}</div>
+      <div class="buoc-ds">${D.nd.buoc[b].map(x => `<button data-buoc="${x.id}" class="${x.id === p.buoc ? 'dang' : ''}" ${kh}><small>${gio(x.bd)}–${gio(x.kt)}</small>${esc(x.ten)}</button>${x.id === p.buoc && x.ta_cau && coTA() ? '<button class="di-tab" data-tab-di="ta">Mở mục Tiếng Anh để bốc câu</button>' : ''}`).join('')}</div>
       <p class="goi-y">Bấm một bước: các nhà thấy đúng phần của bước đó, đồng hồ chung đặt sẵn thời lượng (chưa chạy). Bấm lại bước đang chạy thì app hỏi trước khi đặt lại đồng hồ.</p></div>
     <div>
       <div class="khung trang"><h2 style="margin-top:0">Đồng hồ chung</h2>
@@ -338,15 +347,38 @@ VE.diem = () => {
 };
 
 /* ---------------- tiếng Anh (mức 2, 3) ---------------- */
+/* tiếng Anh buổi 3, nói một câu (10/12/2026): bốc câu từng lượt thay hộp thăm giấy; màn chiếu hiện câu tiếng Việt,
+   câu mẫu và từ khóa chỉ trên máy Ban cố vấn cho tới khi bấm “Hiện câu mẫu” */
+const veTaCau = () => {
+  const T = D.nd.ta_cau, S = D.ta_cau;
+  if (!T || !S) return '';
+  const dk = D.phien.dk, kh = dk && dk.mid !== D.toi.mid ? 'disabled' : '';
+  const tim = ma => T.luot.flatMap(g => g.tham).find(t => t.ma === ma);
+  const XEM = [['cau', 'Câu đang chiếu'], ['bang', 'Các câu đã ra'], ['', 'Tắt bảng']];
+  return `<div class="khung trang th-dk tc-khung"><h2 style="margin-top:0">Buổi 3 · Nói một câu tiếng Anh</h2>
+    <p class="goi-y">${esc(T.cach_lam || '')}</p>
+    ${kh ? `<p class="goi-y">${esc(dk.ten)} đang giữ quyền điều khiển; nút bốc câu và bảng chiếu trên máy này bị khóa.</p><div class="ngang"><button class="nut nho" data-nhan-dk>Nhận quyền điều khiển</button></div>` : ''}
+    <h3>Bảng trên màn chiếu</h3><div class="ngang">${XEM.map(([x, ten]) => `<button class="nut nho ${(S.xem || '') === x ? 'dang' : ''}" data-tc-xem="${x}" ${kh}>${ten}</button>`).join('')}</div>
+    <table class="bang th-ds tc-ds" style="margin-top:12px">${T.luot.map((g, j) => {
+      const k = String(j + 1), t = tim(S.rut[k]), dang = S.dang === k, hien = S.hien.includes(k);
+      return `<tr class="${dang ? 'dang' : ''}"><td><b>Lượt ${k} · ${esc(g.ten)}</b>${dang && S.xem === 'cau' ? '<div class="goi-y"><b>đang chiếu</b></div>' : ''}</td>
+        <td>${t ? `<div><b>${esc(t.ma)}</b> ${esc(t.viet)}</div><div lang="en"><b>Câu mẫu:</b> ${esc(t.mau)}</div>${t.tu_khoa ? `<div class="goi-y">Từ khóa: ${esc(t.tu_khoa)}</div>` : ''}` : '<span class="goi-y">chưa bốc</span>'}</td>
+        <td><div class="ngang">${t ? `<button class="nut nho ${dang && S.xem === 'cau' ? '' : 'chinh'}" data-tc-luot="${k}" ${kh}>Chiếu câu này</button>
+          ${dang ? `<button class="nut nho ${hien ? '' : 'chinh'}" data-tc-mau="${hien ? 0 : 1}" ${kh}>${hien ? 'Ẩn câu mẫu' : 'Hiện câu mẫu'}</button>` : ''}
+          ${g.tham.length > 1 ? `<button class="nut nho" data-tc-luot="${k}" data-tc-lai="1" ${kh}>Bốc lại</button>` : ''}` : `<button class="nut nho chinh" data-tc-luot="${k}" ${kh}>Bốc câu</button>`}</div></td></tr>`;
+    }).join('')}</table>
+    ${Object.keys(S.rut).length ? `<div class="ngang" style="margin-top:10px"><button class="nut nho" data-tc-xoa ${kh}>Xóa các câu đã bốc</button><span class="goi-y">Dùng sau khi chạy thử, trước giờ sinh hoạt.</span></div>` : ''}</div>`;
+};
 VE.ta = () => {
   const ta = D.nd.tieng_anh, bm = D.nd.tieng_anh_bai_mau, boc = D.boc_tham_ta, moBm = D.phien.mo.includes('bai-mau');
   const thamKhao = (D.nd.ban_bcv || {}).tieng_anh_tham_khao || [];
-  return `<div class="khung trang"><h2 style="margin-top:0">Tiếng Anh${ta.muc ? ' · mức ' + esc(ta.muc) : ''}</h2>
+  const coCu = ta.ghi_chu || ta.boc_tham || bm;   // combo chỉ có phần nói một câu (buổi 3) thì không vẽ khung tiếng Anh buổi 1 trống
+  return veTaCau() + (coCu ? `<div class="khung trang"><h2 style="margin-top:0">Tiếng Anh${ta.muc ? ' · mức ' + esc(ta.muc) : ''}</h2>
       ${ta.ghi_chu ? `<p class="goi-y">${esc(ta.ghi_chu)}</p>` : ''}
       ${ta.boc_tham ? `<div class="ngang"><button class="nut chinh" data-boc-ta>Bốc thăm ${esc(ta.boc_tham)} nhà trình</button>
         ${boc ? `<span>Thứ tự trình: ${boc.ds.map((id, k) => `${k + 1}. ${chip(N(id))}`).join(' ')}</span>` : '<span class="goi-y">Chưa bốc thăm. Màn chiếu hiện kết quả ngay (phím T mở lại).</span>'}</div>` : ''}
       ${bm ? `<div class="ngang" style="margin-top:8px"><b>Bài mẫu: ${moBm ? 'đang mở trên máy nhà và màn chiếu' : 'chưa mở'}</b>
-        <button class="nut ${moBm ? '' : 'chinh'}" data-mo-bm="${moBm ? '0' : '1'}">${moBm ? 'Khóa bài mẫu' : 'Mở bài mẫu'}</button>${bm.gio_mo ? `<span class="goi-y">Kế hoạch: mở lúc ${esc(bm.gio_mo)}</span>` : ''}</div>` : ''}</div>
+        <button class="nut ${moBm ? '' : 'chinh'}" data-mo-bm="${moBm ? '0' : '1'}">${moBm ? 'Khóa bài mẫu' : 'Mở bài mẫu'}</button>${bm.gio_mo ? `<span class="goi-y">Kế hoạch: mở lúc ${esc(bm.gio_mo)}</span>` : ''}</div>` : ''}</div>` : '') + `
     ${(ta.o_nhap || []).length ? `<div class="luoi2">${D.nd.nha.map(n => `<div class="khung trang"><h2 style="margin-top:0">${chip(n, 'lon')} ${D.nha[n.id].tieng_anh.gui ? `<span class="tt dat">gửi ${hhmm(D.nha[n.id].tieng_anh.gui)}</span>` : ''}</h2>
         ${veTaNha(n.id)}
         ${nhapO('nxta_' + n.id, 'Nhận xét gửi nhà (1 điểm tốt, 1 điểm cần sửa)', 'textarea')}
@@ -590,7 +622,8 @@ $('#noi-dung').addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return;
   const ds = b.dataset;
   try {
-    if (ds.nhanDk !== undefined) {
+    if (ds.tabDi) { tab = ds.tabDi; veTab(); veNoiDung(); scrollTo(0, 0); const t_ = $('#tab .dang'); if (t_) t_.scrollIntoView({inline: 'center', block: 'nearest'}); }
+    else if (ds.nhanDk !== undefined) {
       const dk = D.phien.dk;
       if (confirm(`Nhận quyền điều khiển${dk ? ' từ ' + dk.ten : ''}? Máy kia sẽ bị khóa nút bước, đồng hồ, slide.`)) { await lenh('nhan_dk'); bao('Máy này đang giữ quyền điều khiển', 'tot'); }
     }
@@ -701,6 +734,20 @@ $('#noi-dung').addEventListener('click', async e => {
         }
         if (trung && trung === ds_.length) throw new Error('Máy Ban cố vấn khác đã cộng điểm thưởng này rồi, máy này không cộng thêm.');
       });
+    }
+    else if (ds.tcLuot) {   // bốc câu, bốc lại, chiếu lại câu của một lượt tiếng Anh buổi 3
+      if (ds.tcLai && !confirm(`Bốc câu khác cho lượt ${ds.tcLuot}? Câu đang có sẽ được thay.`)) return;
+      if (!batDauGui('tc')) return;
+      try { await lenh('ta_cau', {luot: +ds.tcLuot, lai: !!ds.tcLai}); } finally { dangGui.delete('tc'); }
+    }
+    else if (ds.tcXoa !== undefined) {
+      if (!confirm('Xóa mọi câu tiếng Anh đã bốc? Điểm và dữ liệu khác giữ nguyên.')) return;
+      if (!batDauGui('tc')) return;
+      try { await lenh('ta_cau', {xoa: true}); } finally { dangGui.delete('tc'); }
+    }
+    else if (ds.tcMau !== undefined || ds.tcXem !== undefined) {
+      if (!batDauGui('tc')) return;
+      try { await lenh('ta_cau', ds.tcMau !== undefined ? {mau: ds.tcMau === '1'} : {xem: ds.tcXem || null}); } finally { dangGui.delete('tc'); }
     }
     else if (ds.thKhoa !== undefined) { await lenh('tinh_huong', {khoa: ds.thKhoa === '1'}); }
     else if (ds.thXem !== undefined) { await lenh('tinh_huong', {xem: ds.thXem || null}); }

@@ -128,6 +128,23 @@ css.textContent = `
 #mc-bang .mc-o b{display:block;font-size:18px;color:var(--xanh,#1D5C42)}
 #mc-bang .loi{color:#A33A3A;font-size:22px;line-height:1.3;margin:0;padding-left:28px}
 #mc-bang .ghi{color:var(--mo,#4A524D);font-size:19px}
+#tc-bang{position:absolute;inset:0;z-index:15;background:var(--nen,#DCE2E8);padding:26px 60px 22px;display:none;flex-direction:column;gap:16px;font-family:"Segoe UI",sans-serif;color:var(--muc,#17231E)}
+#tc-bang.mo{display:flex}
+#tc-bang .dau{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+#tc-bang .kicker{color:var(--xanh,#1D5C42);font:700 20px "Segoe UI"}
+#tc-bang h1{color:var(--navy,#16324F);border-bottom:4px solid var(--xanh,#1D5C42);margin:2px 0 0;font-size:40px;line-height:1.15;padding-bottom:6px}
+#tc-bang .nut{background:#fff;color:var(--navy,#16324F);border:1.5px solid var(--navy,#16324F)}
+#tc-bang .than{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:22px;font-size:54px}
+#tc-bang .tc-viet{background:#fff;border:1.5px solid var(--vien,#C2CAD2);border-left:12px solid var(--navy,#16324F);border-radius:14px;padding:28px 40px;font-size:1em;line-height:1.35;font-weight:600}
+#tc-bang .tc-mau{background:#fff;border:1.5px solid var(--vien,#C2CAD2);border-left:12px solid var(--xanh,#1D5C42);border-radius:14px;padding:22px 40px;font-size:.8em;line-height:1.35}
+#tc-bang .tc-viet b,#tc-bang .tc-mau b{display:block;font-size:20px;color:var(--xanh,#1D5C42);margin-bottom:6px}
+#tc-bang table{border-collapse:separate;border-spacing:0;width:100%;background:#fff;border:1.5px solid var(--vien,#C2CAD2);border-radius:10px;overflow:hidden;line-height:1.3}
+#tc-bang td{padding:8px 16px;border-bottom:1px solid var(--vien,#C2CAD2);vertical-align:top}
+#tc-bang tr:last-child td{border-bottom:0}
+#tc-bang td:first-child{width:1%;white-space:nowrap;font-size:21px;font-weight:700;color:var(--navy,#16324F)}
+#tc-bang .en{font-size:27px}
+#tc-bang .vi{font-size:19px;color:var(--mo,#4A524D)}
+#tc-bang .ghi{color:var(--mo,#4A524D);font-size:21px}
 `;
 document.head.append(css);
 const tb = document.createElement('div'); tb.id = 'tb-song'; document.body.append(tb);
@@ -455,12 +472,51 @@ function veDhMC() {
 }
 mcEl.addEventListener('click', e => { if (e.target.closest('.mc-an')) { mcAn = true; mcEl.classList.remove('mo'); } });
 
+/* ---------------- tiếng Anh buổi 3, nói một câu (10/12/2026) ----------------
+   Thay hộp thăm giấy: Ban cố vấn bấm “Bốc câu” trên máy của mình, máy chủ chọn câu của lượt, màn chiếu hiện câu tiếng Việt;
+   câu mẫu chỉ hiện khi Ban cố vấn bấm. Esc ẩn tạm trên laptop tới lần Ban cố vấn đổi câu hay bảng. */
+let tcAn = false, tcKy = null;
+const tcEl = document.createElement('div'); tcEl.id = 'tc-bang'; tcEl.setAttribute('aria-label', 'Tiếng Anh nói một câu');
+(document.getElementById('san') || document.body).append(tcEl);
+const tcMo = () => !!(D && D.ta_cau && D.ta_cau.xem && !tcAn);
+function veTC() {
+  const T = D && D.ta_cau;
+  if (!T) return;
+  const g = T.ds.find(x => String(x.so) === T.dang), ky = [T.xem, T.dang, g && g.ma, !!(g && g.mau), T.lan].join('|');
+  if (ky !== tcKy) { tcKy = ky; tcAn = false; }
+  tcEl.classList.toggle('mo', tcMo());
+  if (!tcMo()) return;
+  let kicker = 'Tiếng Anh · nói một câu', tieu, than;
+  if (T.xem === 'bang') {
+    const ds = T.ds.filter(x => x.viet);
+    tieu = 'Các câu đã ra · cả CLB đọc lại';
+    than = ds.length ? `<table>${ds.map(x => `<tr><td>Lượt ${x.so} · ${esc(x.ten)}</td><td><div class="en" lang="en">${x.mau ? esc(x.mau) : '<span class="ghi">chưa hiện câu mẫu</span>'}</div><div class="vi">${esc(x.viet)}</div></td></tr>`).join('')}</table>`
+      : '<p class="ghi">Chưa bốc câu nào.</p>';
+  } else if (g && g.viet) {
+    kicker += ` · lượt ${g.so} · ${esc(g.ten)}`;
+    tieu = 'Nói câu này bằng tiếng Anh';
+    than = `<div class="tc-viet"><b>Tiếng Việt</b>${esc(g.viet)}</div>` +
+      (g.mau ? `<div class="tc-mau" lang="en"><b>Câu mẫu</b>${esc(g.mau)}</div>` : (T.nhac ? `<p class="ghi">${esc(T.nhac)}</p>` : ''));
+  } else { tieu = 'Nói câu này bằng tiếng Anh'; than = '<p class="ghi">Ban cố vấn chưa bốc câu.</p>'; }
+  tcEl.innerHTML = `<div class="dau"><div><div class="kicker">${kicker}</div><h1>${tieu}</h1></div><button class="nut nho tc-an">Ẩn · Esc</button></div><div class="than">${than}</div>`;
+  /* câu dài: thu cỡ chữ tới khi vừa khung, nhỏ nhất 30 px */
+  const th = $('.than', tcEl);
+  if (T.xem !== 'bang') for (let c = 54; c > 30 && th.scrollHeight > th.clientHeight + 1; c -= 2) th.style.fontSize = c - 2 + 'px';
+}
+tcEl.addEventListener('click', e => { if (e.target.closest('.tc-an')) { tcAn = true; tcEl.classList.remove('mo'); } });
+
 /* bắt phím trước bản trình chiếu: khi một bảng đang mở, chặn phím chuyển slide (trừ F toàn màn hình) */
 addEventListener('keydown', e => {
   if (!token || !D || e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.target instanceof Element && e.target.closest('input,textarea,select')) return;
   const k = e.key;
-  if (mcMo()) {   // bảng Mini-CEX nằm trên cùng: Esc ẩn tạm, các phím khác không chuyển slide
+  if (tcMo()) {   // bảng câu tiếng Anh nằm trên cùng (gắn sau bảng Mini-CEX): Esc ẩn tạm, các phím khác không chuyển slide
+    if (k === 'f' || k === 'F') return;
+    if (k === 'Escape') { tcAn = true; tcEl.classList.remove('mo'); }
+    e.preventDefault(); e.stopImmediatePropagation();
+    return;
+  }
+  if (mcMo()) {   // bảng Mini-CEX: Esc ẩn tạm, các phím khác không chuyển slide
     if (k === 'f' || k === 'F') return;
     if (k === 'Escape') { mcAn = true; mcEl.classList.remove('mo'); }
     e.preventDefault(); e.stopImmediatePropagation();
@@ -496,7 +552,7 @@ function veTatCa() {
   if (phienLuc !== undefined && D.phien.tao_luc !== phienLuc) { location.replace('chieu.html?t=' + encodeURIComponent(token) + '#1'); return; }
   phienLuc = D.phien.tao_luc;
   document.body.classList.add('song');
-  veBia(); veKetNoi(); ve2a(); veNhiet(); veThe(); veBQ(); veHD(); veTN(); veMotPhut(); veDiem(); veLich(); vePhieuNha(); veCS(); veTA(); veTH(); veMC();
+  veBia(); veKetNoi(); ve2a(); veNhiet(); veThe(); veBQ(); veHD(); veTN(); veMotPhut(); veDiem(); veLich(); vePhieuNha(); veCS(); veTA(); veTH(); veMC(); veTC();
   const tg = $('#tro-giup table');
   if (coTA() && tg && tg.rows.length && !$('.ta-phim', tg)) tg.rows[tg.rows.length - 1].insertAdjacentHTML('beforebegin', '<tr class="ta-phim"><td><kbd>T</kbd></td><td>Tiếng Anh: thứ tự bốc thăm nhà trình và bài mẫu (khi Ban cố vấn đã mở). Bốc thăm mới thì bảng tự mở. <kbd>Esc</kbd> đóng</td></tr>');
   const t = D.phien.thong_bao;
