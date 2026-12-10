@@ -556,8 +556,9 @@ VE.may = () => {
   const o = m => `<span class="may-o"><span class="cham ${m.online ? 'on' : ''}"></span>${m.vai === 'nha' ? 'Máy ' + m.so : m.vai === 'bcv' ? 'Ban cố vấn' : 'Màn chiếu'}${m.ten ? ' · ' + esc(m.ten) : ''} <span class="goi-y">từ ${hhmm(m.luc)}</span>${m.mid === D.toi.mid ? ' <b>(máy này)</b>' : ` <button class="nut nho" data-gp="${m.mid}">Giải phóng</button>`}</span>`;
   return `<div class="khung trang"><h2 style="margin-top:0">${tong}/${gh.tong} máy trong app</h2>
       <p>Nhà ${dem.nha}/${D.nd.nha.length * gh.moi_nha} · Ban cố vấn ${dem.bcv}/${gh.bcv} · màn chiếu ${dem.chieu}/${gh.chieu}</p>
-      <p class="goi-y">Router chịu khoảng 24–26 máy. Máy chủ là một máy trên router; nếu màn chiếu chạy ngay trên máy chủ thì không tốn thêm chỗ. Điện thoại khác bắt wifi CLB cũng chiếm chỗ của router dù không vào app, nên chỉ đưa mật khẩu wifi cho các máy được phân công. Đổi giới hạn trong cau_hinh.json rồi chạy lại máy chủ.</p></div>
-    ${D.nd.nha.map(n => `<div class="khung trang">${chip(n)} ${D.may.filter(m => m.vai === 'nha' && m.nha === n.id).sort((a, b) => a.so - b.so).map(o).join('') || '<span class="goi-y">chưa có máy</span>'}</div>`).join('')}
+      <p class="goi-y">Router chịu khoảng 24–26 máy. Máy chủ là một máy trên router; nếu màn chiếu chạy ngay trên máy chủ thì không tốn thêm chỗ. Điện thoại khác bắt wifi CLB cũng chiếm chỗ của router dù không vào app, nên chỉ đưa mật khẩu wifi cho các máy được phân công. Đổi giới hạn trong cau_hinh.json rồi chạy lại máy chủ.</p>
+      ${D.may_xem ? '<p class="goi-y">Máy&nbsp;xem: thành&nbsp;viên khác của&nbsp;nhà vào bằng mã&nbsp;xem của&nbsp;nhà (hiện ở đầu trang máy&nbsp;1–3 và dưới đây), chỉ xem, không gửi được gì, không tính vào số máy trong app. Nhà khác biết mã thì bấm Đổi mã&nbsp;xem: máy xem đang mở của nhà đó phải vào lại bằng mã mới.</p>' : ''}</div>
+    ${D.nd.nha.map(n => `<div class="khung trang">${chip(n)} ${D.may.filter(m => m.vai === 'nha' && m.nha === n.id).sort((a, b) => a.so - b.so).map(o).join('') || '<span class="goi-y">chưa có máy</span>'}${D.may_xem ? ` <span class="goi-y">· mã&nbsp;xem <b>${esc(D.may_xem[n.id] || '')}</b></span> <button class="nut nho" data-doi-xem="${n.id}">Đổi mã&nbsp;xem</button>` : ''}</div>`).join('')}
     <div class="khung trang"><b>Ban cố vấn và màn chiếu</b><div>${D.may.filter(m => m.vai !== 'nha').map(o).join('')}</div></div>`;
 };
 
@@ -766,6 +767,7 @@ $('#noi-dung').addEventListener('click', async e => {
     else if (ds.bq) { await lenh('bieu_quyet', JSON.parse(ds.bq)); }
     else if (ds.hd) { await lenh('hang_doi', {id: +ds.hd, tt: ds.tt}); }
     else if (ds.gp) { if (confirm('Giải phóng máy này? Máy đó phải vào lại app.')) await lenh('giai_phong', {mid: ds.gp}); }
+    else if (ds.doiXem) { if (confirm('Đổi mã xem của nhà này? Máy xem đang mở của nhà phải vào lại bằng mã mới hiện trên máy 1–3.')) await lenh('doi_ma_xem', {nha: ds.doiXem}); }
     else if (ds.phienMoi !== undefined) { await lenh('phien_moi', {xac_nhan: (nhap.xoa || '').trim()}); nhap.xoa = ''; bao('Đã bắt đầu phiên mới', 'tot'); }
     else if (ds.thoat !== undefined) { if (confirm('Thoát vai Ban cố vấn trên máy này?')) { await api('/api/ra', {token}); APP.boToken('bcv'); location.replace('./'); } }
   } catch (er) { bao(er.message, 'loi'); }

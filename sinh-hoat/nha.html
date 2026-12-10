@@ -43,6 +43,12 @@ html:has(.mc-chan){scroll-padding-bottom:96px}
 body:has(.mc-chan) .noi-dung{padding-bottom:0}
 body:has(.mc-chan) #bao-nhanh{bottom:96px}
 body:has(.mc-chan) #bao-nhanh:not(.hien){transform:translate(-50%,240px)}
+/* máy xem (10/12/2026): một dải báo chỉ xem; ẩn nút gửi, nút thêm/xóa dòng, khung soạn câu hỏi, xin thẻ; ô gõ chỉ đọc (khoaMayXem) */
+.dai-xem{display:none;background:var(--navy);color:#fff;text-align:center;padding:6px 12px;font-weight:700;font-size:14px}
+body.xem .dai-xem{display:block}
+body.xem #noi-dung [data-gui],body.xem #noi-dung .them-dong,body.xem #noi-dung [data-xoa]{display:none}
+body.xem #noi-dung .khung:has([data-nhap]){display:none}
+body.xem .bau:disabled{background:#fff}
 </style>
 </head>
 <body>
@@ -53,6 +59,7 @@ body:has(.mc-chan) #bao-nhanh:not(.hien){transform:translate(-50%,240px)}
   <span id="diem" class="diem-nha" title="Điểm của nhà"></span>
   <span class="cham-ket-noi" title="Kết nối máy chủ"></span>
 </header>
+<div class="dai-xem">Máy&nbsp;xem: theo&nbsp;dõi diễn&nbsp;tiến của&nbsp;nhà, không gửi được&nbsp;gì.</div>
 <div class="mat-ket-noi-bao">Mất kết nối máy chủ, đang thử lại. Nội dung đang gõ vẫn còn trên máy.</div>
 <div id="thong-bao" class="thong-bao" hidden></div>
 <nav id="tab" class="tab"></nav>
@@ -61,8 +68,12 @@ body:has(.mc-chan) #bao-nhanh:not(.hien){transform:translate(-50%,240px)}
 <script src="chung.js"></script>
 <script>
 const {$, $$, esc, chip, hhmm, fmt, api, bao} = APP;
-const token = APP.layToken('nha');
-if (!token) location.replace('./');
+/* nha.html?xem: máy xem của thành viên khác trong nhà, đọc góc nhìn chung của nhà bằng khóa lưu ở nktv_xem (trang vào app ghi) */
+const laXem = new URLSearchParams(location.search).has('xem');
+const XEM = laXem ? (() => { try { return JSON.parse(localStorage.getItem('nktv_xem')); } catch (e) { return null; } })() : null;
+const token = laXem ? null : APP.layToken('nha');
+if (laXem ? !(XEM && XEM.nha && XEM.k) : !token) location.replace('./');
+if (laXem) document.body.classList.add('xem');
 
 const TAB = [['ho-so', 'Hồ sơ', '1'], ['van-de', 'Vấn đề', '1'], ['tra-cuu', 'Tra cứu', '1'], ['the', 'Thẻ dữ kiện', '1'],
   ['nhan-dinh', 'Nhận định', '1'], ['tieng-anh', 'Tiếng Anh', '1'], ['bieu-quyet', 'Biểu quyết', '2'], ['hang-doi', 'Câu hỏi', '2'],
@@ -370,6 +381,7 @@ VE['mini-cex'] = () => {
 VE['mot-phut'] = () => {
   const x = nhap.mot_phut || {};
   if (!(D.phien.mo || []).includes('mot-phut')) return khoa(chuKhoa('mot-phut', 'Phiếu một phút mở cuối buổi 2.'));
+  if (laXem) return `<div class="khoa-tab"><b>Máy xem không gửi phiếu</b>Mỗi bạn gửi phiếu một phút trên máy 1–3 của nhà. Nhà đã gửi ${D.mot_phut} phiếu.</div>`;
   return `<div class="khung trang"><h2 style="margin-top:0">Phiếu câu hỏi một phút</h2>
     <p class="goi-y">Mỗi bạn một phiếu, gửi xong chuyển máy cho bạn kế tiếp. Nhà đã gửi ${D.mot_phut} phiếu.</p>
     <label>Điều quan trọng nhất em học được là gì?<textarea data-nhap="mot_phut" data-f="hoc" data-luu="mp.hoc" rows="3">${esc(x.hoc)}</textarea></label>
@@ -379,7 +391,7 @@ VE['mot-phut'] = () => {
 };
 VE['nhan-xet'] = () => {
   const n = D.du_lieu, d = D.diem;
-  const cho = !(D.phien.mo || []).length ? `<div class="khung" style="text-align:center"><h2 style="margin-top:0">Chờ Ban cố vấn mở bước đầu tiên</h2><p class="goi-y">Máy ${D.toi.so} giữ vai ${VAI[D.toi.so] || ''}. Khi Ban cố vấn chuyển bước, máy tự mở phần cần làm.</p></div>` : '';
+  const cho = !(D.phien.mo || []).length ? `<div class="khung" style="text-align:center"><h2 style="margin-top:0">Chờ Ban cố vấn mở bước đầu tiên</h2><p class="goi-y">${laXem ? 'Máy&nbsp;xem theo&nbsp;dõi phần nhà đang&nbsp;làm.' : `Máy ${D.toi.so} giữ vai ${VAI[D.toi.so] || ''}.`} Khi Ban cố vấn chuyển bước, máy tự mở phần cần làm.</p></div>` : '';
   return `${cho}<div class="khung trang"><h2 style="margin-top:0">Điểm của nhà: ${fmt(d.tong, 1)}</h2>
       <table class="bang diem-bang"><tr><td>Câu hỏi đạt</td><td>${d.cau_hoi}</td></tr><tr><td>DOI mở được</td><td>${d.doi}</td></tr>
       <tr><td>Phản biện có căn cứ</td><td>${d.phan_bien}</td></tr><tr><td>Trắc nghiệm (thang 10)</td><td>${fmt(d.trac_nghiem, 1)}</td></tr>
@@ -391,7 +403,10 @@ VE['nhan-xet'] = () => {
 };
 
 /* ---------------- vẽ ---------------- */
-const dangGo = () => { const a = document.activeElement; return a && $('#noi-dung').contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName); };
+const dangGo = () => { const a = document.activeElement; return !laXem && a && $('#noi-dung').contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName); };
+/* máy xem: ô gõ chỉ đọc, nút và ô chọn tắt (nút gửi đã ẩn bằng CSS); bấm dòng hồ sơ, từ tiếng Anh, ô gập vẫn được */
+const khoaMayXem = () => $$('input,textarea,select,button', $('#noi-dung')).forEach(e => {
+  if (e.matches('textarea,input:not([type=checkbox]):not([type=radio])')) e.readOnly = true; else e.disabled = true; });
 function moDuoc(id) { return id === 'nhan-xet' || (D.phien.mo || []).includes(id); }
 let buocTruoc = null;
 function veTab() {
@@ -409,6 +424,7 @@ function veTab() {
 function veNoiDung() {
   const cuon = scrollY, mo = $$('#noi-dung details[open]>summary').map(s => s.textContent);   // giữ ô gập đang mở khi vẽ lại (07/12/2026)
   $('#noi-dung').innerHTML = (VE[tab] || (() => ''))();
+  if (laXem) khoaMayXem();
   $$('#noi-dung details>summary').forEach(s => { if (mo.includes(s.textContent)) s.parentNode.open = true; });
   scrollTo(0, cuon);
   choVe = false;
@@ -417,7 +433,8 @@ function veDau() {
   const nha = D.nha_ds.find(x => x.id === D.toi.nha);
   $('#chip-nha').innerHTML = chip(nha, 'lon');
   const may = D.may_nha.map(m => `${m.so}${m.online ? '' : '·tắt'}`).join(' ');
-  $('#vai-may').textContent = `Máy ${D.toi.so} · ${VAI[D.toi.so] || ''}${D.toi.ten ? ' · ' + D.toi.ten : ''} · nhà có máy ${may}`;
+  $('#vai-may').textContent = (laXem ? 'Máy xem · chỉ xem' : `Máy ${D.toi.so} · ${VAI[D.toi.so] || ''}${D.toi.ten ? ' · ' + D.toi.ten : ''}`) +
+    ` · nhà có máy ${may}` + (D.ma_xem ? ` · mã xem ${D.ma_xem}` : '');
   $('#buoc').textContent = `Buổi ${D.phien.buoi} · ${D.phien.ten_buoc}`;
   $('#diem').textContent = '★ ' + fmt(D.diem.tong, 1).replace(/,0$/, '');
   const tb = D.phien.thong_bao;
@@ -448,10 +465,13 @@ function baoMoi() {
   if (x && truoc.mcId && x.id !== truoc.mcId) { for (const k in mcCho) delete mcCho[k]; for (const k in mcMo) delete mcMo[k]; }
   truoc = {the: D.the.length, thuong: n.thuong.length, nx: n.nhan_xet.length, tl, th, mc, mcId: x ? x.id : truoc.mcId};
 }
+let kyXem = null;
 function khiCo(d) {
   D = d; D.tra_cuu_buoc = D.tra_cuu_buoc || TRA_CUU_BUOC;
   veDau(); veTab(); baoMoi();
   if (dangGo()) { choVe = true; return; }
+  /* máy xem hỏi lại mỗi 3 giây: chỉ vẽ lại khi dữ liệu đổi, để ô chữ dài giữ chỗ cuộn và nghĩa từ tiếng Anh đang mở không tự đóng */
+  if (laXem) { const k = JSON.stringify({...d, phien: {...d.phien, bay_gio: 0}}); if (k === kyXem) return; kyXem = k; }
   veNoiDung();
 }
 const TRA_CUU_BUOC = ['Tìm trên PubMed bằng từ khóa tiếng Anh của vấn đề, lọc “Guideline” hoặc “Practice Guideline”, ưu tiên 5 năm gần nhất.',
@@ -465,19 +485,20 @@ $('#tab').addEventListener('click', e => {
   tab = b.dataset.tab; veTab(); veNoiDung(); scrollTo(0, 0);
 });
 $('#noi-dung').addEventListener('input', e => {
+  if (laXem) return;
   const el = e.target;
   if (el.dataset.nhap) { (nhap[el.dataset.nhap] = nhap[el.dataset.nhap] || {})[el.dataset.f] = el.value; return; }
   if (el.dataset.mc) { mcDat(el.dataset.mc, el.value, 1200); return; }
   const s = el.closest('section[data-phan]'); if (s) daSua(s.dataset.phan);
 });
-$('#noi-dung').addEventListener('change', e => { const s = e.target.closest('section[data-phan]'); if (s && e.target.type === 'checkbox') daSua(s.dataset.phan); });
+$('#noi-dung').addEventListener('change', e => { if (laXem) return; const s = e.target.closest('section[data-phan]'); if (s && e.target.type === 'checkbox') daSua(s.dataset.phan); });
 $('#noi-dung').addEventListener('focusout', () => setTimeout(() => { if (choVe && !dangGo()) veNoiDung(); }, 150));
 $('#noi-dung').addEventListener('click', async e => {
   const t = e.target;
   const hang = t.closest('tr[data-hang]');
   if (hang) { const k = +hang.dataset.hang; danhDau.has(k) ? danhDau.delete(k) : danhDau.add(k); hang.classList.toggle('danh'); return; }
   const tu = t.closest('.tu'); if (tu) { tu.classList.toggle('mo'); return; }
-  const b = t.closest('button'); if (!b) return;
+  const b = t.closest('button'); if (!b || laXem) return;
   if (b.dataset.mc !== undefined || b.dataset.mcMuc !== undefined) {   // nút của phiếu Mini-CEX: đổi trên máy, vẽ lại, tự lưu
     const x = mcLuot(); if (!x || x.khoa) return;
     const doi = APP.mcBam(D.mini_cex, mcPhieuMay(x), b, mcMo);
@@ -516,13 +537,18 @@ $('#noi-dung').addEventListener('click', async e => {
   } catch (er) { bao(er.message, er.cho ? 'cho' : 'loi', !!er.cho); }
 });
 $('#diem').addEventListener('click', () => { tab = 'nhan-xet'; veTab(); veNoiDung(); });
-addEventListener('beforeunload', () => { for (const p in nhap) if (['van_de', 'tra_cuu', 'nhan_dinh', 'thong_ke', 'tieng_anh', 'tinh_huong'].includes(p)) luu(p, false); if (Object.keys(mcCho).length) mcLuu(false); });
+addEventListener('beforeunload', () => { if (laXem) return; for (const p in nhap) if (['van_de', 'tra_cuu', 'nhan_dinh', 'thong_ke', 'tieng_anh', 'tinh_huong'].includes(p)) luu(p, false); if (Object.keys(mcCho).length) mcLuu(false); });
 setInterval(() => { if (D) APP.veDongHo($('#dong-ho'), D.phien.dong_ho); }, 500);
 
-APP.lang(token, {
+if (token || XEM) APP.lang(token, {
+  duong: laXem ? `/api/xem-nha?nha=${encodeURIComponent(XEM.nha)}&k=${encodeURIComponent(XEM.k)}` : null,
   quanTam: k => ['chung', 'may', 'bq', 'hd'].includes(k) || k === 'nha:' + (D ? D.toi.nha : ''),
   khiCo,
-  khiHet: () => { APP.boToken('nha'); alert('Máy này đã được giải phóng hoặc phiên đã hết. Vào lại app.'); location.replace('./'); }
+  khiHet: () => {
+    if (laXem) { try { localStorage.removeItem('nktv_xem'); } catch (e) { /* bỏ qua */ } } else APP.boToken('nha');
+    alert(laXem ? 'Phiên xem đã hết hoặc máy chủ đã đổi. Vào lại app bằng mã xem của nhà.' : 'Máy này đã được giải phóng hoặc phiên đã hết. Vào lại app.');
+    location.replace('./');
+  }
 });
 </script>
 </body>

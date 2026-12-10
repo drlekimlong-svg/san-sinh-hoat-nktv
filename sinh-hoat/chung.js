@@ -150,27 +150,31 @@ const APP = (() => {
     return a + b + c + d + e;
   }
 
-  /* Nghe máy chủ: SSE báo có thay đổi, máy khách tải lại góc nhìn của mình. */
-  function lang(token, {quanTam, khiCo, khiHet}) {
-    let dang = false, lai = false, ver = null;
+  /* Nghe máy chủ: SSE báo có thay đổi, máy khách tải lại góc nhìn của mình.
+     duong: máy xem (10/12/2026) đọc góc nhìn chung của nhà ở đường này, hỏi lại mỗi 3 giây, không SSE, không token. */
+  function lang(token, {quanTam, khiCo, khiHet, duong}) {
+    let dang = false, lai = false, ver = null, iv = null, het = false;
+    const hoi = !!duong || new URLSearchParams(location.search).has('tinh');
     async function tai() {
       if (dang) { lai = true; return; }
       dang = true;
       try {
-        const d = await api('/api/trang-thai?token=' + encodeURIComponent(token));
+        const d = await api(duong || '/api/trang-thai?token=' + encodeURIComponent(token));
         if (d.phien && d.phien.bay_gio) lech = d.phien.bay_gio - Date.now() / 1000;
+        if (duong) noi(true);
         khiCo(d);
       } catch (e) {
-        if (e.ma === 401 && khiHet) khiHet();
+        if (e.ma === 401 && khiHet) { if (iv) clearInterval(iv); if (!het) { het = true; khiHet(); } }
+        else if (duong) noi(false);
       } finally {
         dang = false;
-        if (lai) { lai = false; setTimeout(tai, 200); }
+        if (lai && !het) { lai = false; setTimeout(tai, 200); }
       }
     }
     const noi = ok => document.body.classList.toggle('mat-ket-noi', !ok);
     /* ?tinh: không dùng SSE, hỏi lại mỗi 3 giây (dự phòng cho máy chặn SSE, và để chụp ảnh màn hình) */
-    if (new URLSearchParams(location.search).has('tinh')) {
-      tai(); const iv = setInterval(tai, 3000);
+    if (hoi) {
+      tai(); iv = setInterval(tai, 3000);
       return {tai, dong: () => clearInterval(iv)};
     }
     const es = new EventSource('/api/su-kien?token=' + encodeURIComponent(token));

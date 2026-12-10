@@ -21,12 +21,9 @@ html,body{background:var(--giay);font-family:var(--sans);font-weight:500}
 .an-chu{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 button:focus-visible,a:focus-visible{outline:3px solid var(--xanh);outline-offset:2px}
 
-/* ---- mái vòm: logo trên cùng, đường chỉ khâu cong như dòng chữ trên logo ---- */
+/* ---- mái xanh: logo trên cùng (đường chỉ khâu hình vòm đã bỏ theo anh Long 10/12/2026: rối mắt) ---- */
 .mai{position:relative;overflow:hidden;background:var(--xanh);color:#fff;text-align:center;padding:12px 16px 14px}
-.vom{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
-.vom .soi{fill:none;stroke:rgba(255,255,255,.34);stroke-width:1.6;stroke-dasharray:7 6;stroke-linecap:round}
-.vom .ve{fill:none;stroke:#fff;stroke-width:12;stroke-dasharray:1 1;stroke-dashoffset:1;animation:ve 1.4s .15s cubic-bezier(.45,0,.2,1) forwards}
-.mai > *:not(.vom){position:relative}
+.mai > *{position:relative}
 .logo{display:block;width:48px;height:51px;margin:0 auto 2px;animation:logo .7s cubic-bezier(.2,.7,.2,1) both}
 .ten-clb{margin:0;font-size:13px;letter-spacing:.02em;color:rgba(255,255,255,.82)}
 .mai h1{font:700 26px/1.15 var(--serif);color:#fff;margin:1px 0;letter-spacing:-.005em}
@@ -39,7 +36,6 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--xanh);outline-offse
 .chuyen .chang:nth-child(4){animation-delay:1.1s}.chuyen .noi:nth-child(5){animation-delay:1.35s}
 .chuyen .chang:nth-child(6){animation-delay:1.65s}
 .sau-nha{display:none}
-@keyframes ve{to{stroke-dashoffset:0}}
 @keyframes logo{from{opacity:0;transform:translateY(6px) scale(.86)}to{opacity:1;transform:none}}
 @keyframes hien{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @keyframes noi{to{transform:scaleX(1)}}
@@ -90,12 +86,14 @@ section.khung:not([hidden]){animation:hien .25s ease-out}
 .khung label{font-size:14px;font-weight:700;color:var(--navy);margin-top:10px}
 .khung label small{display:block;font-weight:500;font-size:12.5px;line-height:1.35;color:var(--mo)}
 .khung label input{min-height:46px;border:1px solid #C2CAD2;border-radius:10px;font-weight:500}
-#ma-vao{font:700 22px/1 var(--sans);letter-spacing:.32em;text-align:center;font-variant-numeric:tabular-nums}
+#ma-vao,#ma-xem{font:700 22px/1 var(--sans);letter-spacing:.32em;text-align:center;font-variant-numeric:tabular-nums}
 .chan-phieu{display:grid;justify-content:stretch;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--bac)}
 .chan-phieu .loi:empty{display:none}
 .chan-phieu .nut.chinh{width:100%;min-height:50px;border-radius:12px;font-size:17px;background:var(--xanh);border-color:var(--xanh);transition:background-color .2s}
 .chan-phieu .nut.chinh:hover{background:var(--xanh-dam)}
 .loi{color:var(--do);font-weight:700}
+.luoi-may button.xem{grid-column:1/-1}
+.khung label[hidden]{display:none}
 
 .tiep{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border:1px solid var(--bac);border-left:4px solid var(--xanh);border-radius:12px;padding:10px 12px;margin:0 0 10px}
 .tiep > span:first-child{flex:1 1 240px}
@@ -116,7 +114,6 @@ section.khung:not([hidden]){animation:hien .25s ease-out}
   /* cỡ chữ câu chuyện co theo bề rộng cột trái để ba chặng luôn trên một dòng khi cửa sổ hẹp (960–1100 px) */
   .mai{container-type:inline-size}
   .chuyen{max-width:420px;margin-top:26px;font-size:16px;font-size:min(16px,4.2cqi);gap:10px}
-  .vom{top:auto;bottom:0;height:calc(50% + 200px)}
   .vao{width:100%;padding:36px 40px 48px}
   /* sáu mascot dưới mái vòm, chỉ trên laptop (điện thoại đã thấy mascot ở lưới chọn nhà) */
   .sau-nha{display:flex;justify-content:center;gap:10px;margin:22px 0 0;padding:0;list-style:none}
@@ -126,7 +123,6 @@ section.khung:not([hidden]){animation:hien .25s ease-out}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .vom .ve{stroke-dashoffset:0}
   .chuyen .chang{opacity:1}.chuyen .noi{transform:none}
 }
 @media (max-width:374px){.chon-vai button{font-size:14.5px;padding-left:4px;padding-right:4px}}
@@ -134,10 +130,6 @@ section.khung:not([hidden]){animation:hien .25s ease-out}
 </head>
 <body>
 <header class="mai">
-  <svg class="vom" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-    <defs><mask id="ve-vom" maskUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120"><path class="ve" pathLength="1" d="M0 100C6-28 94-28 100 100"/></mask></defs>
-    <path class="soi" d="M0 100C6-28 94-28 100 100" mask="url(#ve-vom)" vector-effect="non-scaling-stroke"/>
-  </svg>
   <img class="logo" src="tai_nguyen/logo_trang.webp" width="240" height="256" alt="">
   <p class="ten-clb">CLB Ngoại khoa Trưng Vương</p>
   <h1>Vào&nbsp;app sinh&nbsp;hoạt</h1>
@@ -170,6 +162,7 @@ section.khung:not([hidden]){animation:hien .25s ease-out}
     <div class="hang">
       <label>Mã vào <small>(xem trên màn&nbsp;chiếu)</small><input id="ma-vao" inputmode="numeric" maxlength="4" autocomplete="off"></label>
       <label>Tên người giữ máy <small>(không bắt buộc)</small><input id="ten-nha" maxlength="40" autocomplete="off"></label>
+      <label id="o-ma-xem" hidden>Mã xem của nhà <small>(6 số, ở đầu trang máy&nbsp;1–3 của&nbsp;nhà)</small><input id="ma-xem" inputmode="numeric" maxlength="6" autocomplete="off"></label>
     </div>
     <div class="chan-phieu"><span class="loi" id="loi-nha"></span><button class="nut chinh" id="vao-nha">Vào app</button></div>
   </section>
@@ -213,14 +206,19 @@ function ve() {
   const daDung = nhaChon ? (TIN.cho_da_dung[nhaChon] || []) : [];
   const vai = TIN.vai_may || {};
   $('.luoi-may').innerHTML = Array.from({length: gh.moi_nha}, (_, k) => k + 1).map(s =>
-    `<button data-so="${s}" ${!nhaChon || daDung.includes(s) ? 'disabled' : ''} class="${s === soChon ? 'chon' : ''}">Máy ${s}<small>${esc(vai[s] || '')}</small></button>`).join('');
+    `<button data-so="${s}" ${!nhaChon || daDung.includes(s) ? 'disabled' : ''} class="${s === soChon ? 'chon' : ''}">Máy ${s}<small>${esc(vai[s] || '')}</small></button>`).join('') +
+    /* máy xem (10/12/2026): thành viên khác của nhà, không chiếm chỗ máy 1–3, vào bằng mã xem hiện trên máy 1–3 của nhà */
+    (gh.xem ? `<button data-so="xem" class="xem ${soChon === 'xem' ? 'chon' : ''}" ${nhaChon ? '' : 'disabled'}>Máy&nbsp;xem<small>thành&nbsp;viên khác của&nbsp;nhà: chỉ xem, không&nbsp;gửi</small></button>` : '');
+  const xem = soChon === 'xem';
+  $('#ma-vao').closest('label').hidden = $('#ten-nha').closest('label').hidden = xem;
+  $('#o-ma-xem').hidden = !xem;
 }
 async function taiTin() {
   try { TIN = await api('/api/thong-tin'); ve(); }
   catch (e) { $('#dem-may').textContent = 'Chưa kết nối được máy chủ. Kiểm tra wifi của CLB.'; }
 }
 $('.luoi-nha').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; nhaChon = b.dataset.nha; soChon = null; ve(); });
-$('.luoi-may').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; soChon = +b.dataset.so; ve(); });
+$('.luoi-may').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; soChon = b.dataset.so === 'xem' ? 'xem' : +b.dataset.so; ve(); });
 
 async function vao(vai, than, loiEl) {
   $(loiEl).textContent = '';
@@ -230,8 +228,18 @@ async function vao(vai, than, loiEl) {
     location.href = TRANG[vai];
   } catch (e) { $(loiEl).textContent = e.message; taiTin(); }
 }
+/* máy xem: không token; máy chủ trả khóa gương xem của nhà, lưu ở nktv_xem cho nha.html?xem */
+async function vaoXem() {
+  $('#loi-nha').textContent = '';
+  try {
+    const d = await api('/api/vao', {vai: 'xem', nha: nhaChon, ma_xem: $('#ma-xem').value.trim()});
+    localStorage.setItem('nktv_xem', JSON.stringify({nha: d.nha, k: d.khoa}));
+    location.href = TRANG.nha + '?xem';
+  } catch (e) { $('#loi-nha').textContent = e.message; taiTin(); }
+}
 $('#vao-nha').addEventListener('click', () => {
   if (!nhaChon || !soChon) { $('#loi-nha').textContent = 'Chọn nhà và số máy trước.'; return; }
+  if (soChon === 'xem') return vaoXem();
   vao('nha', {nha: nhaChon, so: soChon, ma_vao: $('#ma-vao').value.trim(), ten: $('#ten-nha').value.trim()}, '#loi-nha');
 });
 $('#vao-bcv').addEventListener('click', () => vao('bcv', {pin: $('#pin-bcv').value.trim(), ten: $('#ten-bcv').value.trim()}, '#loi-bcv'));
@@ -250,10 +258,17 @@ async function tiepTuc() {
       ds.push(`<div class="tiep"><span>Máy này đang vào app với vai: <b>${nhan}</b></span><span class="gian"></span><a class="nut chinh nho" href="${TRANG[vai]}">Tiếp tục</a><button class="nut nho" data-ra="${vai}">Thoát vai này</button></div>`);
     } catch (e) { if (e.ma === 401) APP.boToken(vai); }
   }
+  let xem = null;
+  try { xem = JSON.parse(localStorage.getItem('nktv_xem')); } catch (e) { /* bỏ qua */ }
+  if (xem && xem.nha) {
+    const n = TIN && TIN.nha.find(x => x.id === xem.nha);
+    ds.push(`<div class="tiep"><span>Máy này đang vào app với vai: <b>${n ? chip(n) : ''} Máy xem</b></span><span class="gian"></span><a class="nut chinh nho" href="${TRANG.nha}?xem">Tiếp tục</a><button class="nut nho" data-ra="xem">Thoát vai này</button></div>`);
+  }
   $('#tiep-tuc').innerHTML = ds.join('');
 }
 $('#tiep-tuc').addEventListener('click', async e => {
   const b = e.target.closest('[data-ra]'); if (!b) return;
+  if (b.dataset.ra === 'xem') { try { localStorage.removeItem('nktv_xem'); } catch (er) { /* bỏ qua */ } tiepTuc(); return; }
   const vai = b.dataset.ra, t = APP.layToken(vai);
   try { await api('/api/ra', {token: t}); } catch (er) { /* đã hết phiên */ }
   APP.boToken(vai); await taiTin(); tiepTuc();

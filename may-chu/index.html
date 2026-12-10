@@ -18,12 +18,9 @@ body{margin:0;font:500 15px/1.5 var(--sans);background:var(--giay);color:var(--m
 .an-chu{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .an{display:none!important}
 
-/* ---- mái vòm ---- */
+/* ---- mái xanh (đã bỏ đường chỉ khâu hình vòm, 10/12/2026) ---- */
 .mai{position:relative;overflow:hidden;background:var(--xanh);color:#fff;text-align:center;padding:14px 16px 16px}
-.vom{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
-.vom .soi{fill:none;stroke:rgba(255,255,255,.34);stroke-width:1.6;stroke-dasharray:7 6;stroke-linecap:round}
-.vom .ve{fill:none;stroke:#fff;stroke-width:12;stroke-dasharray:1 1;stroke-dashoffset:1;animation:ve 1.4s .15s cubic-bezier(.45,0,.2,1) forwards}
-.mai > *:not(.vom){position:relative}
+.mai > *{position:relative}
 .logo{display:block;width:48px;height:51px;margin:0 auto 2px;animation:logo .7s cubic-bezier(.2,.7,.2,1) both}
 .ten-clb{margin:0;font-size:13px;letter-spacing:.02em;color:rgba(255,255,255,.82)}
 .mai h1{font:700 25px/1.15 var(--serif);color:#fff;margin:2px 0 4px;letter-spacing:-.005em}
@@ -39,7 +36,6 @@ body{margin:0;font:500 15px/1.5 var(--sans);background:var(--giay);color:var(--m
 .sau-nha img{display:block;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);padding:3px;animation:len .5s cubic-bezier(.3,1.5,.5,1) both}
 .sau-nha li:nth-child(1) img{animation-delay:1.8s}.sau-nha li:nth-child(2) img{animation-delay:1.88s}.sau-nha li:nth-child(3) img{animation-delay:1.96s}
 .sau-nha li:nth-child(4) img{animation-delay:2.04s}.sau-nha li:nth-child(5) img{animation-delay:2.12s}.sau-nha li:nth-child(6) img{animation-delay:2.2s}
-@keyframes ve{to{stroke-dashoffset:0}}
 @keyframes logo{from{opacity:0;transform:translateY(6px) scale(.86)}to{opacity:1;transform:none}}
 @keyframes hien{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @keyframes noi{to{transform:scaleX(1)}}
@@ -103,7 +99,6 @@ a{color:var(--xanh)}
 @media (min-width:960px){
   body{display:grid;grid-template-columns:minmax(360px,36%) 1fr;min-height:100vh}
   .mai{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:36px 32px}
-  .vom{top:auto;bottom:0;height:calc(50% + 210px)}
   .logo{width:104px;height:111px;margin-bottom:10px}
   .ten-clb{font-size:15px}
   .mai h1{font-size:34px;margin:6px 0 8px}
@@ -126,17 +121,12 @@ a{color:var(--xanh)}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .vom .ve{stroke-dashoffset:0}
   .chuyen .chang{opacity:1}.chuyen .noi{transform:none}
 }
 @media (min-width:1100px){.qr svg{width:240px;height:240px}.qr a{max-width:240px}}
 </style></head>
 <body>
 <header class="mai">
-  <svg class="vom" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-    <defs><mask id="ve-vom" maskUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120"><path class="ve" pathLength="1" d="M0 100C6-28 94-28 100 100"/></mask></defs>
-    <path class="soi" d="M0 100C6-28 94-28 100 100" mask="url(#ve-vom)" vector-effect="non-scaling-stroke"/>
-  </svg>
   <img class="logo" src="../sinh-hoat/tai_nguyen/logo_trang.webp" width="240" height="256" alt="Logo CLB Ngoại khoa Trưng Vương">
   <p class="ten-clb">CLB Ngoại khoa Trưng Vương</p>
   <h1>Máy&nbsp;chủ sinh&nbsp;hoạt online</h1>

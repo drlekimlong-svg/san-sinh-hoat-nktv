@@ -39,7 +39,8 @@ function goi(phuong, duong, than) {
   return JSON.parse(C.goi(APP.ten, phuong, duong, than || ''));
 }
 // chỉ làm gương cho đúng các đường trang thật hỏi: người ngoài có mã phòng không nhồi được khóa rác làm chậm vòng máy chủ
-const laGuong = d => /^\/api\/(thong-tin|(toi|trang-thai)\?token=[\w-]+|xem\?vai=(nha&nha=[\w-]+&may=[ABC]|(bcv|chieu)&pin=[^&]+))$/.test(d);
+// xem-nha: máy xem của app sinh hoạt (10/12/2026), mọi máy xem của một nhà đọc chung một gương; khóa k dài 16 ký tự là bí mật
+const laGuong = d => /^\/api\/(thong-tin|(toi|trang-thai)\?token=[\w-]+|xem-nha\?nha=[\w-]+&k=[\w-]{16}|xem\?vai=(nha&nha=[\w-]+&may=[ABC]|(bcv|chieu)&pin=[^&]+))$/.test(d);
 
 async function lamMoiGuong() {
   const ds = [], bo = [];
@@ -180,6 +181,10 @@ if DIA_CHI_TRANG and hasattr(m, 'dia_chi'):
 _gh = getattr(m, 'CH', {}).get('gioi_han') if isinstance(getattr(m, 'CH', None), dict) else None
 if isinstance(_gh, dict) and _gh.get('tong', 0) < 60:
     _gh['tong'] = 60
+# Máy xem (chỉ xem, không gửi) của app sinh hoạt mở khi chạy online, trừ khi cau_hinh.json ghi rõ "xem": 0;
+# may_chu.py cũ (chưa có máy xem) thì không bật, để trang vào app không hiện ô Máy xem bấm vào chỉ báo lỗi.
+if isinstance(_gh, dict) and hasattr(m, 'xem_may_xem'):
+    _gh.setdefault('xem', 1)
 # Máy vào từ buổi trước (hơn 6 giờ) không còn token trên trang online nhưng vẫn chiếm chỗ (máy chiếu tối đa 1, Ban cố vấn 5): bỏ khi bật máy chủ.
 import time as _t
 _may = getattr(m, 'TT', {}).get('may') if isinstance(getattr(m, 'TT', None), dict) else None
