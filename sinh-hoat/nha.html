@@ -49,6 +49,11 @@ body.xem .dai-xem{display:block}
 body.xem #noi-dung [data-gui],body.xem #noi-dung .them-dong,body.xem #noi-dung [data-xoa]{display:none}
 body.xem #noi-dung .khung:has([data-nhap]){display:none}
 body.xem .bau:disabled{background:#fff}
+/* biểu quyết kiến nghị tranh luận (12/12/2026): thẻ nằm ngoài #noi-dung để máy xem bấm được, đang gõ cũng cập nhật */
+#tl-the{max-width:960px;margin:12px auto 0;padding:0 12px}
+.tl-the{background:#fff;border:2px solid var(--navy);border-radius:14px;padding:14px 16px}
+.tl-kn{font-weight:700;font-size:18px;line-height:1.4;margin:6px 0 12px}
+.tl-nut{display:flex;gap:10px}.tl-nut .nut{flex:1;min-height:52px;font-size:17px;white-space:normal}
 </style>
 </head>
 <body>
@@ -59,9 +64,10 @@ body.xem .bau:disabled{background:#fff}
   <span id="diem" class="diem-nha" title="Điểm của nhà"></span>
   <span class="cham-ket-noi" title="Kết nối máy chủ"></span>
 </header>
-<div class="dai-xem">Máy&nbsp;xem: theo&nbsp;dõi diễn&nbsp;tiến của&nbsp;nhà, không gửi được&nbsp;gì.</div>
+<div class="dai-xem">Máy&nbsp;xem: theo&nbsp;dõi diễn&nbsp;tiến của&nbsp;nhà; chỉ bỏ&nbsp;phiếu biểu&nbsp;quyết tranh&nbsp;luận.</div>
 <div class="mat-ket-noi-bao">Mất kết nối máy chủ, đang thử lại. Nội dung đang gõ vẫn còn trên máy.</div>
 <div id="thong-bao" class="thong-bao" hidden></div>
+<div id="tl-the" hidden></div>
 <nav id="tab" class="tab"></nav>
 <main id="noi-dung" class="noi-dung"></main>
 
@@ -85,7 +91,12 @@ let D = null, tab = location.hash.slice(1) || null, choVe = false, truoc = {the:
 const nhap = {}, lanSua = {}, henLuu = {}, danhDau = new Set();
 
 /* ---------------- dữ liệu nháp của phiếu ---------------- */
-const gt = phan => nhap[phan] || D.du_lieu[phan];
+/* Các phần máy chủ ghép từng ô (12/12/2026): máy chỉ gửi ô chính máy này đã sửa mà máy chủ chưa nhận. Trước đây gửi cả trang,
+   nên hai máy cùng nhà gõ cùng lúc ở hai câu khác nhau xóa chữ của nhau (máy đang gõ không vẽ lại, các ô khác còn chữ cũ). */
+const TUNG_O = ['nhan_dinh', 'thong_ke', 'tieng_anh', 'tinh_huong'];
+const doi = {};
+const chiDoi = (phan, v) => Object.fromEntries([...(doi[phan] || [])].filter(k => k in v).map(k => [k, v[k]]));
+const gt = phan => TUNG_O.includes(phan) ? {...D.du_lieu[phan], ...chiDoi(phan, nhap[phan] || {})} : nhap[phan] || D.du_lieu[phan];
 function thu(phan) {
   const s = $(`section[data-phan="${phan}"]`);
   if (!s) return gt(phan);
@@ -119,7 +130,14 @@ async function luu(phan, gui) {
   if ($(`section[data-phan="${phan}"]`)) nhap[phan] = {...gt(phan), ...thu(phan)};
   const lan = lanSua[phan] || 0;
   try {
-    const kq = await api('/api/nha', {token, lenh: 'luu', phan, du_lieu: gt(phan), gui});
+    const goi = TUNG_O.includes(phan) ? chiDoi(phan, gt(phan)) : gt(phan);
+    const kq = await api('/api/nha', {token, lenh: 'luu', phan, du_lieu: goi, gui});
+    if (TUNG_O.includes(phan)) {
+      const v = gt(phan);
+      const da = {};   // chỉ ô còn đúng chữ vừa gửi: ô gõ tiếp lúc chờ thì giữ trong doi; trả lời về muộn của lần lưu cũ không ghi đè chữ mới
+      for (const k in goi) if (v[k] === goi[k]) { doi[phan].delete(k); da[k] = goi[k]; }
+      D.du_lieu[phan] = {...D.du_lieu[phan], ...da};   // máy chủ đã nhận: hiện ngay, không chờ bản phát lại
+    }
     if ((lanSua[phan] || 0) === lan) delete nhap[phan];
     const t = $(`[data-tt="${phan}"]`);
     if (t) t.textContent = ttPhieu({...D.du_lieu[phan], sua: kq.sua, may: D.toi.so, gui: gui ? kq.sua : D.du_lieu[phan].gui});
@@ -433,7 +451,7 @@ function veDau() {
   const nha = D.nha_ds.find(x => x.id === D.toi.nha);
   $('#chip-nha').innerHTML = chip(nha, 'lon');
   const may = D.may_nha.map(m => `${m.so}${m.online ? '' : '·tắt'}`).join(' ');
-  $('#vai-may').textContent = (laXem ? 'Máy xem · chỉ xem' : `Máy ${D.toi.so} · ${VAI[D.toi.so] || ''}${D.toi.ten ? ' · ' + D.toi.ten : ''}`) +
+  $('#vai-may').textContent = (laXem ? 'Máy xem · bỏ phiếu tranh luận được' : `Máy ${D.toi.so} · ${VAI[D.toi.so] || ''}${D.toi.ten ? ' · ' + D.toi.ten : ''}`) +
     ` · nhà có máy ${may}` + (D.ma_xem ? ` · mã xem ${D.ma_xem}` : '');
   $('#buoc').textContent = `Buổi ${D.phien.buoi} · ${D.phien.ten_buoc}`;
   $('#diem').textContent = '★ ' + fmt(D.diem.tong, 1).replace(/,0$/, '');
@@ -466,9 +484,48 @@ function baoMoi() {
   truoc = {the: D.the.length, thuong: n.thuong.length, nx: n.nhan_xet.length, tl, th, mc, mcId: x ? x.id : truoc.mcId};
 }
 let kyXem = null;
+/* biểu quyết kiến nghị tranh luận (12/12/2026): máy 1–3 và máy xem, mỗi máy một phiếu mỗi vòng; máy xem dùng chung góc nhìn
+   của nhà nên tự nhớ phiếu của mình (nktv_tl) và có mã máy riêng (nktv_xem_id) */
+const TL_TEN = {dy: 'Đồng ý', kd: 'Không đồng ý'};
+let tlTruoc = '', tlDangGui = false;
+const tlKhoa = (t, vong = t.vong) => `${D.phien.tao_luc || ''}:${t.dang}:${vong}:${t.lan || 0}`;   // lan đổi khi Ban cố vấn xóa phiếu chạy thử
+const tlNho = () => { try { return JSON.parse(localStorage.getItem('nktv_tl') || '{}'); } catch (e) { return {}; } };
+function xemId() {
+  let x = localStorage.getItem('nktv_xem_id');
+  if (!x) { x = Array.from(crypto.getRandomValues(new Uint8Array(9)), b => b.toString(16).padStart(2, '0')).join(''); localStorage.setItem('nktv_xem_id', x); }
+  return x;
+}
+function veTL() {
+  const t = D.tranh_luan, el = $('#tl-the');
+  if (!t || !t.dang || !t.vong) { el.hidden = true; el.innerHTML = ''; el._html = ''; tlTruoc = ''; return; }
+  const cua = laXem ? tlNho()[tlKhoa(t)] : t.cua_may, ky = `${t.dang}|${t.vong}|${t.lan || 0}`;
+  /* vòng vừa mở: báo và đưa thẻ lên đầu trang (trừ khi đang gõ), vì thẻ nằm trên cùng mà máy có thể đang cuộn xuống đọc bài */
+  if (t.mo && ky !== tlTruoc) { bao(`Ban cố vấn mở biểu quyết vòng ${t.vong === 'v1' ? 1 : 2}. Thẻ bỏ phiếu ở đầu trang.`, 'tot'); if (!dangGo()) scrollTo(0, 0); }
+  tlTruoc = t.mo ? ky : '';
+  el.hidden = false;
+  const html = `<div class="tl-the"><div class="goi-y">Tình huống ${t.so} · biểu quyết kiến nghị · vòng ${t.vong === 'v1' ? 1 : 2}${t.mo ? '' : ' · đã khóa'}</div>
+    <p class="tl-kn">${esc(t.kien_nghi)}</p>
+    <div class="tl-nut">${Object.keys(TL_TEN).map(c => `<button class="nut ${cua === c ? 'chinh' : ''}" data-tl="${c}" ${t.mo && !tlDangGui ? '' : 'disabled'}>${TL_TEN[c]}</button>`).join('')}</div>
+    <p class="goi-y">${cua ? `Máy này đã chọn: <b>${TL_TEN[cua]}</b>.${t.mo ? ' Bấm nút kia nếu muốn đổi.' : ''}`
+      : t.mo ? 'Mỗi máy một phiếu. Chọn theo ý của bạn.' : 'Máy này chưa bỏ phiếu ở vòng này.'}</p></div>`;
+  if (el._html !== html) { el.innerHTML = html; el._html = html; }   // chỉ dựng lại khi có đổi, kẻo mất cú chạm đúng lúc dựng
+}
+$('#tl-the').addEventListener('click', async e => {
+  const b = e.target.closest('[data-tl]'), t = D && D.tranh_luan;
+  if (!b || b.disabled || !t) return;
+  const c = b.dataset.tl;
+  tlDangGui = true; $$('#tl-the [data-tl]').forEach(x => { x.disabled = true; });   // tắt cả hai nút tới khi máy chủ trả lời
+  try {
+    const kq = laXem ? await api('/api/xem-bau', {nha: XEM.nha, k: XEM.k, id: xemId(), lua_chon: c, vong: t.vong})
+      : await api('/api/nha', {token, lenh: 'bau_tl', lua_chon: c, vong: t.vong});
+    if (laXem) localStorage.setItem('nktv_tl', JSON.stringify({...tlNho(), [tlKhoa(t, kq.vong)]: kq.c}));   // nhớ theo vòng máy chủ đã ghi
+    bao(`Đã ghi phiếu: ${TL_TEN[kq.c]}. Máy chủ nhận lúc ${gioNhan()}.`, 'tot');
+  } catch (er) { bao(er.message, 'loi'); }
+  tlDangGui = false; veTL();
+});
 function khiCo(d) {
   D = d; D.tra_cuu_buoc = D.tra_cuu_buoc || TRA_CUU_BUOC;
-  veDau(); veTab(); baoMoi();
+  veDau(); veTab(); baoMoi(); veTL();
   if (dangGo()) { choVe = true; return; }
   /* máy xem hỏi lại mỗi 3 giây: chỉ vẽ lại khi dữ liệu đổi, để ô chữ dài giữ chỗ cuộn và nghĩa từ tiếng Anh đang mở không tự đóng */
   if (laXem) { const k = JSON.stringify({...d, phien: {...d.phien, bay_gio: 0}}); if (k === kyXem) return; kyXem = k; }
@@ -489,10 +546,19 @@ $('#noi-dung').addEventListener('input', e => {
   const el = e.target;
   if (el.dataset.nhap) { (nhap[el.dataset.nhap] = nhap[el.dataset.nhap] || {})[el.dataset.f] = el.value; return; }
   if (el.dataset.mc) { mcDat(el.dataset.mc, el.value, 1200); return; }
-  const s = el.closest('section[data-phan]'); if (s) daSua(s.dataset.phan);
+  const s = el.closest('section[data-phan]'); if (!s) return;
+  if (el.dataset.k) (doi[s.dataset.phan] = doi[s.dataset.phan] || new Set()).add(el.dataset.k);
+  daSua(s.dataset.phan);
 });
 $('#noi-dung').addEventListener('change', e => { if (laXem) return; const s = e.target.closest('section[data-phan]'); if (s && e.target.type === 'checkbox') daSua(s.dataset.phan); });
 $('#noi-dung').addEventListener('focusout', () => setTimeout(() => { if (choVe && !dangGo()) veNoiDung(); }, 150));
+/* đi thẳng từ ô này sang ô khác thì trang không vẽ lại: ô máy này chưa sửa lấy chữ mới nhất của máy chủ, kẻo gõ tiếp lên chữ cũ */
+$('#noi-dung').addEventListener('focusin', e => {
+  const el = e.target, s = el.closest && el.closest('section[data-phan]');
+  if (laXem || !s || !el.dataset.k || !TUNG_O.includes(s.dataset.phan) || (doi[s.dataset.phan] || new Set()).has(el.dataset.k)) return;
+  const v = gt(s.dataset.phan)[el.dataset.k];
+  if (typeof v === 'string' && el.value !== v) el.value = v;
+});
 $('#noi-dung').addEventListener('click', async e => {
   const t = e.target;
   const hang = t.closest('tr[data-hang]');

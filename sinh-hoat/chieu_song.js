@@ -145,6 +145,24 @@ css.textContent = `
 #tc-bang .en{font-size:27px}
 #tc-bang .vi{font-size:19px;color:var(--mo,#4A524D)}
 #tc-bang .ghi{color:var(--mo,#4A524D);font-size:21px}
+#tl-bang{position:absolute;inset:0;z-index:16;background:var(--nen,#DCE2E8);padding:26px 60px 22px;display:none;flex-direction:column;gap:18px;font-family:"Segoe UI",sans-serif;color:var(--muc,#17231E)}
+#tl-bang.mo{display:flex}
+#tl-bang .dau{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+#tl-bang .kicker{color:var(--xanh,#1D5C42);font:700 20px "Segoe UI"}
+#tl-bang h1{color:var(--navy,#16324F);border-bottom:4px solid var(--xanh,#1D5C42);margin:2px 0 0;font-size:40px;line-height:1.15;padding-bottom:6px}
+#tl-bang .nut{background:#fff;color:var(--navy,#16324F);border:1.5px solid var(--navy,#16324F)}
+#tl-bang .kn{background:#fff;border:1.5px solid var(--vien,#C2CAD2);border-left:12px solid var(--navy,#16324F);border-radius:14px;padding:26px 36px;font-size:46px;line-height:1.35;font-weight:600}
+#tl-bang .kn.nho{font-size:26px;padding:14px 24px}
+#tl-bang .dem{font-size:30px;color:var(--navy,#16324F)}
+#tl-bang .dem b{font-size:44px}
+#tl-bang .vong{display:grid;grid-template-columns:200px 1fr;gap:14px 20px;align-items:center;font-size:24px}
+#tl-bang .vong > b{color:var(--navy,#16324F);font-size:26px}
+#tl-bang .thanh{display:flex;height:84px;border-radius:12px;overflow:hidden;background:#fff;border:1.5px solid var(--vien,#C2CAD2)}
+#tl-bang .thanh span{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:26px;white-space:nowrap;overflow:hidden}
+#tl-bang .thanh .dy{background:var(--xanh,#1D5C42)}
+#tl-bang .thanh .kd{background:var(--navy,#16324F)}
+#tl-bang .ket{font-size:34px;font-weight:700;color:var(--navy,#16324F)}
+#tl-bang .ghi{color:var(--mo,#4A524D);font-size:21px}
 `;
 document.head.append(css);
 const tb = document.createElement('div'); tb.id = 'tb-song'; document.body.append(tb);
@@ -505,11 +523,63 @@ function veTC() {
 }
 tcEl.addEventListener('click', e => { if (e.target.closest('.tc-an')) { tcAn = true; tcEl.classList.remove('mo'); } });
 
+/* ---------------- biểu quyết kiến nghị tranh luận (12/12/2026) ----------------
+   Thay tờ kiến nghị A3 và việc giơ tay: màn chiếu hiện kiến nghị, số phiếu đang về, kết quả từng vòng và so sánh hai vòng.
+   Esc ẩn tạm trên laptop tới lần Ban cố vấn đổi bảng. */
+let tlAn = false, tlKy = null;
+const tlEl = document.createElement('div'); tlEl.id = 'tl-bang'; tlEl.setAttribute('aria-label', 'Biểu quyết kiến nghị tranh luận');
+(document.getElementById('san') || document.body).append(tlEl);
+const tlMo = () => !!(D && D.tranh_luan && D.tranh_luan.dang && D.tranh_luan.hien && !tlAn);
+const tlPT = x => x && x.tong ? Math.round(100 * x.dy / x.tong) : null;
+function tlThanh(x) {
+  if (!x || !x.tong) return '<div class="ghi">Chưa có phiếu.</div>';
+  const a = tlPT(x), nhan = p => p >= 6 ? `${p}%` : '';   // trong thanh chỉ ghi phần trăm (ô hẹp bỏ trống), số phiếu ghi ở dòng dưới
+  return `<div><div class="thanh"><span class="dy" style="width:${a}%">${nhan(a)}</span><span class="kd" style="width:${100 - a}%">${nhan(100 - a)}</span></div>` +
+    `<div class="ghi"><b style="color:var(--xanh,#1D5C42)">Đồng ý ${a}% (${x.dy})</b> · <b style="color:var(--navy,#16324F)">Không đồng ý ${100 - a}% (${x.kd})</b> · ${x.tong} phiếu</div></div>`;
+}
+function veTL() {
+  const T = D && D.tranh_luan;
+  if (!T) return;
+  const ky = [T.dang, T.hien, T.vong].join('|');
+  if (ky !== tlKy) { tlKy = ky; tlAn = false; }
+  tlEl.classList.toggle('mo', tlMo());
+  if (!tlMo()) return;
+  const kq = T.ket_qua || {}, vtxt = T.vong === 'v2' ? 'vòng 2' : 'vòng 1';
+  let tieu, than;
+  if (T.hien === 'cau') {
+    tieu = 'Kiến nghị';
+    than = `<div class="kn">${esc(T.kien_nghi)}</div>` + (T.vong
+      ? `<div class="dem">${T.mo ? `Đang bỏ phiếu ${vtxt}: <b>${T.da_bau[T.vong] || 0}</b> phiếu. Bấm Đồng ý hoặc Không đồng ý trên máy của nhà.` : `Đã khóa ${vtxt}: <b>${T.da_bau[T.vong] || 0}</b> phiếu.`}</div>`
+      : '<div class="ghi">Ban cố vấn sắp mở vòng 1. Mỗi máy của nhà một phiếu.</div>');
+  } else if (T.hien === 'ss') {
+    const a = tlPT(kq.v1), b = tlPT(kq.v2);
+    tieu = 'So sánh hai vòng';
+    than = `<div class="kn nho">${esc(T.kien_nghi)}</div><div class="vong"><b>Vòng 1</b>${tlThanh(kq.v1)}<b>Vòng 2</b>${tlThanh(kq.v2)}</div>` +
+      (a === null || b === null ? '<div class="ghi">Cần đủ phiếu hai vòng để so sánh.</div>'
+        : (s => `<div class="ket">${s > 0 ? `Đồng ý tăng từ ${a}% lên ${b}%: bên Ủng hộ kéo thêm được người.` : s < 0 ? `Đồng ý giảm từ ${a}% xuống ${b}%: bên Phản đối kéo thêm được người.` : `Tỷ lệ đồng ý không đổi (${a}%): hòa.`}</div>`)(kq.v2.dy * kq.v1.tong - kq.v1.dy * kq.v2.tong));
+  } else {
+    const x = kq[T.hien];
+    tieu = `Kết quả ${T.hien === 'v2' ? 'vòng 2' : 'vòng 1'}`;
+    than = `<div class="kn nho">${esc(T.kien_nghi)}</div><div class="vong"><b>${x ? x.tong : 0} phiếu</b>${tlThanh(x)}</div>`;
+  }
+  tlEl.innerHTML = `<div class="dau"><div><div class="kicker">Tình huống ${T.so} · tranh luận</div><h1>${tieu}</h1></div><button class="nut nho tl-an">Ẩn · Esc</button></div>${than}`;
+  DK.giuCay(tlEl);   // giữ từ ghép trong kiến nghị không bị ngắt dòng, như các bảng khác
+  const k = $('.kn', tlEl);   // kiến nghị dài: thu cỡ chữ tới khi khung không tràn
+  if (k && T.hien === 'cau') for (let c = 46; c > 28 && tlEl.scrollHeight > tlEl.clientHeight + 1; c -= 2) k.style.fontSize = c - 2 + 'px';
+}
+tlEl.addEventListener('click', e => { if (e.target.closest('.tl-an')) { tlAn = true; tlEl.classList.remove('mo'); } });
+
 /* bắt phím trước bản trình chiếu: khi một bảng đang mở, chặn phím chuyển slide (trừ F toàn màn hình) */
 addEventListener('keydown', e => {
   if (!token || !D || e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.target instanceof Element && e.target.closest('input,textarea,select')) return;
   const k = e.key;
+  if (tlMo()) {   // bảng biểu quyết tranh luận nằm trên cùng: Esc ẩn tạm, các phím khác không chuyển slide
+    if (k === 'f' || k === 'F') return;
+    if (k === 'Escape') { tlAn = true; tlEl.classList.remove('mo'); }
+    e.preventDefault(); e.stopImmediatePropagation();
+    return;
+  }
   if (tcMo()) {   // bảng câu tiếng Anh nằm trên cùng (gắn sau bảng Mini-CEX): Esc ẩn tạm, các phím khác không chuyển slide
     if (k === 'f' || k === 'F') return;
     if (k === 'Escape') { tcAn = true; tcEl.classList.remove('mo'); }
@@ -552,7 +622,7 @@ function veTatCa() {
   if (phienLuc !== undefined && D.phien.tao_luc !== phienLuc) { location.replace('chieu.html?t=' + encodeURIComponent(token) + '#1'); return; }
   phienLuc = D.phien.tao_luc;
   document.body.classList.add('song');
-  veBia(); veKetNoi(); ve2a(); veNhiet(); veThe(); veBQ(); veHD(); veTN(); veMotPhut(); veDiem(); veLich(); vePhieuNha(); veCS(); veTA(); veTH(); veMC(); veTC();
+  veBia(); veKetNoi(); ve2a(); veNhiet(); veThe(); veBQ(); veHD(); veTN(); veMotPhut(); veDiem(); veLich(); vePhieuNha(); veCS(); veTA(); veTH(); veMC(); veTC(); veTL();
   const tg = $('#tro-giup table');
   if (coTA() && tg && tg.rows.length && !$('.ta-phim', tg)) tg.rows[tg.rows.length - 1].insertAdjacentHTML('beforebegin', '<tr class="ta-phim"><td><kbd>T</kbd></td><td>Tiếng Anh: thứ tự bốc thăm nhà trình và bài mẫu (khi Ban cố vấn đã mở). Bốc thăm mới thì bảng tự mở. <kbd>Esc</kbd> đóng</td></tr>');
   const t = D.phien.thong_bao;

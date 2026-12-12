@@ -208,7 +208,7 @@ function ve() {
   $('.luoi-may').innerHTML = Array.from({length: gh.moi_nha}, (_, k) => k + 1).map(s =>
     `<button data-so="${s}" ${!nhaChon || daDung.includes(s) ? 'disabled' : ''} class="${s === soChon ? 'chon' : ''}">Máy ${s}<small>${esc(vai[s] || '')}</small></button>`).join('') +
     /* máy xem (10/12/2026): thành viên khác của nhà, không chiếm chỗ máy 1–3, vào bằng mã xem hiện trên máy 1–3 của nhà */
-    (gh.xem ? `<button data-so="xem" class="xem ${soChon === 'xem' ? 'chon' : ''}" ${nhaChon ? '' : 'disabled'}>Máy&nbsp;xem<small>thành&nbsp;viên khác của&nbsp;nhà: chỉ xem, không&nbsp;gửi</small></button>` : '');
+    (gh.xem ? `<button data-so="xem" class="xem ${soChon === 'xem' ? 'chon' : ''}" ${nhaChon ? '' : 'disabled'}>Máy&nbsp;xem<small>thành&nbsp;viên khác của&nbsp;nhà: theo&nbsp;dõi, chỉ bỏ&nbsp;phiếu tranh&nbsp;luận</small></button>` : '');
   const xem = soChon === 'xem';
   $('#ma-vao').closest('label').hidden = $('#ten-nha').closest('label').hidden = xem;
   $('#o-ma-xem').hidden = !xem;
